@@ -1,0 +1,70 @@
+Tucano · Créditos
+Concepção e integração do aplicativo por Léo Novais.
+Código próprio sob licença MIT, reproduzida em Tucano-MIT.txt.
+O motor e os modelos são obtidos do projeto oficial na preparação.
+
+Os textos originais de licença estão na mesma pasta deste arquivo.
+VERSOES.txt lista o interpretador e os pacotes Python usados no build.
+Alguns avisos cobrem dependências opcionais ou partes não utilizadas.
+
+Ampliação de imagens
+
+Real-ESRGAN, Xintao Wang e colaboradores. Licença do projeto BSD de 3 cláusulas.
+Motor e modelos provenientes do lançamento oficial v0.2.5.0 para Windows.
+RealESRGAN_x4plus e realesr-animevideov3 nas escalas 2× e 3×.
+https://github.com/xinntao/Real-ESRGAN/releases/tag/v0.2.5.0
+https://github.com/xinntao/Real-ESRGAN/blob/master/LICENSE
+https://github.com/xinntao/Real-ESRGAN/blob/master/docs/model_zoo.md
+
+Versão ncnn Vulkan de Xintao Wang, com base em realsr-ncnn-vulkan de nihui.
+A licença MIT de ambos consta em Real-ESRGAN-ncnn-vulkan.txt.
+https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/blob/master/LICENSE
+
+Avisos complementares do motor, incluindo ferramentas e componentes opcionais.
+A lista de avisos não indica versões internas confirmadas no binário publicado.
+https://github.com/Tencent/ncnn/blob/master/LICENSE.txt
+https://github.com/webmproject/libwebp/tree/v1.2.2
+https://github.com/KhronosGroup/glslang/blob/11.8.0/LICENSE.txt
+https://github.com/KhronosGroup/SPIRV-Headers/blob/sdk-1.3.204.0/LICENSE
+https://github.com/KhronosGroup/SPIRV-Tools/blob/v2022.1/LICENSE
+https://github.com/nothings/stb/blob/master/LICENSE
+
+Interpretador e bibliotecas
+
+CPython para Windows, distribuição python-build-standalone de 14 de agosto de 2026.
+https://github.com/astral-sh/python-build-standalone/releases/tag/20260814
+https://github.com/python/cpython/tree/v3.11.16
+https://github.com/openssl/openssl/tree/openssl-3.5
+https://github.com/libffi/libffi/blob/v3.4.6/LICENSE
+https://github.com/madler/zlib/blob/v1.3.2/LICENSE
+https://github.com/libexpat/libexpat/blob/master/expat/COPYING
+SQLite é de domínio público. https://sqlite.org/copyright.html
+
+Python.NET e clr-loader usam licença MIT.
+https://github.com/pythonnet/pythonnet/blob/v3.0.5/LICENSE
+https://github.com/pythonnet/clr-loader/blob/v0.2.10/LICENSE
+O cabeçalho do módulo proxy_tools declara BSD. Mantivemos a licença do repositório.
+https://github.com/jtushman/proxy_tools/blob/master/LICENSE.txt
+
+A biblioteca Pillow inclui os créditos das bibliotecas de imagem em pillow.txt.
+This software is based in part on the work of the Independent JPEG Group.
+Portions of this software are copyright © 2026 The FreeType Project
+(https://freetype.org). All rights reserved.
+This product includes software developed by the University of California, Berkeley.
+
+Interface para Windows
+
+Componentes do SDK Microsoft.Web.WebView2 incluídos pelo pywebview.
+Core e WinForms 1.0.2518.46, WebView2Loader 1.0.2370.28.
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2518.46
+https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.2370.28
+O ambiente WebView2 Evergreen e o Visual C++ Redistributable são fornecidos
+pela Microsoft com termos próprios. Consulte TERMS.txt sobre o código Microsoft
+já vinculado ao interpretador Python.
+
+Empacotamento
+
+Bootloader original do PyInstaller, sob a exceção descrita em pyinstaller.txt.
+https://pyinstaller.org/en/stable/license.html
+O instalador usa NSIS 3.13. Consulte NSIS.txt e https://nsis.sourceforge.io/.
+

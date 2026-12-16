@@ -1,0 +1,15 @@
+# Continuidade
+
+Tucano 1.0.4, 16/12/2026. O formulário externo não recebia de modo confiável os arquivos sobre o WebView2. O fluxo usa os objetos de arquivo entregues pelo WebView2, com adaptação em arquivos_webview.py. O teste de arraste nativo no executável confirmou arquivos individuais e múltiplos. Ao atualizar o SDK ou o pywebview, repetir o teste no executável. Preservar o seletor para ambientes sem suporte.
+
+Em 16/12/2026, o 1.0.2 bloqueava o seletor durante o lote e só atualizava a barra ao terminar cada arquivo. O 1.0.3 passou a exibir o percentual real e o tempo decorrido, com uma seleção pendente manual. Testes em test_ampliar.py e test_calibracao.py. Em telas estreitas, uma regra de grade em fila.css quebrava a linha em duas. A linha de arquivo agora mantém os três campos juntos. O registro de desinstalação não basta para identificar qual programa o menu abre. Conferir também o comando efetivo da associação de cada extensão.
+
+Em 16/12/2026, a versão 1.0.2 substituiu a demonstração de nitidez por três tamanhos de uma arte nítida. A entrada de 1080 × 960 veio de docs/tucano.svg renderizado no Edge. As duas saídas vieram da CLI compilada em Rápido. Ver resultados em VALIDACAO.md.
+
+O instalador mantém o destino anterior para evitar uma segunda instalação conflitante. Os nomes visíveis, atalhos e créditos foram corrigidos. Quem usa uma versão anterior precisa desinstalá-la antes de instalar outra no mesmo destino.
+
+A pasta tools/fila-prompts mantém os nomes técnicos existentes. A identidade de tela é Tucano. A automação continua usando UpscaleCLI.exe. Os dados de desenvolvimento e da versão instalada são independentes. Não carregar nenhum banco do diretório onde o programa está instalado.
+
+A falta do diretório win-arm64 do WebView2Loader impedia até uma abertura em x64, porque o pywebview confere três arquiteturas. Manter os três diretórios. Uma compilação antiga também misturou versões de módulos. Usar uma pasta nova e manter a verificação do contrato no arquivo upscale.spec.
+
+O botão do alfinete controla o espaço de 8 px à esquerda. Uma regra que zerava a margem direita do balão havia juntado os botões em telas estreitas. Em escalas fracionárias do Windows, a medida geométrica pode diferir por centésimos de pixel do valor CSS. Testar os dois controles ligados.

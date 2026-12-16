@@ -1,0 +1,49 @@
+# Evidências · 16 de dezembro de 2026
+
+## Tucano 1.0.4
+
+Passaram 50 testes em ambiente preparado. As novas verificações cobrem o identificador de uso único, caminhos inválidos, quantidade de entradas e lote pendente. O executável recebeu via arraste do Windows uma imagem PNG e depois duas, incluindo um nome longo com acento e espaços. O teste nativo do arquivo inválido perdeu o alvo. A repetição com eventos de arraste enviados ao WebView2 em ambiente de teste confirmou o aviso ao soltar texto e a preservação da seleção. Durante uma ampliação, duas imagens soltas ficaram prontas para o próximo lote, sem início automático.
+
+No Edge, foram conferidas as áreas do cabeçalho, lista, botão, configurações e fundo em 320, 390 e 480 px. No Windows, a prova do instalador verificou 97 arquivos. A atualização local preservou os atalhos e as associações. O comando do menu de PNG abriu o Tucano instalado com um arquivo de teste selecionado. Permanecem os avisos de compilação das tabelas opcionais do pycparser e o instalador sem assinatura digital. Não houve publicação externa.
+
+## Tucano 1.0.3
+
+Reproduzido o estado de 0 de 1 em processamento com troca indisponível no 1.0.2. A imagem concluiu, o problema era a falta de progresso parcial e o bloqueio da escolha durante a execução. Os novos testes falharam na versão anterior e passaram com a mudança. Foram 48 testes em ambiente preparado com o motor. A prova isolada do instalador final conferiu 97 arquivos e preservou um arquivo externo.
+
+No executável 1.0.3 com WebView2, o seletor carregou uma cópia de um JPG de 896 × 1200. Durante Normal 3×, o seletor abriu novamente e recebeu um PNG. O percentual avançou de 6% até 98% nas amostras da janela. O JPG foi decodificado em 2688 × 3600 e o PNG ficou pronto para iniciar manualmente. Não houve substituição do JPG de origem. Na verificação do Edge, as linhas em espera, em andamento, concluídas e com erro ficaram em uma linha com nomes truncados em nove larguras de 320 a 510 px.
+
+Na atualização local autorizada foram trocados oito arquivos depois de conferir os 97 da versão anterior. Conferidos os comandos de JPG, JPEG, PNG e WebP. A execução do comando registrado no Windows com um JPG abriu o aplicativo instalado com o arquivo selecionado. Não houve publicação externa.
+
+## Tucano 1.0.2
+
+Windows x64, Python 3.11.16 e PyInstaller 6.22.3. Passaram os 46 testes, a verificação de sintaxe do JavaScript e a conferência dos avisos de dependências. A compilação apontou dois imports de tabelas de pycparser ausentes. A interface abriu em perfil de teste com WebView2 e o processamento dos dois tamanhos foi concluído. Os metadados do instalador e do aplicativo indicaram 1.0.2 e Léo Novais.
+
+A prova isolada do instalador conferiu 97 arquivos, a preparação do motor oficial, a proteção de pasta ocupada e a preservação de um arquivo alheio. A cópia para uso local reutilizou sete componentes da instalação existente após conferir os hashes. O instalador e o ZIP de fontes não incluem esses componentes. A instalação real do usuário e os atalhos foram preservados. Não houve teste de atualização no perfil real, registro de atalhos ou assinatura digital.
+
+A CLI compilada no modo Rápido processou o mesmo PNG de 1080 × 960 em 2160 × 1920 e 3240 × 2880. No Edge, as larguras 320, 390, 840, 1024, 1280 e 1370 px passaram na verificação dos três tamanhos proporcionais, dimensões naturais, ausência de filtros, teclado ou toque emulado, requisitos, dúvidas, links locais e largura da página. Inspeção visual do site em telas larga e estreita. Sem publicação.
+
+## Histórico anterior à versão 1.0.2
+
+Os registros abaixo descrevem a demonstração antiga, substituída na versão 1.0.2.
+
+## Realce opcional e autoria no site
+
+No Edge, nos três enquadramentos a 320 e 1370 px, a comparação de capturas com o realce ligado e desligado mostrou variação na ampliação e nenhuma diferença no interior da área original, excluindo moldura e divisória. O controle respondeu por teclado, toque emulado e mouse. A página local abriu os dois arquivos em abas separadas. Em servidor HTTP de teste, ambos os downloads foram idênticos aos PNGs de origem.
+
+Nas seis larguras de 320 a 1370 px, o site manteve apenas um crédito pessoal no rodapé, com destino para o Instagram. Os controles do comparador passaram nos testes sem erros de console ou excesso de largura. Conferidos visualmente o rodapé e os recortes em tela estreita e ampla. A alteração se limita ao site e à documentação da distribuição.
+
+## Revisão do site após a primeira demonstração
+
+O site passou a usar Normal 3×. A entrada original de 180 × 160 tem SHA-256 `a1ab7bf6202d39b1412f6254c3c3ade8b0769ed307321600b4cebaf64d5433fa`. O PNG do site e a saída de 540 × 480 do Tucano tiveram o mesmo SHA-256 `f6e0c403a359cb7306227cd291912e978027669a8ce36dec1bb9b6bb8dd90046`.
+
+Nesta ilustração, a diferença absoluta média dos canais RGB em relação ao SVG renderizado em 540 × 480 no Edge foi 2,675 em Rápido e 2,366 em Normal, na escala de 0 a 255. No recorte do olho, de (130, 138) até (229, 258) com limite final exclusivo, foi 7,888 e 6,809 respectivamente. A medida orientou a escolha da demonstração. Não mede qualidade perceptiva geral.
+
+No Edge local, as larguras de 320, 390, 840, 1024, 1280 e 1370 px passaram nos testes de alinhamento dos dois PNGs, três recortes, teclado, arraste, links locais, âncoras, destino do Instagram e ausência de rolagem horizontal. Toque e arraste emulados em 320 e 390 px. Sem erros de console ou de carregamento nesses testes. A inspeção visual incluiu a abertura no computador e os detalhes do olho e do bico. Não houve publicação nem teste em telefone físico.
+
+## Entrega inicial
+
+Tucano 1.0.1 para Windows x64. O ambiente de referência usou Python 3.11.16, pywebview 4.4.1, WebView2 e uma NVIDIA GT 1030. Passaram 46 testes de regressão com os fontes de distribuição. O seletor de imagens, os modelos, a importação, os bloqueios, a preservação de arquivos e a desativação da fila têm cobertura nos testes. O exemplo do guia foi ampliado de 180 × 160 para 540 × 480 pelo motor em Rápido 3×.
+
+A interface foi inspecionada no Edge e o conteúdo carregado no WebView2 com perfil temporário. O balão e o alfinete mantiveram 8 px de separação em nove larguras, de 320 a 520 px. Com escala fracionária, o WebView2 indicou 8 px de margem e cerca de 7,995 px de distância. O diálogo de créditos abriu e fechou e a função de licenças apontou para a pasta correta sob teste com a abertura do Explorer simulada.
+
+A prova do instalador conferiu 97 arquivos e os sete componentes baixados do Real-ESRGAN. A instalação em pasta ocupada foi recusada. A desinstalação em ambiente isolado preservou um arquivo alheio e removeu os modelos. O instalador final não possui assinatura digital. A prova não registra atalhos nem o menu no perfil real. Não houve geração no Flow nem ensaio físico em máquinas AMD ou Intel. Os testes não garantem compatibilidade universal ou ausência de falhas.

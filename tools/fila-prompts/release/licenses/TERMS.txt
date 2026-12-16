@@ -1,0 +1,88 @@
+Tucano 1.0.4
+Concepção e integração do aplicativo por Léo Novais.
+
+O programa usa o Real-ESRGAN, de Xintao Wang e colaboradores, e a implementação ncnn Vulkan de Xintao Wang baseada no trabalho de nihui. Na instalação, o computador baixa o pacote oficial do projeto pelo GitHub e verifica a integridade do motor e dos modelos. A ampliação é local e pode alterar detalhes. Guarde cópias de segurança e use apenas imagens para as quais tenha autorização.
+
+A fila de prompts é opcional. Os textos ficam no perfil local do Windows. A função de colar usa a área de transferência e substitui o conteúdo do campo em foco. O uso do Flow está sujeito aos termos do Google. Este aplicativo é independente, sem vínculo ou endosso do Google. Os avisos a seguir não afastam direitos garantidos por lei.
+
+Para consultar os créditos depois da instalação, clique no ícone do tucano e em Abrir licenças.
+
+O código próprio do aplicativo é oferecido sob a licença MIT. Você pode usá-lo, modificá-lo e redistribuí-lo, inclusive comercialmente, preservando o aviso de direitos autorais e a licença. Essa permissão não altera os termos dos componentes de terceiros nem concede direitos sobre suas marcas. Os arquivos dos modelos não fazem parte do instalador.
+
+MIT License
+
+Copyright (c) 2026 Léo Novais
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Componentes de terceiros
+
+O Upscale inclui o interpretador Python para Windows. Parte desse interpretador contém código redistribuível protegido por direitos da Microsoft Corporation.
+
+Ao instalar, você aceita as seguintes condições aplicáveis exclusivamente a esse código da Microsoft.
+
+• Mantenha os avisos de direitos autorais, marcas e patentes.
+• Não use marcas da Microsoft de forma que sugira autoria ou endosso da empresa.
+• Não distribua esse código para uso fora dos sistemas operacionais, ambientes de execução ou plataformas de aplicativos da Microsoft.
+• Não o inclua em programas maliciosos, enganosos ou ilegais.
+• Em eventual redistribuição permitida, exija dos destinatários a aceitação de condições que assegurem, no mínimo, a mesma proteção.
+
+Outros componentes mantêm suas licenças de origem. Os textos completos de licença e os créditos estão na pasta licenses do aplicativo. O resumo acima não concede direitos adicionais de redistribuição.
+
+Referência do interpretador em inglês
+Additional Conditions for this Windows binary build
+---------------------------------------------------
+
+This program is linked with and uses Microsoft Distributable Code,
+copyrighted by Microsoft Corporation. The Microsoft Distributable Code
+is embedded in each .exe, .dll and .pyd file as a result of running
+the code through a linker.
+
+If you further distribute programs that include the Microsoft
+Distributable Code, you must comply with the restrictions on
+distribution specified by Microsoft. In particular, you must require
+distributors and external end users to agree to terms that protect the
+Microsoft Distributable Code at least as much as Microsoft's own
+requirements for the Distributable Code. See Microsoft's documentation
+(included in its developer tools and on its website at microsoft.com)
+for specific details.
+
+Redistribution of the Windows binary build of the Python interpreter
+complies with this agreement, provided that you do not:
+
+- alter any copyright, trademark or patent notice in Microsoft's
+Distributable Code;
+
+- use Microsoft's trademarks in your programs' names or in a way that
+suggests your programs come from or are endorsed by Microsoft;
+
+- distribute Microsoft's Distributable Code to run on a platform other
+than Microsoft operating systems, run-time technologies or application
+platforms; or
+
+- include Microsoft Distributable Code in malicious, deceptive or
+unlawful programs.
+
+These restrictions apply only to the Microsoft Distributable Code as
+defined above, not to Python itself or any programs running on the
+Python interpreter. The redistribution of the Python interpreter and
+libraries is governed by the Python Software License included with this
+file, or by other licenses as marked.
+
+
