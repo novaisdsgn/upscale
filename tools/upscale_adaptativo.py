@@ -308,6 +308,7 @@ def processar(config, origem, destino, tamanho, informar):
     limite = min(3600, max(90, 30 + tempo * tamanho[0]*tamanho[1]/(96*96)*3))
     # O binário de terceiros só recebe pixels regravados, nunca o arquivo do usuário.
     entrada = destino.parent / 'entrada.png'
+    informar('Leitura')
     with Image.open(origem, formats=('PNG','JPEG','WEBP')) as imagem:
         if imagem.size != tamanho or getattr(imagem,'is_animated',False):
             raise ValueError('Imagem alterada')

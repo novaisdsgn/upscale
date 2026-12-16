@@ -1,5 +1,9 @@
 # Interface
 
+“Ampliar de novo” mantém texto verde-escuro sobre menta, mesmo após erro. O coral no botão fica reservado à ação de parar.
+
+Ver relatório de erros abre texto revisável e copiável. O aviso de atualização só aparece para versão estável posterior e pode ser dispensado. O seletor permite Todos os arquivos para imagens com sufixo incorreto.
+
 A janela inteira sinaliza o arraste com uma borda tracejada e o texto “Solte as imagens aqui” ou “Solte para o próximo lote”. O aviso desaparece ao soltar ou sair. Na área vazia, a instrução de arraste aparece abaixo de Selecionar imagens quando o recurso está disponível.
 
 Na ampliação, manter o nome, a etapa e o tempo lado a lado, inclusive em 320 px. O nome usa reticências e título com o texto completo. O cabeçalho indica a porcentagem da imagem atual quando disponível. A barra combina itens encerrados e fração do item atual. Durante o lote o botão muda para “Escolher próximas”. Ao concluir com uma seleção pendente, mostrar o novo lote pronto, o resumo anterior e o botão “Pasta anterior”.

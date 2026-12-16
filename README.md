@@ -10,6 +10,14 @@ Concepção e integração do aplicativo por [Léo Novais](https://www.instagram
 
 ![Ilustração do Tucano](docs/tucano.svg)
 
+## Formatos, falhas e atualizações
+
+O Tucano identifica JPEG, PNG e WebP estáticos pelo conteúdo. Para outros sufixos, arraste os arquivos ou escolha “Todos os arquivos”. Se o formato divergir, a saída recebe a extensão correta em uma nova cópia, mesmo com a substituição ligada.
+
+Quando houver falha, clique em **Ver relatório de erros** e em **Copiar relatório**. Revise o texto antes de colar no Codex ou Antigravity. O relatório fica na memória da janela e identifica arquivos pela posição. Copie antes de iniciar outro lote ou fechar a janela.
+
+A partir da versão 1.0.5, o Tucano consulta a versão estável no GitHub ao abrir. O aviso abre a página oficial quando você clica. A instalação é manual. O GitHub recebe o IP da conexão, sem fotos, caminhos, prompts ou relatórios. A ampliação continua disponível offline.
+
 ## Qual arquivo escolher
 
 - **Tucano-Setup.exe** instala o programa na sua conta. É a opção para usar sem programar.

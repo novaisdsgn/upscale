@@ -126,9 +126,17 @@
   </section>
   <div id="dropHint" hidden aria-hidden="true">Solte as imagens aqui</div>
   <div id="status" role="status" aria-live="polite"></div>
+  <button type="button" class="surface" id="viewReport" hidden>Ver relatório de erros</button>
+  <div id="newVersion" hidden><button type="button" id="showVersion"></button><button type="button" id="later" aria-label="Dispensar aviso">×</button></div>
+  <dialog id="diagnosis" aria-labelledby="reportTitle">
+    <h2 id="reportTitle">Relatório de erros</h2>
+    <textarea readonly id="reportText" aria-label="Relatório para suporte"></textarea>
+    <small id="copyNote" role="status">Revise e cole no Codex ou no Antigravity.</small>
+    <div class="actions"><button type="button" id="closeReport">Fechar</button><button type="button" class="accent" id="copyReport">Copiar relatório</button></div>
+  </dialog>
   <dialog id="credits" aria-labelledby="aboutTitle">
     <div class="signature"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tucano"/></svg>
-      <div><h2 id="aboutTitle">Tucano</h2><span>Ampliador de imagens · 1.0.4</span></div>
+      <div><h2 id="aboutTitle">Tucano</h2><span>Ampliador de imagens · 1.0.5</span></div>
     </div>
     <div class="notes" tabindex="0" aria-label="Avisos legais">
       <p><strong>Concepção e integração do aplicativo</strong><br>Léo Novais</p>

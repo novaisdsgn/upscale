@@ -20,7 +20,7 @@ if (location.hostname.endsWith('.github.io')) {
   const repo = location.pathname.split('/')[1];
   if (/^[a-z0-9-]+$/i.test(owner) && /^[a-z0-9_.-]+$/i.test(repo)) {
     for (const a of document.querySelectorAll('[data-file]')) {
-      a.href = 'https://github.com/'+owner+'/'+repo+'/releases/download/v1.0.4/'+a.dataset.file;
+      a.href = 'https://github.com/'+owner+'/'+repo+'/releases/download/v1.0.5/'+a.dataset.file;
     }
   }
 }

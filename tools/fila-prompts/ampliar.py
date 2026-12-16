@@ -6,6 +6,7 @@ from pathlib import Path
 from time import perf_counter, monotonic
 
 from PIL import Image
+import diagnostico as diag
 
 if not getattr(sys, 'frozen', False):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -22,6 +23,13 @@ class Batch:
         self.elapsed = None
         self.pending = None
         self.previous = None
+        self.report = ''
+        self._errors = []
+        self._options = ''
+
+    def failure(self, message, exc=None):
+        report = diag.relatorio('Seleção ou início do lote',[message+' | '+diag.detalhe(exc)])
+        return {'error':message,'report':report}
 
     def select(self, choose_files):
         with self.lock:
@@ -38,8 +46,9 @@ class Batch:
                     else:
                         self._ready(paths)
             return self.status()
-        except (ValueError, OSError):
-            return {'error': 'Selecione imagens PNG, JPG ou WebP acessíveis na mesma pasta.'}
+        except (ValueError, OSError) as exc:
+            message=diag.explicar(exc,'arquivo','Leitura') if isinstance(exc,(diag.Problema,OSError)) else 'Selecione arquivos locais da mesma pasta.'
+            return self.failure(message,exc)
         finally:
             with self.lock:
                 self.selecting = False
@@ -48,9 +57,13 @@ class Batch:
     def _validate(selected):
         paths = list(dict.fromkeys(Path(v).absolute() for v in selected))
         for p in paths:
-            validar_local(p)
+            validar_local(p,entrada=True)
+            if not p.is_file():
+                raise diag.Problema('Arquivo indisponível. Selecione arquivos locais, sem pastas.')
+            if p.suffix.lower() not in IMAGE_EXTS:
+                diag.conferir(diag.assinatura(p))
         if (not paths or len({p.parent for p in paths}) != 1
-                or any(not p.is_file() or p.is_symlink() or p.suffix.lower() not in IMAGE_EXTS
+                or any(not p.is_file() or p.is_symlink()
                        for p in paths)):
             raise ValueError('Seleção inválida.')
         return paths
@@ -79,6 +92,8 @@ class Batch:
                 state['next_count'] = len(self.pending)
             if self.previous:
                 state['previous'] = self.previous.copy()
+            if self.report:
+                state['report'] = self.report
             return state
 
     def start(self, scale, fast, overwrite):
@@ -92,15 +107,18 @@ class Batch:
             model = f'realesr-animevideov3-x{scale}' if fast else 'realesrgan-x4plus'
             if not REALESRGAN_EXE.is_file() or not all((MODELS_DIR / (model+ext)).is_file()
                                                        for ext in ('.bin','.param')):
-                return {'error': 'O programa de ampliação ou o modelo selecionado está ausente.'}
+                return self.failure('Motor ou modelo ausente. Reinstale o Tucano.')
             folder = self.files[0].parent
             if not overwrite:
                 try:
                     folder = pasta_copias(folder)
-                except OSError:
-                    return {'error': 'Não foi possível criar a pasta upscaled.'}
+                except OSError as exc:
+                    return self.failure('Pasta upscaled indisponível. '+diag.explicar(exc,'pasta','Gravação'),exc)
             self.folder = folder
             self.previous = None
+            self.report = ''
+            self._errors = []
+            self._options = f"{scale}× | {'Rápido' if fast else 'Normal'} | {'Substituir' if overwrite else 'Cópias'} | {len(self.files)} arquivo(s)"
             self.busy, self.stopping = True, False
             self.elapsed = None
             for row in self.rows:
@@ -127,7 +145,7 @@ class Batch:
     def _run(self, scale, fast, overwrite):
         batch_start = perf_counter()
         try:
-            for src,row in zip(self.files,self.rows):
+            for num,(src,row) in enumerate(zip(self.files,self.rows),1):
                 with self.lock:
                     if self.stopping:
                         row.update(status='skipped',info='Ignorada')
@@ -136,21 +154,34 @@ class Batch:
                 started = perf_counter()
                 dest = src if overwrite else self.folder / src.name
                 ok = False
+                fmt,etapa,dim,technical = 'desconhecido','Leitura','?',None
+                corrected=False
                 try:
-                    if src.is_symlink():
-                        raise ValueError()
+                    validar_local(src,entrada=True)
+                    fmt=diag.assinatura(src)
+                    diag.conferir(fmt)
                     with Image.open(src,formats=('JPEG','WEBP','PNG')) as image:
                         width,height = image.size
-                    if not overwrite:
+                        dim=f'{width}×{height}'
+                        fmt=image.format
+                        if getattr(image,'is_animated',False):
+                            raise diag.Problema('Imagem animada. Exporte um único quadro.')
+                    suffix=diag.sufixo(src,fmt)
+                    corrected=suffix!=src.suffix
+                    if corrected:
+                        dest=dest.with_suffix(suffix)
+                    if dest!=src:
                         index = 1
                         while os.path.lexists(dest):
                             index += 1
-                            dest = self.folder / f'{src.stem} ({index}){src.suffix}'
+                            dest = self.folder / f'{src.stem} ({index}){suffix}'
                     def informar(texto):
+                        nonlocal etapa
                         with self.lock:
                             if type(texto) is int:
                                 row.update(info='Ampliando…', progress=texto)
                             else:
+                                etapa=texto.rstrip('…')
                                 row.update(info=texto)
                                 if texto == 'Salvando…':
                                     row['progress'] = 99
@@ -158,14 +189,16 @@ class Batch:
                                     row.pop('progress',None)
                     ok,detalhe = upscale_one(src,dest,scale,fast=fast,informar=informar)
                     result = f'{width*scale} × {height*scale}' if ok else detalhe
+                    if ok and corrected:
+                        result=f'{fmt} · {result}'
                 except gpu.Pausa as erro:
                     result = str(erro)
+                    technical=diag.detalhe(erro)
                     with self.lock:
                         self.stopping = True
-                except PermissionError:
-                    result = 'Sem permissão'
-                except Exception:
-                    result = 'Falha no arquivo'
+                except Exception as erro:
+                    result=diag.explicar(erro,fmt,etapa)
+                    technical=diag.detalhe(erro)
                 with self.lock:
                     row.pop('_started',None)
                     row.pop('progress',None)
@@ -173,10 +206,15 @@ class Batch:
                                elapsed=perf_counter()-started)
                     if ok:
                         row['output'] = dest.name
+                    else:
+                        ext=src.suffix.lower() if src.suffix.lower() in IMAGE_EXTS else 'outra/ausente'
+                        self._errors.append(f"Item {num} | {ext} → {fmt} | {dim} | {etapa} | {row['elapsed']:.2f}s | {result} | {technical or 'Validação'}")
         finally:
             with self.lock:
                 self.elapsed = perf_counter()-batch_start
                 self.busy = self.stopping = False
+                if self._errors:
+                    self.report=diag.relatorio(self._options,self._errors)
                 if self.pending:
                     previous = dict(done=sum(r['status']=='done' for r in self.rows),
                                     count=len(self.rows),

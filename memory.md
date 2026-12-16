@@ -1,5 +1,9 @@
 # Continuidade
 
+1.0.5 local · Em ui/upscale.js, updateBatch atribui um único estilo ao botão principal. Quando busy vinha ausente, toggle podia acumular danger e accent. Correção conferida no Edge.
+
+1.0.5 preparada em 16/12/2026. Uma extensão errada era motivo de rejeição mesmo com conteúdo válido. Batch agora corrige o destino antes do processamento. A 1.0.4 não consulta o GitHub e precisa ser atualizada manualmente.
+
 Tucano 1.0.4, 16/12/2026. O formulário externo não recebia de modo confiável os arquivos sobre o WebView2. O fluxo usa os objetos de arquivo entregues pelo WebView2, com adaptação em arquivos_webview.py. O teste de arraste nativo no executável confirmou arquivos individuais e múltiplos. Ao atualizar o SDK ou o pywebview, repetir o teste no executável. Preservar o seletor para ambientes sem suporte.
 
 Em 16/12/2026, o 1.0.2 bloqueava o seletor durante o lote e só atualizava a barra ao terminar cada arquivo. O 1.0.3 passou a exibir o percentual real e o tempo decorrido, com uma seleção pendente manual. Testes em test_ampliar.py e test_calibracao.py. Em telas estreitas, uma regra de grade em fila.css quebrava a linha em duas. A linha de arquivo agora mantém os três campos juntos. O registro de desinstalação não basta para identificar qual programa o menu abre. Conferir também o comando efetivo da associação de cada extensão.

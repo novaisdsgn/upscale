@@ -10,13 +10,13 @@ SetCompressor zlib
 
 Name "Tucano"
 OutFile "${DESTINO}"
-VIProductVersion "1.0.4.0"
+VIProductVersion "1.0.5.0"
 VIAddVersionKey "ProductName" "Tucano"
-VIAddVersionKey "ProductVersion" "1.0.4"
+VIAddVersionKey "ProductVersion" "1.0.5"
 VIAddVersionKey "FileDescription" "Instalador do Tucano para Windows x64"
-VIAddVersionKey "FileVersion" "1.0.4"
+VIAddVersionKey "FileVersion" "1.0.5"
 VIAddVersionKey "LegalCopyright" "Léo Novais"
-BrandingText "Tucano 1.0.4"
+BrandingText "Tucano 1.0.5"
 Var Instalando
 !define REGISTRO "Software\Microsoft\Windows\CurrentVersion\Uninstall\DesignBRUpscale"
 !define RUNTIME "Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
@@ -207,7 +207,7 @@ Section "Tucano" APP
     WriteUninstaller "$INSTDIR\Desinstalar.exe"
     !ifndef PROVA
         WriteRegStr HKCU "${REGISTRO}" "DisplayName" "Tucano"
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.4"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.5"
         WriteRegStr HKCU "${REGISTRO}" "InstallLocation" "$INSTDIR"
         WriteRegStr HKCU "${REGISTRO}" "DisplayIcon" "$INSTDIR\Upscale.exe"
         WriteRegStr HKCU "${REGISTRO}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'

@@ -1,5 +1,7 @@
 # Tucano · Requisitos
 
+Reconhecer JPEG, PNG e WebP pelo conteúdo. Mostrar a causa conhecida de falhas e oferecer relatório copiável. Consultar atualizações estáveis no GitHub ao abrir a janela, sem depender da internet para processar imagens.
+
 Aceitar imagens soltas em toda a área interna livre da janela. Em repouso, substituir a seleção. Durante a ampliação, deixar o lote em andamento intacto e reservar a próxima seleção. Manter o botão de seleção acessível como alternativa e preservar a seleção ao rejeitar uma entrada inválida.
 
 Durante um lote, mostrar a etapa, o tempo por imagem e o progresso comunicado pelo motor. Permitir escolher a próxima seleção sem interromper a atual. A seleção seguinte só começa por ação explícita. Nome, estado e tempo devem ocupar uma linha em qualquer largura suportada.

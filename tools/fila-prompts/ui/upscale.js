@@ -21,6 +21,12 @@ function duration(seconds) {
   return (min ? min+' min ' : '')+sec+' s';
 }
 function updateBatch(result) {
+  if (result.report) {
+    el('reportText').value=result.report;
+    el('viewReport').hidden=false;
+  } else if (result.busy || result.rows?.length) {
+    el('viewReport').hidden=true;
+  }
   if (result.error) { notice(result.error,true); return; }
   const {rows,busy:running,stopping,folder}=result;
   batch=result;
@@ -28,6 +34,7 @@ function updateBatch(result) {
   const done=rows.filter(r=>r.status==='done').length;
   const errors=rows.filter(r=>r.status==='error').length;
   const complete=!!folder&&!running&&!result.previous;
+  if (complete && errors && count===1) notice(rows[0].info,true);
   const active=rows.find(r=>r.status==='running');
   const index=active?rows.indexOf(active)+1:Math.min(count,done+errors+1);
   const percent=active?.progress;
@@ -60,8 +67,7 @@ function updateBatch(result) {
   el('folder').textContent=result.previous?'Pasta anterior':'Abrir pasta';
   el('run').disabled=!count||stopping;
   el('run').textContent=stopping?'Parando…':running?'Parar após esta imagem':complete?'Ampliar de novo':'Ampliar';
-  el('run').classList.toggle('danger',running);
-  el('run').classList.toggle('accent',!running);
+  el('run').className=running?'danger':'accent';
   const list=el('files');
   if (list.children.length!==count) {
     list.replaceChildren();
@@ -139,7 +145,7 @@ document.addEventListener('drop',event=>{
     notice('Solte até 1.000 imagens de cada vez.',true,4000);
     return;
   }
-  if (!files.length || files.some(f=>!/[.](png|jpe?g|webp)$/i.test(f.name))) {
+  if (!files.length) {
     notice('Solte imagens PNG, JPG ou WebP da mesma pasta.',true,4000);
     return;
   }
@@ -186,6 +192,33 @@ async function restoreBatch() {
     notice('Não foi possível recuperar o lote em andamento.',true);
   }
 }
+el('viewReport').onclick=()=>{
+  el('copyNote').textContent='Revise e cole no Codex ou no Antigravity.';
+  el('diagnosis').showModal();
+};
+el('closeReport').onclick=()=>el('diagnosis').close();
+el('copyReport').onclick=()=>{
+  const text=el('reportText');
+  text.focus();
+  text.select();
+  let ok=false;
+  try { ok=document.execCommand('copy'); } catch {}
+  el('copyNote').textContent=ok?'Relatório copiado.':'Pressione Ctrl+C para copiar.';
+};
+async function checkVersion() {
+  try {
+    const version=await api().nova_versao();
+    if (!version) return;
+    el('showVersion').textContent='Tucano '+version+' disponível no GitHub ↗';
+    el('newVersion').hidden=false;
+  } catch { /* A ampliação local independe do GitHub. */ }
+}
+el('later').onclick=()=>{el('newVersion').hidden=true;};
+el('showVersion').onclick=async()=>{
+  if (!await api().abrir_versao()) notice('Abra github.com/novaisdsgn/upscale/releases/latest',true);
+};
+if (window.pywebview?.api?.nova_versao) checkVersion();
+else window.addEventListener('pywebviewready',checkVersion,{once:true});
 updateBatch(batch);
 if (window.pywebview?.api?.batch_status) restoreBatch();
 else window.addEventListener('pywebviewready',restoreBatch,{once:true});

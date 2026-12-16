@@ -4,6 +4,7 @@ from concurrent.futures import Future
 from functools import partial, wraps
 import os
 import secrets
+import atualizacao
 import inspect
 import win32process,psutil
 from pathlib import Path
@@ -51,7 +52,7 @@ def _pagina():
 def _funcoes(api):
     # Expor só o conjunto usado pela página, sem dar a ponte acesso ao objeto Api.
     for nome in ('prompts_ativos','definir_prompts','data','details','delete_history','save','remove','reuse','pick_images',
-                 'accept_drop','start_batch','batch_status','stop_batch','open_output','pin','connect','send',
+                 'accept_drop','nova_versao','abrir_versao','start_batch','batch_status','stop_batch','open_output','pin','connect','send',
                  'queue_revision','preview_prompts','import_prompts','open_licenses'):
         funcao = partial(getattr(type(api), nome), api)
         funcao.__name__ = nome
@@ -131,6 +132,8 @@ class Api:
         self._window=None
         self._batch = Batch()
         self._drop = None
+        self._consultou = False
+        self._nova = ''
 
     def _abrir(self):
         if self._store is not None:
@@ -319,11 +322,24 @@ class Api:
             return {'error':'Solte até 1.000 imagens locais da mesma pasta.'}
         return self._batch.select(lambda: paths)
 
+    def nova_versao(self):
+        with self.lock:
+            if self._consultou or self._fechando.is_set():
+                return self._nova
+            self._consultou=True
+        self._nova=atualizacao.verificar()
+        return self._nova
+
+    def abrir_versao(self):
+        if self._nova:
+            return atualizacao.abrir()
+        return False
+
     def pick_images(self):
         window = self._window
         return self._batch.select(lambda: _on_ui(window, lambda: window.create_file_dialog(
             webview.OPEN_DIALOG, allow_multiple=True,
-            file_types=('Imagens (*.png;*.jpg;*.jpeg;*.webp)',))))
+            file_types=('Imagens (*.png;*.jpg;*.jpeg;*.webp)','Todos os arquivos (*.*)'))))
 
     def start_batch(self, scale, fast, overwrite):
         with self.lock:

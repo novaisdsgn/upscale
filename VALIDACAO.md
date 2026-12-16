@@ -1,5 +1,13 @@
 # Evidências · 16 de dezembro de 2026
 
+1.0.5 local · Reproduzido texto coral após falha simulada sem busy. Após ajuste, Edge em 320, 410 e 480 px mostrou texto #092f26 em repouso e sob o mouse, sem transbordamento ao focar. Testada alternância com processamento ativo e inativo. Prova isolada do instalador passou com 97 arquivos.
+
+## Tucano 1.0.5
+
+56 testes passaram. A prova isolada do instalador conferiu 97 arquivos. Em Rápido 2×, a CLI compilada processou quatro arquivos de teste de 96 × 96 em 192 × 192, incluindo PNG nomeado JPG, WebP nomeado JPEG, PNG com sufixo arbitrário e JPEG sem extensão. Conferidos formato, canal alfa quando presente e hashes dos originais. O mesmo lote identificou arquivo vazio, JPEG truncado e GIF sem suporte.
+
+O executável abriu o relatório de um arquivo vazio no WebView2. No Edge, a cópia foi verificada interceptando o evento de área de transferência e o aviso foi simulado em três larguras. A API pública retornou 1.0.4 quando consultada com versão de teste 1.0.3. Testes com respostas simuladas cobriram rede indisponível, pré-lançamentos, versões iguais e superiores. O relatório cobre erros tratados pelo aplicativo, sem garantia em encerramento abrupto. A prova não usou a imagem da pessoa que relatou o problema.
+
 ## Tucano 1.0.4
 
 Passaram 50 testes em ambiente preparado. As novas verificações cobrem o identificador de uso único, caminhos inválidos, quantidade de entradas e lote pendente. O executável recebeu via arraste do Windows uma imagem PNG e depois duas, incluindo um nome longo com acento e espaços. O teste nativo do arquivo inválido perdeu o alvo. A repetição com eventos de arraste enviados ao WebView2 em ambiente de teste confirmou o aviso ao soltar texto e a preservação da seleção. Durante uma ampliação, duas imagens soltas ficaram prontas para o próximo lote, sem início automático.

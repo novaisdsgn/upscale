@@ -137,3 +137,51 @@ class TestBatch(unittest.TestCase):
             self.assertEqual(2,fn.call_count)
         self.assertEqual([old],list(dest.iterdir()))
         self.assertEqual(b'original',old.read_bytes())
+
+    def test_formato_pelo_conteudo(self):
+        for name,fmt,extension in [('33.jpg','PNG','.png'),('foto.png','WEBP','.webp'),
+                                   ('sem_nome','JPEG','.jpg'),('arte.dados','PNG','.png')]:
+            with self.subTest(name=name):
+                src=self.folder/name
+                Image.new('RGB',(17,13),'blue').save(src,format=fmt)
+                self.job.load([src])
+                with patch('ampliar.upscale_one',return_value=(True,'ok')) as motor:
+                    self.job.start(2,True,False)
+                    self.wait()
+                    self.assertEqual(motor.call_args.args[1].suffix,extension)
+                    self.assertEqual(self.job.rows[0]['output'],src.with_suffix(extension).name)
+
+    def test_troca_nao_sobrescreve(self):
+        src=self.folder/'33.jpg'
+        Image.new('RGBA',(8,8),'red').save(src,format='PNG')
+        src.with_suffix('.png').write_bytes(b'original')
+        self.job.load([src])
+        with patch('ampliar.upscale_one',return_value=(True,'ok')) as motor:
+            self.job.start(3,True,True)
+            self.wait()
+            self.assertEqual(motor.call_args.args[1],self.folder/'33 (2).png')
+
+    def test_diagnostico_por_arquivo(self):
+        paths=[]
+        for i,data in enumerate([b'',b'GIF89a'+bytes(20),b'\xff\xd8\xff',b'nao identificado']):
+            p=self.folder/f'erro{i}.jpg'
+            p.write_bytes(data)
+            paths.append(p)
+        self.job.load(paths)
+        self.job.start(2,True,False)
+        self.wait()
+        for row,cause in zip(self.job.rows,['vazio','GIF','JPEG','identificar']):
+            self.assertIn(cause,row['info'])
+            self.assertEqual(row['status'],'error')
+        report=self.job.status()['report']
+        self.assertNotIn(str(self.folder),report)
+        self.assertNotIn('erro0.jpg',report)
+        self.assertIn('Falhas registradas: 4',report)
+
+    def test_erro_imprevisto_nao_expoe_caminho(self):
+        with patch('ampliar.upscale_one',side_effect=RuntimeError(str(self.files[0]))):
+            self.job.start(2,True,False)
+            self.wait()
+        report=self.job.status()['report']
+        self.assertIn('RuntimeError',report)
+        self.assertNotIn(str(self.files[0]),report)

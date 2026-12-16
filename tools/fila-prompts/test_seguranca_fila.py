@@ -26,7 +26,7 @@ class TestFilaSegura(TestCase):
         funcoes = {f.__name__: f for f in M['_funcoes'](self.api)}
         self.assertEqual(list(inspect.getfullargspec(funcoes['save']).args),['id','title','body'])
         self.assertNotIn('_restore_target',funcoes)
-        self.assertEqual(len(funcoes),21)
+        self.assertEqual(len(funcoes),23)
         self.assertNotIn('_receber_arquivos',funcoes)
         self.assertEqual(list(inspect.signature(funcoes['accept_drop']).parameters),['token'])
         self.assertEqual(list(inspect.signature(funcoes['open_licenses']).parameters),[])

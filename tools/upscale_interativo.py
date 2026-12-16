@@ -74,9 +74,9 @@ def _restore_tones(source: Image.Image, prediction: Image.Image) -> Image.Image:
     return prediction
 
 
-def validar_local(p):
+def validar_local(p, *, entrada=False):
     if (not p.is_absolute() or len(p.drive) != 2 or ':' in str(p)[2:]
-            or p.is_reserved() or p.suffix.lower() not in IMAGE_EXTS
+            or p.is_reserved() or (not entrada and p.suffix.lower() not in IMAGE_EXTS)
             or win32file.GetDriveType(p.anchor) == 4 or p.is_symlink()):
         raise ValueError('Selecione uma imagem local.')
     real = p.parent.resolve(strict=True)
@@ -100,7 +100,7 @@ def pasta_copias(pasta):
 def upscale_one(src: Path, dest: Path, scale: float, *, fast: bool = False, informar=print) -> tuple[bool, str]:
     if scale not in (2,3) or type(fast) is not bool:
         raise ValueError('Opções inválidas.')
-    validar_local(src)
+    validar_local(src, entrada=True)
     validar_local(dest)
     if dest != src and dest.parent != src.parent and dest.parent != pasta_copias(src.parent):
         raise ValueError('Destino inválido.')
@@ -108,8 +108,8 @@ def upscale_one(src: Path, dest: Path, scale: float, *, fast: bool = False, info
     with Image.open(src, formats=('JPEG','PNG','WEBP')) as im:
         if getattr(im,'is_animated',False):
             raise ValueError('Imagem animada')
-        if im.format != ('JPEG' if src.suffix.lower() in ('.jpg','.jpeg') else src.suffix[1:].upper()):
-            raise ValueError('Formato incompatível')
+        if im.format != ('JPEG' if dest.suffix.lower() in ('.jpg','.jpeg') else dest.suffix[1:].upper()):
+            raise ValueError('Imagem alterada')
         ow, oh = im.size
         has_alpha = "A" in im.getbands() or ("transparency" in im.info)
         restore = not has_alpha and im.mode in ("RGB", "L")
@@ -222,6 +222,10 @@ def main() -> int:
         dest = src if overwrite else (out_dir / src.name)
         print(f"({idx}/{len(images)}) Processando {src.name}...", end=" ", flush=True)
         try:
+            with Image.open(src,formats=('JPEG','PNG','WEBP')) as im:
+                ext = {'JPEG':'.jpg','PNG':'.png','WEBP':'.webp'}[im.format]
+            if src.suffix.lower()!=ext and not (ext=='.jpg' and src.suffix.lower()=='.jpeg'):
+                dest=dest.with_suffix(ext)
             ok, info = upscale_one(src, dest, scale=scale, fast=fast)
         except gpu.Pausa as erro:
             print(f"Ampliação interrompida: {erro}.")

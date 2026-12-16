@@ -76,6 +76,12 @@ progress::-webkit-progress-value { background:var(--success) }
 .empty { margin:auto; text-align:center;color:var(--muted) }
 #status:not(:empty) { font-size:13px; padding:8px; color:var(--accent);overflow-wrap:anywhere }
 #status.error { color:var(--danger) }
+#viewReport { margin:4px 0; color:var(--accent) }
+#diagnosis[open] { display:flex; flex-direction:column; gap:10px; max-height:92dvh; padding:14px }
+#reportText { flex:1 1 240px; font:13px/1.45 Consolas,monospace; user-select:text; overflow-wrap:anywhere }
+#copyNote { color:var(--muted) }
+#newVersion { display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line) }
+#showVersion { color:var(--accent); font-size:13px; padding:0 4px }
 section { gap:8px }
 .heading { gap:8px;min-height:48px }
 h2 { font-size:16px;font-weight:600; margin:0; overflow-wrap:anywhere }
