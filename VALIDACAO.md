@@ -1,5 +1,7 @@
 # Evidências · 16 de dezembro de 2026
 
+GitHub indicou v1.0.5 como versão estável mais recente com quatro anexos. Instalador baixado pelo endereço público de releases/latest com SHA-256 305e6494170f4e351baa880c453bbe936dad58e65f8a70bea6327ae4c5a4573b, igual ao local. GitHub Pages exibiu 1.0.5.
+
 1.0.5 local · Reproduzido texto coral após falha simulada sem busy. Após ajuste, Edge em 320, 410 e 480 px mostrou texto #092f26 em repouso e sob o mouse, sem transbordamento ao focar. Testada alternância com processamento ativo e inativo. Prova isolada do instalador passou com 97 arquivos.
 
 ## Tucano 1.0.5

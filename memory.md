@@ -1,5 +1,7 @@
 # Continuidade
 
+Publicada a v1.0.5 em 16/12/2026 a partir de 3937ee6. O site e o download público foram conferidos. O caso original de 33.jpg continua sem diagnóstico conclusivo.
+
 1.0.5 local · Em ui/upscale.js, updateBatch atribui um único estilo ao botão principal. Quando busy vinha ausente, toggle podia acumular danger e accent. Correção conferida no Edge.
 
 1.0.5 preparada em 16/12/2026. Uma extensão errada era motivo de rejeição mesmo com conteúdo válido. Batch agora corrige o destino antes do processamento. A 1.0.4 não consulta o GitHub e precisa ser atualizada manualmente.

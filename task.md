@@ -1,5 +1,7 @@
 # Operação do projeto
 
+Publicação 1.0.5 concluída em 16/12/2026. Para falhas na leitura, solicitar o relatório gerado na nova versão antes de fechar a janela ou iniciar outro lote.
+
 Na regressão do botão principal, simule falha com e sem indicador de processamento e confira a transição entre parar e ampliar de novo.
 
 Testar divergências de extensão e conteúdos inválidos no mesmo lote, confirmar as cópias e revisar o relatório. Atualizar VERSION em diagnostico.py nas próximas compilações. Conferir o aviso com versão posterior, versão igual e rede indisponível.
