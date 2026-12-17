@@ -22,9 +22,34 @@ for (const option of themes) {
     for (const item of themes) item.setAttribute('aria-pressed', String(item===option));
   });
 }
-const requirements = document.querySelector('#requisitos');
-document.querySelector('a[href="#requisitos"]').addEventListener('click', () => { requirements.open = true; });
-if (location.hash === '#requisitos' || location.hash === '#flow') document.querySelector(location.hash).open = true;
+function revealDetails() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target instanceof HTMLDetailsElement) {
+    target.open = true;
+    target.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange', revealDetails);
+revealDetails();
+for (const link of document.querySelectorAll('a[href="#requisitos"], a[href="#aviso"]')) {
+  link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true; });
+}
+const guide = document.getElementById('guia');
+const trigger = document.getElementById('abrir-guia');
+if (typeof guide.showModal === 'function') {
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.addEventListener('click', event => {
+    event.preventDefault();
+    guide.showModal();
+    guide.scrollTop = 0;
+  });
+  guide.addEventListener('click', event => {
+    if (event.target !== guide) return;
+    const box = guide.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right ||
+        event.clientY < box.top || event.clientY > box.bottom) guide.close();
+  });
+}
 if (location.hostname.endsWith('.github.io')) {
   const owner = location.hostname.split('.')[0];
   const repo = location.pathname.split('/')[1];
