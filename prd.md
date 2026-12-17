@@ -39,3 +39,8 @@ O menu opcional deve permitir carregar uma pasta local inteira mesmo quando o Wi
 ## 1.0.7 · 17/12/2026
 
 O usuário deve atualizar a instalação reconhecida sem desinstalar manualmente. Versões anteriores à 1.0.5 exigem baixar o instalador diretamente.
+
+
+## 1.0.8 · 17/12/2026
+
+Oferecer ampliação direta de uma única imagem local em 3× rápido com sufixo _3x, preservando original e cópias existentes. Manter WebP e o fluxo de fila.

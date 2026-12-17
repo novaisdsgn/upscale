@@ -10,13 +10,13 @@ SetCompressor zlib
 
 Name "Tucano"
 OutFile "${DESTINO}"
-VIProductVersion "1.0.7.0"
+VIProductVersion "1.0.8.0"
 VIAddVersionKey "ProductName" "Tucano"
-VIAddVersionKey "ProductVersion" "1.0.7"
+VIAddVersionKey "ProductVersion" "1.0.8"
 VIAddVersionKey "FileDescription" "Instalador do Tucano para Windows x64"
-VIAddVersionKey "FileVersion" "1.0.7"
+VIAddVersionKey "FileVersion" "1.0.8"
 VIAddVersionKey "LegalCopyright" "Léo Novais"
-BrandingText "Tucano 1.0.7"
+BrandingText "Tucano 1.0.8"
 Var Instalando
 Var Anterior
 !ifndef PROVA
@@ -32,6 +32,7 @@ Var RegistroAntigo
 !define VERBO "shell\TucanoUpscale"
 !define PASTAKEY "Software\Classes\Directory\shell\TucanoPasta"
 !define CMDPASTA '"$INSTDIR\Upscale.exe" --pasta "%1"'
+!define RAPIDO '"$INSTDIR\Upscale.exe" --ampliar "%1"'
 !define COMANDO '"$INSTDIR\Upscale.exe" --menu "%1"'
 
 ; Em prova o destino é fixado na compilação. /D não muda nenhum dos destinos.
@@ -202,28 +203,28 @@ Function .onInit
 FunctionEnd
 
 ; Mesmo que haja um menu criado pela versão de desenvolvimento, ele é preservado.
-!macro MenuAdicionar ext
-    !define CHAVE "${MENU}\.${ext}\${VERBO}"
+!macro MenuAdicionar ext verbo chaveMenu rotulo modelo comandoMenu
+    !define CHAVE "${MENU}\.${ext}\${verbo}"
     !insertmacro ExisteChave "${CHAVE}"
     ${If} $9 = 2
-        WriteRegStr HKCU "${CHAVE}" "" "Tucano"
-        WriteRegStr HKCU "${CHAVE}" "MUIVerb" "Tucano"
-        WriteRegStr HKCU "${CHAVE}" "MultiSelectModel" "Player"
+        WriteRegStr HKCU "${CHAVE}" "" "${rotulo}"
+        WriteRegStr HKCU "${CHAVE}" "MUIVerb" "${rotulo}"
+        WriteRegStr HKCU "${CHAVE}" "MultiSelectModel" "${modelo}"
         WriteRegStr HKCU "${CHAVE}" "NeverDefault" ""
-        WriteRegStr HKCU "${CHAVE}\command" "" '${COMANDO}'
-        WriteRegDWORD HKCU "${REGISTRO}" "Menu.${ext}" 1
+        WriteRegStr HKCU "${CHAVE}\command" "" '${comandoMenu}'
+        WriteRegDWORD HKCU "${REGISTRO}" "${chaveMenu}.${ext}" 1
     ${Else}
         StrCpy $7 1
     ${EndIf}
     !undef CHAVE
 !macroend
 
-!macro MenuRemover ext
-    !define CHAVE "${MENU}\.${ext}\${VERBO}"
-    ReadRegDWORD $1 HKCU "${REGISTRO}" "Menu.${ext}"
+!macro MenuRemover ext verbo chaveMenu comandoMenu
+    !define CHAVE "${MENU}\.${ext}\${verbo}"
+    ReadRegDWORD $1 HKCU "${REGISTRO}" "${chaveMenu}.${ext}"
     ReadRegStr $2 HKCU "${CHAVE}\command" ""
     ${If} $1 = 1
-    ${AndIf} $2 == '${COMANDO}'
+    ${AndIf} $2 == '${comandoMenu}'
         DeleteRegValue HKCU "${CHAVE}\command" ""
         DeleteRegKey /ifempty HKCU "${CHAVE}\command"
         DeleteRegValue HKCU "${CHAVE}" ""
@@ -326,7 +327,7 @@ Section "Tucano" APP
     ${EndIf}
     !ifndef PROVA
         WriteRegStr HKCU "${REGISTRO}" "DisplayName" "Tucano"
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.7"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.8"
         WriteRegStr HKCU "${REGISTRO}" "InstallLocation" "$INSTDIR"
         WriteRegStr HKCU "${REGISTRO}" "DisplayIcon" "$INSTDIR\Upscale.exe"
         WriteRegStr HKCU "${REGISTRO}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
@@ -343,10 +344,14 @@ SectionEnd
 Section "Menu de imagens do Windows" MENUIMG
     !ifndef PROVA
         StrCpy $7 0
-        !insertmacro MenuAdicionar jpg
-        !insertmacro MenuAdicionar jpeg
-        !insertmacro MenuAdicionar png
-        !insertmacro MenuAdicionar webp
+        !insertmacro MenuAdicionar jpg "${VERBO}" Menu Tucano Player '${COMANDO}'
+        !insertmacro MenuAdicionar jpg "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
+        !insertmacro MenuAdicionar jpeg "${VERBO}" Menu Tucano Player '${COMANDO}'
+        !insertmacro MenuAdicionar jpeg "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
+        !insertmacro MenuAdicionar png "${VERBO}" Menu Tucano Player '${COMANDO}'
+        !insertmacro MenuAdicionar png "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
+        !insertmacro MenuAdicionar webp "${VERBO}" Menu Tucano Player '${COMANDO}'
+        !insertmacro MenuAdicionar webp "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
         !insertmacro ExisteChave "${PASTAKEY}"
         ${If} $9 = 2
             WriteRegStr HKCU "${PASTAKEY}" "" "Tucano - Ampliar imagens da pasta"
@@ -437,10 +442,14 @@ Section "Uninstall"
         !insertmacro Recusar "Feche o Tucano e as automações em execução. Depois repita a desinstalação."
     ${EndIf}
     !ifndef PROVA
-        !insertmacro MenuRemover jpg
-        !insertmacro MenuRemover jpeg
-        !insertmacro MenuRemover png
-        !insertmacro MenuRemover webp
+        !insertmacro MenuRemover jpg "${VERBO}" Menu '${COMANDO}'
+        !insertmacro MenuRemover jpg "shell\TucanoAmpliar" Direto '${RAPIDO}'
+        !insertmacro MenuRemover jpeg "${VERBO}" Menu '${COMANDO}'
+        !insertmacro MenuRemover jpeg "shell\TucanoAmpliar" Direto '${RAPIDO}'
+        !insertmacro MenuRemover png "${VERBO}" Menu '${COMANDO}'
+        !insertmacro MenuRemover png "shell\TucanoAmpliar" Direto '${RAPIDO}'
+        !insertmacro MenuRemover webp "${VERBO}" Menu '${COMANDO}'
+        !insertmacro MenuRemover webp "shell\TucanoAmpliar" Direto '${RAPIDO}'
         ReadRegDWORD $1 HKCU "${REGISTRO}" "Menu.Pasta"
         ReadRegStr $2 HKCU "${PASTAKEY}\command" ""
         ${If} $1 = 1

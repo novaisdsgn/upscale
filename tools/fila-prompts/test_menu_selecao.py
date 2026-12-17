@@ -8,6 +8,50 @@ from menu_selecao import selecionar
 
 
 class TestSelecao(unittest.TestCase):
+    def test_menu_instalado_tem_prioridade(self):
+        import menu_selecao as menu
+        with patch.object(menu, 'get_value', side_effect=lambda k,n='': 'instalado' if n=='InstallLocation' else None), patch.object(menu, 'set_value') as gravar:
+            with self.assertRaisesRegex(RuntimeError,'instalado'):
+                menu.registrar()
+            gravar.assert_not_called()
+
+    def test_ampliar_direto(self):
+        import runpy
+        direto = runpy.run_path(str(Path(__file__).with_name('fila_flow.pyw')))['ampliar_direto']
+        imagem = str(Path(__file__).with_name('ação & espaço.jpg'))
+        with patch('ampliar.Batch') as classe:
+            for arquivos in ([], [imagem, imagem], ['relativa.png'], [imagem+'.psd']):
+                with self.assertRaises(ValueError):
+                    direto(arquivos)
+            classe.assert_not_called()
+            lote = classe.return_value
+            lote.start.return_value = {'busy':True}
+            lote.status.return_value = {'busy':False,'rows':[{'status':'done'}]}
+            direto([imagem])
+            classe.assert_called_once_with(direto=True)
+            lote.load.assert_called_once_with([imagem])
+            lote.start.assert_called_once_with(3,True,False)
+            lote.start.return_value = {'busy':False,'rows':[{'status':'protected','info':'Já ampliada'}]}
+            with self.assertRaisesRegex(ValueError,'Já ampliada'):
+                direto([imagem])
+
+    def test_direto_preserva_destino(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/'arte.png'
+            Image.new('RGB',(12,14)).save(src)
+            original = src.read_bytes()
+            dest = src.with_name('arte_3x.png')
+            dest.write_bytes(b'preservar')
+            lote = Batch(direto=True)
+            lote.load([src])
+            with patch('ampliar.REALESRGAN_EXE',src), patch('ampliar.MODELS_DIR'), patch('ampliar.threading.Thread.start',lambda t:t.run()), patch('ampliar.upscale_one') as motor:
+                estado = lote.start(3,True,False)
+                self.assertEqual(estado['rows'][0]['status'],'error')
+                motor.assert_not_called()
+            self.assertEqual(dest.read_bytes(),b'preservar')
+            self.assertEqual(src.read_bytes(),original)
+            self.assertEqual(len(list(src.parent.iterdir())),2)
+
     def test_menu_pasta(self):
         from menu_upscale import imagens_da_pasta
         with tempfile.TemporaryDirectory() as tmp:

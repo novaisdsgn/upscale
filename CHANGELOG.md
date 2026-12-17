@@ -1,5 +1,11 @@
 # Tucano — Histórico de alterações
 
+## 1.0.8 · 17/12/2026
+
+- **Ampliar** no botão direito de um JPG, JPEG, PNG ou WebP cria uma cópia em 3× rápido na mesma pasta, como foto_3x.jpg. Se a cópia existir, o Tucano avisa e preserva os arquivos.
+- **Tucano** abre a fila para conferir as imagens e escolher opções. No Windows 11, consulte também **Mostrar mais opções**. O menu experimental das fontes evita tomar o lugar do aplicativo instalado.
+- A barra de título mostra a versão. O guia de automação voltou ao rodapé do site.
+
 ## 1.0.7 · 17/12/2026
 
 - Feche o Tucano e execute o instalador. Ele prepara o motor antes de substituir a instalação reconhecida. O instalador mantém as escolhas de menu e atalho e preserva arquivos extras.

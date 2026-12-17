@@ -96,6 +96,9 @@ def registrar(remove=False):
     command = f'"{python}" -E -s -B "{HOME}"'
     if not python.is_file() or get_value(SERVER) not in (None, command):
         raise RuntimeError('Confira a instalação do menu.')
+    installed = r'Software\Microsoft\Windows\CurrentVersion\Uninstall\TucanoUpscale'
+    if not remove and get_value(installed, 'InstallLocation'):
+        raise RuntimeError('O Tucano instalado já controla o menu. Use o comando da instalação.')
     if remove:
         parar()
     else:

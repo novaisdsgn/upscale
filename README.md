@@ -70,3 +70,8 @@ Confira o contador. Nova rodada arquiva a fila anterior. Para usar o [Google Flo
 O código próprio está sob a [licença MIT](LICENSE). Preserve o aviso de copyright e a licença ao redistribuir o código ou partes substanciais. Os demais componentes continuam sujeitos aos [avisos e termos de seus autores](tools/fila-prompts/release/licenses/CREDITOS.txt). A licença deste repositório não concede direitos sobre marcas de terceiros, seus serviços ou os modelos externos.
 
 O projeto usa [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) e [Real-ESRGAN ncnn Vulkan](https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan). Não há vínculo com o Google. O ícone do tucano abre Sobre e licenças no programa. O site está na pasta docs.
+
+
+## 1.0.8 · 17/12/2026
+
+Com o menu opcional instalado, use **Ampliar** em um arquivo para gerar uma cópia 3× rápida ao lado do original, com sufixo _3x. Para a fila e os ajustes, use **Tucano**. No Explorer do Windows 11, procure em Mostrar mais opções.

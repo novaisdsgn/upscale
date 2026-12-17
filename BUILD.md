@@ -44,4 +44,4 @@ A prova usa uma pasta temporária, sem registrar atalhos nem o menu do Windows. 
 
 ## Página de download
 
-O site está em docs e pode ser servido pelo GitHub Pages a partir do branch principal. Para a versão 1.0.7, o script do site usa o repositório da URL do Pages, a tag v1.0.7 e os anexos Tucano-Setup.exe, Tucano-Fontes.zip, Tucano-Automacao.md e SHA256SUMS.txt. Localmente, o site espera os quatro arquivos ao lado da pasta do projeto, dois níveis acima de docs/index.html. Ajuste os nomes e a tag para versões futuras.
+O site está em docs e pode ser servido pelo GitHub Pages a partir do branch principal. Para a versão 1.0.8, o script do site usa o repositório da URL do Pages, a tag v1.0.8 e os anexos Tucano-Setup.exe, Tucano-Fontes.zip, Tucano-Automacao.md e SHA256SUMS.txt. Localmente, o site espera os quatro arquivos ao lado da pasta do projeto, dois níveis acima de docs/index.html. Ajuste os nomes e a tag para versões futuras.

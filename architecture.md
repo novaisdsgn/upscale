@@ -41,3 +41,8 @@ O instalador registra o verbo TucanoPasta por usuário, se livre. Upscale.exe --
 ## 1.0.7 · 17/12/2026
 
 setup.nsi confere o registro e o destino do usuário e prepara os binários e o motor antes de chamar o desinstalador anterior. Na mesma pasta, usa o sufixo .novo para preparação e .preservado para sobras. O nome do perfil antigo vem do diretório de instalação reconhecido. A consulta de versões usa o GitHub e intervalo mínimo de 60 segundos no processo.
+
+
+## 1.0.8 · 17/12/2026
+
+O verbo TucanoAmpliar usa MultiSelectModel Single e --ampliar. fila_flow.pyw despacha Batch(direto=True) antes de criar a janela. O verbo TucanoUpscale mantém --menu e agrega arquivos da mesma pasta.

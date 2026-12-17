@@ -37,7 +37,8 @@ ORIENTACAO = {
 
 
 class Batch:
-    def __init__(self):
+    def __init__(self, *, direto=False):
+        self._direto = direto
         self.lock = threading.RLock()
         self.files = []
         self.rows = []
@@ -166,7 +167,9 @@ class Batch:
                                                        for ext in ('.bin','.param')):
                 return self.failure('Motor ou modelo ausente. Reinstale o Tucano.')
             folder = self.files[0].parent
-            if not overwrite:
+            if self._direto and (overwrite or len(self.files) != 1 or scale != 3 or not fast):
+                return self.failure("Escolha uma imagem para ampliar em 3× rápido.")
+            if not overwrite and not self._direto:
                 try:
                     folder = pasta_copias(folder)
                 except OSError as exc:
@@ -243,7 +246,11 @@ class Batch:
                             raise diag.Problema('Imagem animada. Exporte um único quadro.')
                     suffix=diag.sufixo(src,fmt)
                     corrected=suffix!=src.suffix
-                    if corrected:
+                    if self._direto:
+                        dest = src.with_name(f'{src.stem}_3x{suffix}')
+                        if os.path.lexists(dest):
+                            raise diag.Problema('A cópia com sufixo _3x já existe. Nenhum arquivo foi substituído.')
+                    elif corrected:
                         dest=dest.with_suffix(suffix)
                     etapa='Verificação de cópias'
                     try:
@@ -258,7 +265,7 @@ class Batch:
                             row.pop('_started',None)
                             row.update(status='protected',info=reason)
                         continue
-                    if dest!=src:
+                    if dest!=src and not self._direto:
                         index = 1
                         while os.path.lexists(dest):
                             index += 1

@@ -10,6 +10,34 @@ import winreg
 import win32process,psutil
 from pathlib import Path
 
+def ampliar_direto(args):
+    from ampliar import Batch
+    from menu_upscale import validar_nome
+    if len(args) != 1 or not Path(args[0]).is_absolute() or not validar_nome(Path(args[0]).name):
+        raise ValueError('Escolha uma única imagem JPG, PNG ou WebP.')
+    lote = Batch(direto=True)
+    lote.load(args)
+    estado = lote.start(3, True, False)
+    while estado.get('busy'):
+        time.sleep(.2)
+        estado = lote.status()
+    if estado.get('error'):
+        raise ValueError(estado['error'])
+    item = estado['rows'][0]
+    if item['status'] != 'done':
+        raise ValueError(item.get('info') or 'Não foi possível ampliar a imagem.')
+
+
+if __name__ == '__main__' and sys.argv[1:2] == ['--ampliar']:
+    try:
+        ampliar_direto(sys.argv[2:])
+    except Exception as erro:
+        aviso = str(erro) if isinstance(erro, ValueError) else 'Falha na ampliação.'
+        ctypes.windll.user32.MessageBoxW(None, aviso + ' Abra o Tucano para conferir.', 'Tucano', 48)
+        sys.exit(1)
+    sys.exit(0)
+
+
 if __name__ == '__main__' and sys.argv[1:2] == ['--pasta']:
     from menu_upscale import imagens_da_pasta
     try:
@@ -458,7 +486,8 @@ if __name__=='__main__':
             api._encerrar()
             ctypes.windll.user32.MessageBoxW(None, 'Selecione imagens disponíveis na mesma pasta.', 'Upscale', 48)
             sys.exit(1)
-    titulo = 'Tucano · Ampliador de imagens'
+    from diagnostico import VERSION
+    titulo = f'Tucano · Ampliador de imagens v{VERSION}'
     claro = _tema_claro()
     api._window=webview.create_window(titulo,html=_pagina(claro),width=480,height=632,min_size=(360,410),on_top=True,background_color='#f6faf8' if claro else '#101c1c',text_select=True)
     api._window.expose(*_funcoes(api))

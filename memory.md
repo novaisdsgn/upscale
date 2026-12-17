@@ -47,3 +47,8 @@ O Windows não ativou o receptor sob demanda neste computador. O instalador usa 
 ## 1.0.7 · 17/12/2026
 
 A instalação encontrada era 1.0.4, anterior ao aviso. A atualização local para 1.0.7 manteve menu e atalho. O ambiente com dados também no cache local do Codex deixou parte do perfil na origem. Foi necessário mover separadamente a fila e as calibrações restantes. Não presumir que uma pasta visível contém todo o perfil.
+
+
+## 1.0.8 · 17/12/2026
+
+O receptor experimental estava ativo e o verbo instalado ficou sem command após a atualização. Receptor removido localmente e registro da instalação restaurado. Não reativar o receptor no computador com Tucano instalado. Para seleções acima do limite do Windows, usar arraste ou comando da pasta.

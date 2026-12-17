@@ -43,3 +43,8 @@ Compilados e testados o executável e o instalador em ambiente isolado. Ao publi
 ## 1.0.7 · 17/12/2026
 
 Para atualizar, fechar o aplicativo e usar o instalador diretamente. Verificar versão, atalhos, comando de pasta e acesso à fila após a migração. Na versão aberta, verificar o diretório de dados antes de iniciar uma fila nova.
+
+
+## 1.0.8 · 17/12/2026
+
+Conferir o registro de TucanoUpscale e TucanoAmpliar após atualizar. Uma seleção múltipla deve oferecer só Tucano entre os dois. Conferir o destino da cópia direta e o título da fila.

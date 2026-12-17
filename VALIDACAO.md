@@ -85,3 +85,8 @@ Menu clássico consultado com 1, 10, 100, 101 e 183 itens. A invocação pelo Wi
 ## 1.0.7 · 17/12/2026
 
 71 testes passaram. Prova NSIS com instalação limpa, pasta desconhecida recusada, atualização sobre a mesma versão, arquivo extra preservado e desinstalação. No computador de uso, 1.0.4 → 1.0.7, quatro arquivos de prompts com hashes iguais após complemento manual da migração. CLI reconheceu os três modelos. Teste simulado do aviso em JavaScript cobriu dispensa e versão posterior. Consulta real simulando cliente 1.0.5 detectou 1.0.6. Rodapé conferido no Edge a 390 e 1280 px.
+
+
+## 1.0.8 · 17/12/2026
+
+Teste real de JPG, PNG e WebP em 3× sem janela, de 104 × 120 para 312 × 360. Menu clássico acionado com um JPG e depois 14 JPGs em desktop isolado, gerando uma cópia e uma fila de 14 com título v1.0.8. RustyFiles exibiu Ampliar e Tucano no primeiro menu para um JPG. Clique com 14 no RustyFiles não verificado. Rodapé local inspecionado em 390 e 1280 px.

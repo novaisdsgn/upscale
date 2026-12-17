@@ -39,3 +39,8 @@ O modo de pasta exclui subpastas e links simbólicos, aceita JPG, JPEG, PNG e We
 ## 1.0.7 · 17/12/2026
 
 Não substituir pastas desconhecidas nem mesclar perfis em conflito. A troca não é transacional. Conferir as pastas após falhas de permissão ou redirecionamento do Windows.
+
+
+## 1.0.8 · 17/12/2026
+
+Recusar seleção múltipla, substituição e destino ocupado no modo direto. A ativação do receptor das fontes não deve ocultar o comando instalado.
