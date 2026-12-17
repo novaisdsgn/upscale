@@ -42,3 +42,8 @@ Tema claro na versão aberta com persistência por usuário. O seletor inicial m
 ## 1.0.6 · 17/12/2026
 
 O Windows não ativou o receptor sob demanda neste computador. O instalador usa --pasta para lotes completos. Confirmada a abertura de 183 JPGs pelo executável sem serviço de login. Para subconjuntos grandes, arrastar a seleção.
+
+
+## 1.0.7 · 17/12/2026
+
+A instalação encontrada era 1.0.4, anterior ao aviso. A atualização local para 1.0.7 manteve menu e atalho. O ambiente com dados também no cache local do Codex deixou parte do perfil na origem. Foi necessário mover separadamente a fila e as calibrações restantes. Não presumir que uma pasta visível contém todo o perfil.

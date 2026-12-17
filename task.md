@@ -38,3 +38,8 @@ Atualizados o changelog e o comunicado da versão em teste. Conferir tema, abas 
 ## 1.0.6 · 17/12/2026
 
 Compilados e testados o executável e o instalador em ambiente isolado. Ao publicar, conferir a versão estável, o site, os quatro arquivos e seus hashes. A prova isolada não grava o menu real.
+
+
+## 1.0.7 · 17/12/2026
+
+Para atualizar, fechar o aplicativo e usar o instalador diretamente. Verificar versão, atalhos, comando de pasta e acesso à fila após a migração. Na versão aberta, verificar o diretório de dados antes de iniciar uma fila nova.

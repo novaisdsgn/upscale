@@ -43,7 +43,7 @@ def _remover(pasta, tipo):
 
 
 def recuperar(base, tipo):
-    prefixo = f'.designbr-{tipo}-'
+    prefixo = f'.tucano-{tipo}-'
     for pasta in base.glob(prefixo+'*'):
         m = re.fullmatch(re.escape(prefixo)+r'([0-9]{1,10})-([0-9]{1,15})-[a-f0-9]{32}', pasta.name)
         if not m:
@@ -71,7 +71,7 @@ def sessao(base, tipo):
         raise OSError('Pasta temporária redirecionada')
     recuperar(base,tipo)
     criado = int(psutil.Process().create_time()*1000)
-    pasta = base/f'.designbr-{tipo}-{os.getpid()}-{criado}-{uuid.uuid4().hex}'
+    pasta = base/f'.tucano-{tipo}-{os.getpid()}-{criado}-{uuid.uuid4().hex}'
     pasta.mkdir()
     try:
         yield pasta
@@ -100,4 +100,4 @@ def sessao(base, tipo):
 
 
 def perfil_web():
-    return sessao(Path(os.environ['LOCALAPPDATA'])/'DesignBRUpscale'/'webview','webview')
+    return sessao(Path(os.environ['LOCALAPPDATA'])/'TucanoUpscale'/'webview','webview')

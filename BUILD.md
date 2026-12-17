@@ -8,7 +8,7 @@ No PowerShell, na raiz do projeto, execute as linhas abaixo em ordem. Interrompa
 
 ```powershell
 $raiz = (Get-Location).Path
-$t = Join-Path $raiz '_TRABALHO_DesignBR\entrega'
+$t = Join-Path $raiz '_TRABALHO_Tucano\entrega'
 if (Test-Path -LiteralPath $t) { throw 'Use uma pasta de compilação nova.' }
 New-Item -ItemType Directory -Path "$t\setup" | Out-Null
 $env:TEMP = $t
@@ -30,7 +30,7 @@ O status antes da instalação deve informar engine_present falso. Não inclua m
 
 ## Instalador
 
-Baixe o [NSIS 3.13 ZIP oficial](https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download) e salve como `_TRABALHO_DesignBR\entrega\setup\nsis-official.zip`. O script compara o hash esperado. Ainda em tools/fila-prompts, execute primeiro a prova isolada.
+Baixe o [NSIS 3.13 ZIP oficial](https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download) e salve como `_TRABALHO_Tucano\entrega\setup\nsis-official.zip`. O script compara o hash esperado. Ainda em tools/fila-prompts, execute primeiro a prova isolada.
 
 ```powershell
 & $py -I -B release\setup_build.py --prova
@@ -44,4 +44,4 @@ A prova usa uma pasta temporária, sem registrar atalhos nem o menu do Windows. 
 
 ## Página de download
 
-O site está em docs e pode ser servido pelo GitHub Pages a partir do branch principal. Para a versão 1.0.6, o script do site usa o repositório da URL do Pages, a tag v1.0.6 e os anexos Tucano-Setup.exe, Tucano-Fontes.zip, Tucano-Automacao.md e SHA256SUMS.txt. Localmente, o site espera os quatro arquivos ao lado da pasta do projeto, dois níveis acima de docs/index.html. Ajuste os nomes e a tag para versões futuras.
+O site está em docs e pode ser servido pelo GitHub Pages a partir do branch principal. Para a versão 1.0.7, o script do site usa o repositório da URL do Pages, a tag v1.0.7 e os anexos Tucano-Setup.exe, Tucano-Fontes.zip, Tucano-Automacao.md e SHA256SUMS.txt. Localmente, o site espera os quatro arquivos ao lado da pasta do projeto, dois níveis acima de docs/index.html. Ajuste os nomes e a tag para versões futuras.

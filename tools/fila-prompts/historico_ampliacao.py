@@ -26,7 +26,7 @@ def chave(path):
 
 @contextmanager
 def banco():
-    base = Path(os.environ["LOCALAPPDATA"]) / "DesignBRUpscale" / "ampliacao"
+    base = Path(os.environ["LOCALAPPDATA"]) / "TucanoUpscale" / "ampliacao"
     base.mkdir(parents=True, exist_ok=True)
     db = base / "resultados.sqlite3"
     if redirecionado(base.parent) or redirecionado(base) or (

@@ -34,3 +34,8 @@ O tema independe da ativação dos prompts. Se a gravação falhar, manter a esc
 ## 1.0.6 · 17/12/2026
 
 O modo de pasta exclui subpastas e links simbólicos, aceita JPG, JPEG, PNG e WebP locais e aguarda a confirmação de ampliação. Nenhum receptor é configurado no login.
+
+
+## 1.0.7 · 17/12/2026
+
+Não substituir pastas desconhecidas nem mesclar perfis em conflito. A troca não é transacional. Conferir as pastas após falhas de permissão ou redirecionamento do Windows.

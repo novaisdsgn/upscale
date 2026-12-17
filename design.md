@@ -36,3 +36,8 @@ Sol ou lua logo após Fixar. A dica e o nome acessível indicam o tema de destin
 ## 1.0.6 · 17/12/2026
 
 No menu opcional de pasta, “Tucano - Ampliar imagens da pasta” abre a fila para conferência. No site, Claro e Escuro alternam a prévia da fila.
+
+
+## 1.0.7 · 17/12/2026
+
+O aviso de versão volta a ser consultado a cada 30 minutos e na reconexão, respeitando o intervalo mínimo. Dispensar oculta a versão atual na sessão. O guia de automação está no GitHub.

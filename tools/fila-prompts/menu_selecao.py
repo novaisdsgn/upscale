@@ -105,7 +105,7 @@ def registrar(remove=False):
         set_value(COM + r'\PythonCOM', '', '__main__.Selecao')
     for ext in EXTENSOES:
         parent = BASE + '\\SystemFileAssociations\\' + ext + '\\shell\\'
-        old = parent + 'DesignBRUpscale'
+        old = parent + 'TucanoUpscale'
         new = parent + 'TucanoSelecao'
         target = new + r'\DropTarget'
         if remove:

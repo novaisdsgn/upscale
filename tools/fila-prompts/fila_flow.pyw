@@ -42,7 +42,7 @@ from envio_windows import paste,browser,win
 
 BASE=Path(__file__).resolve().parent
 
-TEMA_CHAVE = r"Software\DesignBRUpscale\Interface"
+TEMA_CHAVE = r"Software\TucanoUpscale\Interface"
 
 
 def _tema_claro():
@@ -157,7 +157,7 @@ class Api:
         self._window=None
         self._batch = Batch()
         self._drop = None
-        self._consultou = False
+        self._proxima_consulta = 0
         self._nova = ''
 
     def _abrir(self):
@@ -349,9 +349,9 @@ class Api:
 
     def nova_versao(self):
         with self.lock:
-            if self._consultou or self._fechando.is_set():
+            if time.monotonic() < self._proxima_consulta or self._fechando.is_set():
                 return self._nova
-            self._consultou=True
+            self._proxima_consulta = time.monotonic() + 60
         self._nova=atualizacao.verificar()
         return self._nova
 

@@ -11,7 +11,7 @@ import tempfile
 import zipfile
 
 RELEASE = Path(__file__).resolve().parent
-BASE = RELEASE.parents[2] / '_TRABALHO_DesignBR' / 'entrega'
+BASE = RELEASE.parents[2] / '_TRABALHO_Tucano' / 'entrega'
 SETUP = BASE / 'setup'
 PACOTE = BASE / 'dist' / 'Upscale'
 # https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download
@@ -116,6 +116,10 @@ def verificar(pacote):
         exe = raiz / 'Teste.exe'
         destino = raiz / 'programa'
         arquivos = compilar(pacote, exe, prova=True)
+        destino.mkdir()
+        if not subprocess.run([str(exe), '/S'], timeout=30, cwd=raiz).returncode:
+            raise ValueError('Pasta desconhecida aceita.')
+        destino.rmdir()
         env = dict(os.environ, TMP=str(raiz), TEMP=str(raiz))
         subprocess.run([str(exe), '/S'], check=True, timeout=240, cwd=raiz, env=env)
         modelos=json.loads((pacote/'_internal/realesrgan-0.2.5.0.sha256.json').read_text('utf8'))
@@ -127,9 +131,10 @@ def verificar(pacote):
                 raise ValueError(f'Arquivo divergente: {caminho}')
         extra = destino / '_internal' / 'manter.sentinela'
         extra.write_bytes(b'preservar')
-        resultado = subprocess.run([str(exe), '/S'], timeout=30, cwd=raiz, env=env)
-        if resultado.returncode == 0:
-            raise ValueError('A instalação permitiu substituir uma pasta existente.')
+        subprocess.run([str(exe), '/S'], check=True, timeout=240, cwd=raiz, env=env)
+        extra = raiz / 'programa.preservado' / '_internal' / 'manter.sentinela'
+        if extra.read_bytes() != b'preservar' or any(digest(destino / c) != digest(pacote / c) for c in arquivos):
+            raise ValueError('Atualização incompleta.')
         uninstaller = destino / 'Desinstalar.exe'
         remover = f'"{uninstaller}" /S _?={destino}'
         exe_bloqueado = destino / 'Upscale.exe'

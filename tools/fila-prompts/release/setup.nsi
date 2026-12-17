@@ -10,18 +10,26 @@ SetCompressor zlib
 
 Name "Tucano"
 OutFile "${DESTINO}"
-VIProductVersion "1.0.6.0"
+VIProductVersion "1.0.7.0"
 VIAddVersionKey "ProductName" "Tucano"
-VIAddVersionKey "ProductVersion" "1.0.6"
+VIAddVersionKey "ProductVersion" "1.0.7"
 VIAddVersionKey "FileDescription" "Instalador do Tucano para Windows x64"
-VIAddVersionKey "FileVersion" "1.0.6"
+VIAddVersionKey "FileVersion" "1.0.7"
 VIAddVersionKey "LegalCopyright" "Léo Novais"
-BrandingText "Tucano 1.0.6"
+BrandingText "Tucano 1.0.7"
 Var Instalando
-!define REGISTRO "Software\Microsoft\Windows\CurrentVersion\Uninstall\DesignBRUpscale"
+Var Anterior
+!ifndef PROVA
+Var PerfilAntigo
+!endif
+!ifndef PROVA
+Var RegistroAntigo
+!endif
+!define APPS "Software\Microsoft\Windows\CurrentVersion\Uninstall"
+!define REGISTRO "Software\Microsoft\Windows\CurrentVersion\Uninstall\TucanoUpscale"
 !define RUNTIME "Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 !define MENU "Software\Classes\SystemFileAssociations"
-!define VERBO "shell\DesignBRUpscale"
+!define VERBO "shell\TucanoUpscale"
 !define PASTAKEY "Software\Classes\Directory\shell\TucanoPasta"
 !define CMDPASTA '"$INSTDIR\Upscale.exe" --pasta "%1"'
 !define COMANDO '"$INSTDIR\Upscale.exe" --menu "%1"'
@@ -30,7 +38,7 @@ Var Instalando
 !ifdef PROVA
     !define PASTA "${PROVA}\programa"
 !else
-    !define PASTA "$LOCALAPPDATA\Programs\DesignBRUpscale"
+    !define PASTA "$LOCALAPPDATA\Programs\TucanoUpscale"
 !endif
 InstallDir "${PASTA}"
 !define MUI_ICON "upscale.ico"
@@ -97,8 +105,70 @@ Function .onInit
         !insertmacro Recusar "Para instalar o Tucano, use Windows 10 ou 11 em um computador x64."
     ${EndIf}
     !insertmacro ConferirRaiz
+    SetRegView 64
     ${If} $0 != -1
-        !insertmacro Recusar "O destino já existe. Para reinstalar, primeiro desinstale o Tucano. Se você guardou outros arquivos nessa pasta, mova-os antes de continuar."
+        StrCpy $Anterior "$INSTDIR"
+        !ifndef PROVA
+        StrCpy $RegistroAntigo "${REGISTRO}"
+        !endif
+    ${EndIf}
+    !ifndef PROVA
+        ${If} $Anterior == ""
+            FindFirst $4 $5 "$LOCALAPPDATA\Programs\????????Upscale"
+            ${DoWhile} $5 != ""
+                ReadRegStr $1 HKCU "${APPS}\$5" "DisplayName"
+                ${If} $1 == "Tucano"
+                    StrCpy $PerfilAntigo "$5"
+                    StrCpy $Anterior "$LOCALAPPDATA\Programs\$5"
+                    StrCpy $RegistroAntigo "${APPS}\$5"
+                    ${ExitDo}
+                ${EndIf}
+                FindNext $4 $5
+            ${Loop}
+            FindClose $4
+        ${EndIf}
+    !endif
+    ${If} $Anterior != ""
+        !insertmacro ConferirPasta "$Anterior"
+        !insertmacro ConferirPasta "$Anterior\Desinstalar.exe"
+        ${IfNot} ${FileExists} "$Anterior\Desinstalar.exe"
+        ${OrIfNot} ${FileExists} "$Anterior\Upscale.exe"
+            !insertmacro Recusar "A pasta existente não contém uma instalação completa do Tucano."
+        ${EndIf}
+        !ifndef PROVA
+            ReadRegStr $1 HKCU "$RegistroAntigo" "InstallLocation"
+            ReadRegStr $2 HKCU "$RegistroAntigo" "UninstallString"
+            ReadRegStr $3 HKCU "$RegistroAntigo" "DisplayName"
+            ${If} $1 != "$Anterior"
+            ${OrIf} $2 != '"$Anterior\Desinstalar.exe"'
+            ${OrIf} $3 != "Tucano"
+                !insertmacro Recusar "A instalação anterior não corresponde ao registro do Tucano."
+            ${EndIf}
+            ; Manter as escolhas do usuário na tela de componentes e no modo silencioso.
+            ReadRegStr $1 HKCU "$RegistroAntigo" "Desktop"
+            ${If} $1 != ""
+                SectionSetFlags 2 ${SF_SELECTED}
+            ${EndIf}
+            ReadRegDWORD $1 HKCU "$RegistroAntigo" "Menu.jpg"
+            ${If} $1 != 1
+                SectionSetFlags 1 0
+            ${EndIf}
+            ${If} $PerfilAntigo != ""
+                !insertmacro ConferirPasta "$LOCALAPPDATA\$PerfilAntigo"
+                !insertmacro ConferirPasta "$LOCALAPPDATA\TucanoUpscale"
+                ${If} $0 != -1
+                ${AndIf} ${FileExists} "$LOCALAPPDATA\$PerfilAntigo\*.*"
+                    !insertmacro Recusar "Há dois perfis locais. Nenhum foi substituído."
+                ${EndIf}
+            ${EndIf}
+        !endif
+        ${If} $Anterior == "$INSTDIR"
+            !insertmacro ConferirPasta "$INSTDIR.preservado"
+            ${If} $0 != -1
+                !insertmacro Recusar "Guarde os arquivos da pasta TucanoUpscale.preservado em outro local antes de continuar."
+            ${EndIf}
+            StrCpy $INSTDIR "${PASTA}.novo"
+        ${EndIf}
     ${EndIf}
     StrLen $1 "$INSTDIR"
     IntOp $1 $1 + ${MAIOR_CAMINHO}
@@ -125,6 +195,7 @@ Function .onInit
     !ifndef PROVA
         !insertmacro ExisteChave "${REGISTRO}"
         ${If} $9 != 2
+        ${AndIf} $Anterior != "${PASTA}"
             !insertmacro Recusar "Já há um registro do Tucano. Confira Aplicativos instalados antes de continuar."
         ${EndIf}
     !endif
@@ -207,9 +278,55 @@ Section "Tucano" APP
     motorPronto:
     ClearErrors
     WriteUninstaller "$INSTDIR\Desinstalar.exe"
+    ${If} ${Errors}
+        !insertmacro Recusar "Falha ao preparar o desinstalador."
+    ${EndIf}
+    ${If} $Anterior != ""
+        SetOutPath "$TEMP"
+        StrCpy $1 1
+        ClearErrors
+        ExecWait '"$Anterior\Desinstalar.exe" /S _?=$Anterior' $1
+        ${If} ${Errors}
+        ${OrIf} $1 != 0
+        ${OrIf} ${FileExists} "$Anterior\Upscale.exe"
+            !insertmacro Recusar "Feche o Tucano e suas automações e tente novamente."
+        ${EndIf}
+        Delete "$Anterior\Desinstalar.exe"
+        RMDir "$Anterior"
+        ${If} $Anterior == "${PASTA}"
+            ${If} ${FileExists} "$Anterior\*.*"
+                Rename "$Anterior" "$Anterior.preservado"
+            ${EndIf}
+            ClearErrors
+            Rename "$INSTDIR" "$Anterior"
+            ${If} ${Errors}
+                StrCpy $Instalando 0
+                !insertmacro Recusar "O Windows bloqueou a troca de pastas. A cópia nova foi mantida em $INSTDIR."
+            ${EndIf}
+            StrCpy $INSTDIR "${PASTA}"
+        ${EndIf}
+        !ifndef PROVA
+            ${If} $PerfilAntigo != ""
+                ${If} ${FileExists} "$LOCALAPPDATA\$PerfilAntigo\*.*"
+                    ClearErrors
+                    Rename "$LOCALAPPDATA\$PerfilAntigo" "$LOCALAPPDATA\TucanoUpscale"
+                    ${If} ${Errors}
+                        MessageBox MB_OK "O perfil anterior ficou preservado na origem. Feche os processos que usam a fila antes de mover os dados." /SD IDOK
+                    ${EndIf}
+                ${EndIf}
+                ClearErrors
+                ReadRegDWORD $2 HKCU "Software\$PerfilAntigo\Interface" "Claro"
+                ${IfNot} ${Errors}
+                    WriteRegDWORD HKCU "Software\TucanoUpscale\Interface" "Claro" $2
+                ${EndIf}
+            ${EndIf}
+        !endif
+        SetOutPath "$INSTDIR"
+        ClearErrors
+    ${EndIf}
     !ifndef PROVA
         WriteRegStr HKCU "${REGISTRO}" "DisplayName" "Tucano"
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.6"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.7"
         WriteRegStr HKCU "${REGISTRO}" "InstallLocation" "$INSTDIR"
         WriteRegStr HKCU "${REGISTRO}" "DisplayIcon" "$INSTDIR\Upscale.exe"
         WriteRegStr HKCU "${REGISTRO}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'

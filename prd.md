@@ -34,3 +34,8 @@ Oferecer escolha persistente entre tema claro e escuro na versão aberta. O padr
 ## 1.0.6 · 17/12/2026
 
 O menu opcional deve permitir carregar uma pasta local inteira mesmo quando o Windows oculta o comando de seleção múltipla.
+
+
+## 1.0.7 · 17/12/2026
+
+O usuário deve atualizar a instalação reconhecida sem desinstalar manualmente. Versões anteriores à 1.0.5 exigem baixar o instalador diretamente.

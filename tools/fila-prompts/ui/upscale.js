@@ -274,18 +274,22 @@ el('copyReport').onclick=()=>{
   try { ok=document.execCommand('copy'); } catch {}
   el('copyNote').textContent=ok?'Relatório copiado.':'Pressione Ctrl+C para copiar.';
 };
+let dismissedVersion='';
 async function checkVersion() {
   try {
     const version=await api().nova_versao();
-    if (!version) return;
+    if (!version || version===dismissedVersion) return;
+    el("newVersion").dataset.version=version;
     el('showVersion').textContent='Tucano '+version+' disponível no GitHub ↗';
     el('newVersion').hidden=false;
   } catch { /* A ampliação local independe do GitHub. */ }
 }
-el('later').onclick=()=>{el('newVersion').hidden=true;};
+el('later').onclick=()=>{dismissedVersion=el('newVersion').dataset.version; el('newVersion').hidden=true;};
 el('showVersion').onclick=async()=>{
   if (!await api().abrir_versao()) notice('Abra github.com/novaisdsgn/upscale/releases/latest',true);
 };
+setInterval(checkVersion,30*60*1000);
+window.addEventListener('online',checkVersion);
 if (window.pywebview?.api?.nova_versao) checkVersion();
 else window.addEventListener('pywebviewready',checkVersion,{once:true});
 updateBatch(batch);

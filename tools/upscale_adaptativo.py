@@ -64,7 +64,7 @@ class Motor:
 
 
 def pasta():
-    return Path(os.environ['LOCALAPPDATA']) / 'DesignBRUpscale' / 'gpu'
+    return Path(os.environ['LOCALAPPDATA']) / 'TucanoUpscale' / 'gpu'
 
 
 @contextmanager

@@ -8,7 +8,7 @@ from menu_upscale import receber
 
 class TestMenu(unittest.TestCase):
     def test_selecao_windows(self):
-        raiz = Path(__file__).resolve().parents[2] / '_TRABALHO_DesignBR'
+        raiz = Path(__file__).resolve().parents[2] / '_TRABALHO_Tucano'
         if not raiz.exists():
             raiz.mkdir()
             self.addCleanup(raiz.rmdir)
@@ -42,7 +42,7 @@ class TestMenu(unittest.TestCase):
     def test_limite_explicito_e_sessoes(self):
         import menu_upscale as m
         import uuid
-        chave = 'Local' + chr(92) + 'DesignBRTeste.' + uuid.uuid4().hex
+        chave = 'Local' + chr(92) + 'TucanoTeste.' + uuid.uuid4().hex
         with patch.object(m, 'CAPACIDADE', 32):
             with self.assertRaisesRegex(ValueError, 'Divida o lote'):
                 m.agrupar('a'*50 + '.jpg', chave)

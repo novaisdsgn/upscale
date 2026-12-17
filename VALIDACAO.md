@@ -80,3 +80,8 @@ Menu clássico consultado com 1, 10, 100, 101 e 183 itens. A invocação pelo Wi
 ## 1.0.6 · 17/12/2026
 
 71 testes passaram. Conferida a janela compilada via --pasta com 183 JPGs de teste. A CLI empacotada ampliou 96 × 96 para 192 × 192 em modo rápido com o motor local. A prova isolada do instalador conferiu 97 arquivos, proteção do destino e preservação de arquivo extra. Menu instalado não exercitado. Site local conferido em Edge a 390 e 1280 px, sem estouro horizontal ou erro de página ao trocar as duas prévias.
+
+
+## 1.0.7 · 17/12/2026
+
+71 testes passaram. Prova NSIS com instalação limpa, pasta desconhecida recusada, atualização sobre a mesma versão, arquivo extra preservado e desinstalação. No computador de uso, 1.0.4 → 1.0.7, quatro arquivos de prompts com hashes iguais após complemento manual da migração. CLI reconheceu os três modelos. Teste simulado do aviso em JavaScript cobriu dispensa e versão posterior. Consulta real simulando cliente 1.0.5 detectou 1.0.6. Rodapé conferido no Edge a 390 e 1280 px.

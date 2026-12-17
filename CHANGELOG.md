@@ -1,5 +1,12 @@
 # Tucano — Histórico de alterações
 
+## 1.0.7 · 17/12/2026
+
+- Feche o Tucano e execute o instalador. Ele prepara o motor antes de substituir a instalação reconhecida. O instalador mantém as escolhas de menu e atalho e preserva arquivos extras.
+- As pastas passam a usar TucanoUpscale. Automações que usam um caminho fixo precisam apontar para o novo local. Se o Windows apresentar dois perfis, confira os dados antes de continuar.
+- O Tucano consulta as versões estáveis no GitHub ao abrir e a cada 30 minutos. Dispensar o aviso vale para essa versão durante a sessão. O download e a instalação continuam sob seu controle.
+- A versão 1.0.4 não tem aviso de atualização. Para atualizar, baixe [Tucano-Setup.exe](https://github.com/novaisdsgn/upscale/releases/latest/download/Tucano-Setup.exe).
+
 ## 1.0.6 · 17/12/2026
 
 [Baixar a versão para Windows](https://github.com/novaisdsgn/upscale/releases/tag/v1.0.6)

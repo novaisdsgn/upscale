@@ -1,5 +1,5 @@
-VSVersionInfo(ffi=FixedFileInfo(filevers=(1,0,6,0),prodvers=(1,0,6,0),mask=63,flags=0,OS=0x40004,fileType=1,subtype=0,date=(0,0)),
+VSVersionInfo(ffi=FixedFileInfo(filevers=(1,0,7,0),prodvers=(1,0,7,0),mask=63,flags=0,OS=0x40004,fileType=1,subtype=0,date=(0,0)),
     kids=[StringFileInfo([StringTable('041604B0',[
         StringStruct('CompanyName','Léo Novais'), StringStruct('FileDescription','Tucano · Ampliador de imagens'),
-        StringStruct('FileVersion','1.0.6'), StringStruct('ProductName','Tucano'),
-        StringStruct('ProductVersion','1.0.6')])]),VarFileInfo([VarStruct('Translation',[1046,1200])])])
+        StringStruct('FileVersion','1.0.7'), StringStruct('ProductName','Tucano'),
+        StringStruct('ProductVersion','1.0.7')])]),VarFileInfo([VarStruct('Translation',[1046,1200])])])

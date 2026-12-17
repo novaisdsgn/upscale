@@ -1,4 +1,4 @@
-# Tucano 1.0.6 para Windows x64
+# Tucano 1.0.7 para Windows x64
 
 Abra o Tucano pelo menu Iniciar. Clique no tucano para consultar os avisos e as licenças. Selecione PNG, JPG ou WebP da mesma pasta. A primeira imagem de cada modelo pode demorar um pouco mais enquanto a placa de vídeo é testada. As cópias ficam em `upscaled`. O programa precisa de um driver com Vulkan, WebView2 e Visual C++ v14 x64. Se faltar um componente Microsoft, o instalador indica a página oficial. Confira os avisos em licenses.
 
@@ -18,7 +18,7 @@ O primeiro título começa com um sinal de número e um espaço. Os parágrafos 
 
 ## Como pedir a um assistente
 
-> Use o UpscaleCLI instalado em %LOCALAPPDATA%\Programs\DesignBRUpscale. Consulte schema e status. Crie 10 prompts de Natal, confira em uma simulação e acrescente à fila atual. Informe quantos entraram e quantos se repetiram. Não envie ao Flow.
+> Use o UpscaleCLI instalado em %LOCALAPPDATA%\Programs\TucanoUpscale. Consulte schema e status. Crie 10 prompts de Natal, confira em uma simulação e acrescente à fila atual. Informe quantos entraram e quantos se repetiram. Não envie ao Flow.
 
 O assistente precisa de permissão para executar programas locais. Não precisa instalar bibliotecas, abrir a interface para cada uso, acessar o banco diretamente, obter uma chave de API ou deixar um servidor ligado.
 
@@ -27,7 +27,7 @@ O assistente precisa de permissão para executar programas locais. Não precisa 
 Execute no perfil Windows do proprietário. Passe argumentos individualmente, sem interpolar texto de prompts em comandos. Envie o conteúdo UTF-8 pela entrada padrão ou em um arquivo local. Leia uma resposta JSON em UTF-8 e confira o código do processo. Os exemplos usam PowerShell.
 
 ```powershell
-$cli = Join-Path $env:LOCALAPPDATA 'Programs\DesignBRUpscale\UpscaleCLI.exe'
+$cli = Join-Path $env:LOCALAPPDATA 'Programs\TucanoUpscale\UpscaleCLI.exe'
 & $cli schema
 & $cli status
 & $cli prompts list

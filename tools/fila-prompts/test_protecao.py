@@ -83,7 +83,7 @@ with temporarios.sessao(base, 'motor') as pasta:
                                cwd=Path(__file__).parent, timeout=15,
                                creationflags=subprocess.CREATE_NO_WINDOW)
         self.assertEqual(filho.returncode,19)
-        self.assertEqual(len(list(self.base.glob('.designbr-motor-*'))),1)
+        self.assertEqual(len(list(self.base.glob('.tucano-motor-*'))),1)
         tmp.recuperar(self.base,'motor')
         self.assertEqual(list(self.base.iterdir()),[self.src])
 

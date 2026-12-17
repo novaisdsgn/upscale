@@ -107,7 +107,7 @@ def receber(p, perfil, *, entrega=None):
     if len(pasta.drive) != 2 or kernel.GetDriveTypeW(str(pasta.anchor)) == 4:
         raise ValueError('Escolha imagens em uma pasta local.')
     grupo = os.path.normcase(str(perfil)) + '\0' + os.path.normcase(str(pasta))
-    chave = 'Local\\DesignBRUpscale.' + hashlib.sha256(grupo.encode()).hexdigest()
+    chave = 'Local\\TucanoUpscale.' + hashlib.sha256(grupo.encode()).hexdigest()
     nomes = agrupar(p.name, chave)
     if not nomes:
         return

@@ -11,7 +11,7 @@ MAX_ITEMS = 500
 
 
 def profile():
-    base = Path(os.environ['LOCALAPPDATA']) / 'DesignBRUpscale' / 'prompts'
+    base = Path(os.environ['LOCALAPPDATA']) / 'TucanoUpscale' / 'prompts'
     # A distribuição tem uma fila própria, inclusive no computador de desenvolvimento.
     return base / ('app' if getattr(sys, 'frozen', False) else 'source')
 

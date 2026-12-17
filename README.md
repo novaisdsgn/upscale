@@ -24,7 +24,7 @@ O Tucano identifica JPEG, PNG e WebP estáticos pelo conteúdo. Para outros sufi
 
 Quando houver falha, clique em **Ver relatório de erros** e em **Copiar relatório**. Revise o texto antes de colar no Codex ou Antigravity. O relatório fica na memória da janela e identifica arquivos pela posição. Copie antes de iniciar outro lote ou fechar a janela.
 
-A partir da versão 1.0.5, o Tucano consulta a versão estável no GitHub ao abrir. O aviso abre a página oficial quando você clica. A instalação é manual. O GitHub recebe o IP da conexão, sem fotos, caminhos, prompts ou relatórios. A ampliação continua disponível offline.
+A partir da versão 1.0.5, o Tucano consulta a versão estável no GitHub ao abrir. A versão 1.0.7 repete a consulta a cada 30 minutos. O aviso abre a página oficial quando você clica. A instalação é manual. O GitHub recebe o IP da conexão, sem fotos, caminhos, prompts ou relatórios. A ampliação continua disponível offline.
 
 ## Qual arquivo escolher
 
@@ -37,7 +37,7 @@ Os dois formatos buscam o Real-ESRGAN diretamente do [lançamento oficial](https
 
 1. Confira a origem do download. O instalador não é assinado digitalmente. Compare o resultado de `Get-FileHash .\Tucano-Setup.exe -Algorithm SHA256` com SHA256SUMS.txt. Não execute arquivos divergentes.
 2. Use uma placa e um driver com Vulkan, [WebView2 Evergreen](https://developer.microsoft.com/microsoft-edge/webview2/#download) e [Visual C++ v14 x64](https://learn.microsoft.com/pt-br/cpp/windows/latest-supported-vc-redist). O instalador avisa quando faltam os componentes Microsoft.
-3. Abra o instalador conectado à internet. Leia os termos e escolha as opções de menu e atalho. Para atualizar, feche o aplicativo e as automações e desinstale a versão anterior em Aplicativos instalados. O histórico é preservado. O instalador evita substituir comandos de menu já existentes.
+3. Abra o instalador conectado à internet. Leia os termos e escolha as opções de menu e atalho. Para atualizar, feche o aplicativo e as automações e execute o novo instalador. O histórico é preservado. O instalador evita substituir comandos de menu já existentes.
 4. Arraste uma ou várias imagens para a área interna do Tucano ou clique em **Selecionar imagens**. Use até 1.000 arquivos JPG, JPEG, PNG ou WebP estáticos da mesma pasta local por arraste. Soltar os arquivos troca a seleção e aguarda o clique em **Ampliar**. Escolha a escala e o modo. Mantenha o ícone de pasta ligado para criar cópias em `upscaled`. Desativá-lo exige confirmação para substituir originais.
 5. Clique em Ampliar. No primeiro uso de cada modelo, aguarde o teste automático da GPU. Se a memória livre for insuficiente, feche outros programas e teste um arquivo menor. Se Vulkan falhar, confira a compatibilidade e o driver. Mantenha os originais e avalie os detalhes gerados.
 
