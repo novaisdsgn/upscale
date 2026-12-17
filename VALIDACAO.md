@@ -90,3 +90,12 @@ Menu clássico consultado com 1, 10, 100, 101 e 183 itens. A invocação pelo Wi
 ## 1.0.8 · 17/12/2026
 
 Teste real de JPG, PNG e WebP em 3× sem janela, de 104 × 120 para 312 × 360. Menu clássico acionado com um JPG e depois 14 JPGs em desktop isolado, gerando uma cópia e uma fila de 14 com título v1.0.8. RustyFiles exibiu Ampliar e Tucano no primeiro menu para um JPG. Clique com 14 no RustyFiles não verificado. Rodapé local inspecionado em 390 e 1280 px.
+
+17/12/2026 — Correção local do menu 1.0.8. O Explorer via o registro da 1.0.4 e apontava para uma pasta ausente, embora a consulta no Codex mostrasse 1.0.8. Registros do aplicativo e comandos corrigidos na sessão do Explorer. IContextMenu acionado por processo iniciado pelo Explorer em desktop isolado abriu fila com 14 JPGs reais sem ampliar. Conferir sempre a versão pelo Explorer. Menu moderno e seleção de 183 não alterados.
+
+
+17/12/2026 — Comunicado 1.0.8. Inspeção local em Edge com 390 e 1280 px, troca de tema, foco do link de salto e largura sem transbordamento. Artes de 1080 × 1350 conferidas, PDF com três páginas e ZIP íntegro.
+
+17/12/2026 — Tucano Flash é o nome local do atalho direto. Registro do Explorer conferido nas quatro extensões e verbos Tucano Flash e Tucano observados em um JPG. Fonte do instalador ajustada sem recompilar. Menu moderno pendente.
+
+17/12/2026 — Compilação local 1.0.9 com Tucano Flash. 74 testes de código e prova NSIS isolada passaram. Aplicativo/Tucano.exe gerou cópias 3× de JPG, JPEG, PNG e WebP sem janela, preservando originais. Instalador local conferido por SHA-256. Sem instalação real ou publicação desta versão. Menu moderno segue pendente.

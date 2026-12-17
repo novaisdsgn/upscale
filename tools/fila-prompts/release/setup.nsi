@@ -10,13 +10,13 @@ SetCompressor zlib
 
 Name "Tucano"
 OutFile "${DESTINO}"
-VIProductVersion "1.0.8.0"
+VIProductVersion "1.0.9.0"
 VIAddVersionKey "ProductName" "Tucano"
-VIAddVersionKey "ProductVersion" "1.0.8"
+VIAddVersionKey "ProductVersion" "1.0.9"
 VIAddVersionKey "FileDescription" "Instalador do Tucano para Windows x64"
-VIAddVersionKey "FileVersion" "1.0.8"
+VIAddVersionKey "FileVersion" "1.0.9"
 VIAddVersionKey "LegalCopyright" "Léo Novais"
-BrandingText "Tucano 1.0.8"
+BrandingText "Tucano 1.0.9"
 Var Instalando
 Var Anterior
 !ifndef PROVA
@@ -327,7 +327,7 @@ Section "Tucano" APP
     ${EndIf}
     !ifndef PROVA
         WriteRegStr HKCU "${REGISTRO}" "DisplayName" "Tucano"
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.8"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.9"
         WriteRegStr HKCU "${REGISTRO}" "InstallLocation" "$INSTDIR"
         WriteRegStr HKCU "${REGISTRO}" "DisplayIcon" "$INSTDIR\Upscale.exe"
         WriteRegStr HKCU "${REGISTRO}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
@@ -345,13 +345,13 @@ Section "Menu de imagens do Windows" MENUIMG
     !ifndef PROVA
         StrCpy $7 0
         !insertmacro MenuAdicionar jpg "${VERBO}" Menu Tucano Player '${COMANDO}'
-        !insertmacro MenuAdicionar jpg "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
+        !insertmacro MenuAdicionar jpg "shell\TucanoAmpliar" Direto "Tucano Flash" Single '${RAPIDO}'
         !insertmacro MenuAdicionar jpeg "${VERBO}" Menu Tucano Player '${COMANDO}'
-        !insertmacro MenuAdicionar jpeg "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
+        !insertmacro MenuAdicionar jpeg "shell\TucanoAmpliar" Direto "Tucano Flash" Single '${RAPIDO}'
         !insertmacro MenuAdicionar png "${VERBO}" Menu Tucano Player '${COMANDO}'
-        !insertmacro MenuAdicionar png "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
+        !insertmacro MenuAdicionar png "shell\TucanoAmpliar" Direto "Tucano Flash" Single '${RAPIDO}'
         !insertmacro MenuAdicionar webp "${VERBO}" Menu Tucano Player '${COMANDO}'
-        !insertmacro MenuAdicionar webp "shell\TucanoAmpliar" Direto Ampliar Single '${RAPIDO}'
+        !insertmacro MenuAdicionar webp "shell\TucanoAmpliar" Direto "Tucano Flash" Single '${RAPIDO}'
         !insertmacro ExisteChave "${PASTAKEY}"
         ${If} $9 = 2
             WriteRegStr HKCU "${PASTAKEY}" "" "Tucano - Ampliar imagens da pasta"

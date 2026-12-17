@@ -6,7 +6,7 @@ import traceback
 from pathlib import Path
 from PIL import Image, UnidentifiedImageError
 
-VERSION = '1.0.8'
+VERSION = '1.0.9'
 EXT = {'JPEG':'.jpg', 'PNG':'.png', 'WEBP':'.webp'}
 
 

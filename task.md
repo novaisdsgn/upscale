@@ -48,3 +48,12 @@ Para atualizar, fechar o aplicativo e usar o instalador diretamente. Verificar v
 ## 1.0.8 · 17/12/2026
 
 Conferir o registro de TucanoUpscale e TucanoAmpliar após atualizar. Uma seleção múltipla deve oferecer só Tucano entre os dois. Conferir o destino da cópia direta e o título da fila.
+
+17/12/2026 — Correção local do menu 1.0.8. O Explorer via o registro da 1.0.4 e apontava para uma pasta ausente, embora a consulta no Codex mostrasse 1.0.8. Registros do aplicativo e comandos corrigidos na sessão do Explorer. IContextMenu acionado por processo iniciado pelo Explorer em desktop isolado abriu fila com 14 JPGs reais sem ampliar. Conferir sempre a versão pelo Explorer. Menu moderno e seleção de 183 não alterados.
+
+
+17/12/2026 — Comunicado da 1.0.8 preparado para site e WhatsApp. Distribuir as três artes na ordem numérica, ou o PDF, junto do texto. Não houve envio pelo aplicativo.
+
+17/12/2026 — Tucano Flash é o nome local do atalho direto. Registro do Explorer conferido nas quatro extensões e verbos Tucano Flash e Tucano observados em um JPG. Fonte do instalador ajustada sem recompilar. Menu moderno pendente.
+
+17/12/2026 — Compilação local 1.0.9 com Tucano Flash. 74 testes de código e prova NSIS isolada passaram. Aplicativo/Tucano.exe gerou cópias 3× de JPG, JPEG, PNG e WebP sem janela, preservando originais. Instalador local conferido por SHA-256. Sem instalação real ou publicação desta versão. Menu moderno segue pendente.

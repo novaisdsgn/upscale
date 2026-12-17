@@ -1,5 +1,10 @@
 # Tucano — Histórico de alterações
 
+## 1.0.9 · 17/12/2026
+
+- O atalho **Ampliar** agora se chama **Tucano Flash**. Clique com o botão direito em um JPG, JPEG, PNG ou WebP para criar uma cópia em 3× rápido ao lado da original, com o sufixo _3x.
+- No Explorer do Windows 11, abra **Mostrar mais opções**. Para escolher a escala ou trabalhar com várias imagens, use **Tucano**. Se o menu sumir em seleções grandes, arraste os arquivos para a janela.
+
 ## 1.0.8 · 17/12/2026
 
 - **Ampliar** no botão direito de um JPG, JPEG, PNG ou WebP cria uma cópia em 3× rápido na mesma pasta, como foto_3x.jpg. Se a cópia existir, o Tucano avisa e preserva os arquivos.

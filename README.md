@@ -74,4 +74,4 @@ O projeto usa [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) e [Real-ESRG
 
 ## 1.0.8 · 17/12/2026
 
-Com o menu opcional instalado, use **Ampliar** em um arquivo para gerar uma cópia 3× rápida ao lado do original, com sufixo _3x. Para a fila e os ajustes, use **Tucano**. No Explorer do Windows 11, procure em Mostrar mais opções.
+Com o menu opcional instalado, use **Tucano Flash** em um arquivo para gerar uma cópia 3× rápida ao lado do original, com sufixo _3x. Para a fila e os ajustes, use **Tucano**. No Explorer do Windows 11, procure em Mostrar mais opções.

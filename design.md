@@ -46,3 +46,8 @@ O aviso de versão volta a ser consultado a cada 30 minutos e na reconexão, res
 ## 1.0.8 · 17/12/2026
 
 Título com v e versão dinâmica. Ampliar termina sem janela quando tem sucesso. Falhas e conflitos exibem um aviso. Guia de automação acessível pelo rodapé.
+
+
+17/12/2026 — A seção #novidades usa a frase “Agora o Tucano voa de dia e de noite.”, prévia alternável e orientações para Ampliar e Retomar fila. Título equilibrado em duas linhas. O link de salto aparece ao receber foco.
+
+17/12/2026 — Tucano Flash é o nome local do atalho direto. Registro do Explorer conferido nas quatro extensões e verbos Tucano Flash e Tucano observados em um JPG. Fonte do instalador ajustada sem recompilar. Menu moderno pendente.

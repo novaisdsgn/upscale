@@ -52,3 +52,12 @@ A instalação encontrada era 1.0.4, anterior ao aviso. A atualização local pa
 ## 1.0.8 · 17/12/2026
 
 O receptor experimental estava ativo e o verbo instalado ficou sem command após a atualização. Receptor removido localmente e registro da instalação restaurado. Não reativar o receptor no computador com Tucano instalado. Para seleções acima do limite do Windows, usar arraste ou comando da pasta.
+
+17/12/2026 — Correção local do menu 1.0.8. O Explorer via o registro da 1.0.4 e apontava para uma pasta ausente, embora a consulta no Codex mostrasse 1.0.8. Registros do aplicativo e comandos corrigidos na sessão do Explorer. IContextMenu acionado por processo iniciado pelo Explorer em desktop isolado abriu fila com 14 JPGs reais sem ampliar. Conferir sempre a versão pelo Explorer. Menu moderno e seleção de 183 não alterados.
+
+
+17/12/2026 — Edição 1.0.8 do comunicado em Comunicado-Tucano-1.0.8. Editavel/notas.html usa os recursos relativos e impressão em 540 × 675 CSS px. Exportar cada article com escala 2 para WhatsApp. A edição anterior descrevia uma versão em teste.
+
+17/12/2026 — Tucano Flash é o nome local do atalho direto. Registro do Explorer conferido nas quatro extensões e verbos Tucano Flash e Tucano observados em um JPG. Fonte do instalador ajustada sem recompilar. Menu moderno pendente.
+
+17/12/2026 — Compilação local 1.0.9 com Tucano Flash. 74 testes de código e prova NSIS isolada passaram. Aplicativo/Tucano.exe gerou cópias 3× de JPG, JPEG, PNG e WebP sem janela, preservando originais. Instalador local conferido por SHA-256. Sem instalação real ou publicação desta versão. Menu moderno segue pendente.
