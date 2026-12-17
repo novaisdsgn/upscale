@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#faf9f1">
 <title>Tucano · Ampliador de imagens para Windows</title>
 <link rel="icon" href="marca.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=109c">
-<script defer src="site.js?v=109c"></script>
+<link rel="stylesheet" href="site.css?v=109d">
+<script defer src="site.js?v=109d"></script>
 </head>
 <body>
 <a href="#inicio" class="skip">Ir ao conteúdo</a>
@@ -26,7 +26,7 @@
 <a class="primary" data-file="Tucano-Setup.exe" href="https://github.com/novaisdsgn/upscale/releases/download/v1.0.9/Tucano-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Baixar para Windows</a>
 <a class="source" data-file="Tucano-Fontes.zip" href="https://github.com/novaisdsgn/upscale/releases/download/v1.0.9/Tucano-Fontes.zip">Código editável <span>ZIP ↓</span></a>
 </div>
-<p class="tiny">Gratuito e de código aberto · <a href="#novidades">Novidades da versão 1.0.9</a><br>Requer placa de vídeo com <a href="#requisitos">suporte a Vulkan</a> · <a href="#aviso">Aviso legal</a></p>
+<p class="tiny">Gratuito e de código aberto · <a href="#novidades">Novidades da versão 1.0.9</a><br>Requer placa de vídeo com <a href="#requisitos">suporte a Vulkan</a> · <button type="button" class="legal" aria-haspopup="dialog" aria-controls="aviso">Aviso legal</button></p>
 </div>
 <figure aria-label="Exemplo de ampliação no Tucano">
 <div class="demo" id="arte" data-scale="3">
@@ -94,21 +94,24 @@
 <p>A fila é opcional e começa desligada. Clique no balão ao lado do alfinete e escolha <strong>Adicionar prompts</strong>. Para incluir vários, comece cada título com <code># </code> e escreva o texto na linha seguinte.</p>
 <p>Abra seu projeto no Flow. Clique em <strong>Conectar ao Flow</strong> no Tucano e, durante a contagem, clique no campo do prompt no navegador. Deixe o ponteiro ali.</p>
 <p>Selecione um título na fila para substituir o texto do campo e da área de transferência. Confira o texto e confirme a geração no Flow. Esse serviço usa internet.</p></details>
-<details id="aviso"><summary>Aviso legal e licenças</summary>
-<p><strong>Compatibilidade e desempenho.</strong> A ampliação exige uma placa de vídeo compatível com Vulkan e um driver adequado. O tempo de processamento e o tamanho de imagem que o computador consegue ampliar dependem da placa, da memória disponível e da carga de outros programas. Mesmo após a calibração, uma tarefa pode falhar.</p>
-<p><strong>Cuidados com seus arquivos.</strong> Use imagens que você tenha autorização para processar. Guarde os originais e confira o resultado antes de entregar ou imprimir. A ampliação pode alterar letras, rostos e detalhes finos.</p>
-<p><strong>Garantias e responsabilidade.</strong> O Tucano é fornecido no estado em que se encontra, sem garantia de resultado específico ou de funcionamento sem falhas. Na medida permitida pela lei aplicável, os autores não se responsabilizam por perdas ou danos decorrentes do uso do software. Permanecem válidos os direitos e as responsabilidades que a lei não permite excluir.</p>
-<p><strong>Código aberto.</strong> A <a href="https://github.com/novaisdsgn/upscale/blob/v1.0.9/LICENSE">licença MIT</a> permite usar, alterar e redistribuir o código próprio do Tucano, inclusive comercialmente, mantendo o aviso de direitos autorais e a licença. Bibliotecas, motor e modelos de terceiros seguem seus próprios termos. Consulte os <a href="https://github.com/novaisdsgn/upscale/tree/v1.0.9/tools/fila-prompts/release/licenses">avisos e licenças</a>.</p>
-<p><strong>Dados e conexão.</strong> A ampliação é local. A instalação baixa componentes do GitHub. Ao consultar atualizações, o GitHub recebe o endereço IP da conexão. O Tucano não envia imagens, caminhos, prompts ou relatórios nessa consulta. A fila opcional guarda os textos no computador, sem criptografia. Se você usar o Flow, valem também os termos do Google.</p>
-</details>
+
 </section>
 </div>
 </div>
 </main>
 <footer class="wrap">
-<div><strong>Tucano</strong><p>Concepção e integração do aplicativo por <a href="https://www.instagram.com/euleonovais/" target="_blank" rel="noopener noreferrer">Léo Novais</a>.</p></div>
-<div class="links"><a href="#aviso">Aviso legal</a><a id="abrir-guia" href="https://github.com/novaisdsgn/upscale/blob/v1.0.9/tools/fila-prompts/release/Automacao.md">Guia de automação</a><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a></div>
+<p class="credit"><strong>Tucano</strong> <span>Concepção e integração do aplicativo por <a href="https://www.instagram.com/euleonovais/" target="_blank" rel="noopener noreferrer">Léo Novais</a>.</span></p>
+<div class="links"><button type="button" class="legal" aria-haspopup="dialog" aria-controls="aviso">Aviso legal</button><a id="abrir-guia" href="https://github.com/novaisdsgn/upscale/blob/v1.0.9/tools/fila-prompts/release/Automacao.md">Guia de automação</a><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a></div>
 </footer>
+<dialog id="aviso" aria-labelledby="titulo-aviso">
+<header><h2 id="titulo-aviso">Aviso legal e licenças</h2>
+<form method="dialog"><button aria-label="Fechar aviso legal" autofocus>×</button></form></header>
+<p><strong>Compatibilidade e desempenho.</strong> A ampliação exige uma placa de vídeo compatível com Vulkan e um driver adequado. O tempo de processamento e o tamanho de imagem que o computador consegue ampliar dependem da placa, da memória disponível e da carga de outros programas. Mesmo após a calibração, uma tarefa pode falhar.</p>
+<p><strong>Cuidados com seus arquivos.</strong> Use imagens que você tenha autorização para processar. Guarde os originais e confira o resultado antes de entregar ou imprimir. A ampliação pode alterar letras, rostos e detalhes finos.</p>
+<p><strong>Garantias e responsabilidade.</strong> O Tucano é fornecido no estado em que se encontra, sem garantia de resultado específico ou de funcionamento sem falhas. Na medida permitida pela lei aplicável, os autores não se responsabilizam por perdas ou danos decorrentes do uso do software. Permanecem válidos os direitos e as responsabilidades que a lei não permite excluir.</p>
+<p><strong>Código aberto.</strong> A <a href="https://github.com/novaisdsgn/upscale/blob/v1.0.9/LICENSE">licença MIT</a> permite usar, alterar e redistribuir o código próprio do Tucano, inclusive comercialmente, mantendo o aviso de direitos autorais e a licença. Bibliotecas, motor e modelos de terceiros seguem seus próprios termos. Consulte os <a href="https://github.com/novaisdsgn/upscale/tree/v1.0.9/tools/fila-prompts/release/licenses">avisos e licenças</a>.</p>
+<p><strong>Dados e conexão.</strong> A ampliação é local. A instalação baixa componentes do GitHub. Ao consultar atualizações, o GitHub recebe o endereço IP da conexão. O Tucano não envia imagens, caminhos, prompts ou relatórios nessa consulta. A fila opcional guarda os textos no computador, sem criptografia. Se você usar o Flow, valem também os termos do Google.</p>
+</dialog>
 <dialog id="guia" aria-labelledby="titulo-guia" aria-describedby="resumo-guia">
 <form method="dialog"><button aria-label="Fechar guia" autofocus>×</button></form>
 <div class="kicker">TUCANO 1.0.9</div>

@@ -22,8 +22,14 @@ for (const option of themes) {
     for (const item of themes) item.setAttribute('aria-pressed', String(item===option));
   });
 }
+const legal = document.getElementById('aviso');
+function openPanel(panel) {
+  panel.showModal();
+  panel.scrollTop = 0;
+}
 function revealDetails() {
   const target = document.getElementById(location.hash.slice(1));
+  if (target === legal) openPanel(legal);
   if (target instanceof HTMLDetailsElement) {
     target.open = true;
     target.scrollIntoView();
@@ -31,8 +37,11 @@ function revealDetails() {
 }
 window.addEventListener('hashchange', revealDetails);
 revealDetails();
-for (const link of document.querySelectorAll('a[href="#requisitos"], a[href="#aviso"]')) {
-  link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true; });
+document.querySelector('a[href="#requisitos"]').addEventListener('click', () => {
+  document.getElementById('requisitos').open = true;
+});
+for (const button of document.querySelectorAll('.legal')) {
+  button.addEventListener('click', () => openPanel(legal));
 }
 const guide = document.getElementById('guia');
 const trigger = document.getElementById('abrir-guia');
@@ -40,14 +49,15 @@ if (typeof guide.showModal === 'function') {
   trigger.setAttribute('aria-haspopup', 'dialog');
   trigger.addEventListener('click', event => {
     event.preventDefault();
-    guide.showModal();
-    guide.scrollTop = 0;
+    openPanel(guide);
   });
-  guide.addEventListener('click', event => {
-    if (event.target !== guide) return;
-    const box = guide.getBoundingClientRect();
+}
+for (const panel of [guide, legal]) {
+  panel.addEventListener('click', event => {
+    if (event.target !== panel) return;
+    const box = panel.getBoundingClientRect();
     if (event.clientX < box.left || event.clientX > box.right ||
-        event.clientY < box.top || event.clientY > box.bottom) guide.close();
+        event.clientY < box.top || event.clientY > box.bottom) panel.close();
   });
 }
 if (location.hostname.endsWith('.github.io')) {
