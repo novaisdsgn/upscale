@@ -1,5 +1,7 @@
 # Continuidade
 
+17/12/2026 — O README aponta para CHANGELOG.md, que separa a 1.0.5 publicada das mudanças em teste. As evidências detalhadas permanecem em VALIDACAO.md.
+
 Publicada a v1.0.5 em 16/12/2026 a partir de 3937ee6. O site e o download público foram conferidos. O caso original de 33.jpg continua sem diagnóstico conclusivo.
 
 1.0.5 local · Em ui/upscale.js, updateBatch atribui um único estilo ao botão principal. Quando busy vinha ausente, toggle podia acumular danger e accent. Correção conferida no Edge.
@@ -19,3 +21,24 @@ A pasta tools/fila-prompts mantém os nomes técnicos existentes. A identidade d
 A falta do diretório win-arm64 do WebView2Loader impedia até uma abertura em x64, porque o pywebview confere três arquiteturas. Manter os três diretórios. Uma compilação antiga também misturou versões de módulos. Usar uma pasta nova e manter a verificação do contrato no arquivo upscale.spec.
 
 O botão do alfinete controla o espaço de 8 px à esquerda. Uma regra que zerava a margem direita do balão havia juntado os botões em telas estreitas. Em escalas fracionárias do Windows, a medida geométrica pode diferir por centésimos de pixel do valor CSS. Testar os dois controles ligados.
+
+## 17/12/2026 · Fila da versão aberta
+
+O menu legado desapareceu a partir de 101 itens. A fila interna aceitou 183. O receptor por usuário funcionou ativo nesta sessão, mas houve erro de classe não registrada na ativação a frio. Menu-Tucano.cmd reativa a sessão manualmente. A retomada guarda o estado na janela atual. Uma janela já em execução precisa ser reaberta para carregar código novo.
+
+## 17/12/2026 · Repetição intencional
+
+Índice persistente apenas das ampliações gravadas pela nova janela. Uma imagem reexportada com outros bytes pode deixar de ser reconhecida. Para ampliar mais, selecionar a saída anterior. As cópias antigas com nome e dimensões compatíveis recebem alerta sem garantia de identidade. Nenhuma migração ou remoção dos arquivos do usuário.
+
+## 17/12/2026 · Limpeza da fila e modo leve
+
+Limpar afeta somente a fila de imagens em memória. Tentar em modo leve substitui o rótulo anterior da tentativa com blocos de 32 px.
+
+## 17/12/2026 · Temas e seleção
+
+Tema claro na versão aberta com persistência por usuário. O seletor inicial mantém Selecionar imagens. Com itens selecionados aparece Trocar, com descrição Trocar imagens.
+
+
+## 1.0.6 · 17/12/2026
+
+O Windows não ativou o receptor sob demanda neste computador. O instalador usa --pasta para lotes completos. Confirmada a abertura de 183 JPGs pelo executável sem serviço de login. Para subconjuntos grandes, arrastar a seleção.

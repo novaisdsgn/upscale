@@ -1,5 +1,7 @@
 # Tucano
 
+[Histórico de alterações](CHANGELOG.md)
+
 [Baixar para Windows](https://github.com/novaisdsgn/upscale/releases/latest/download/Tucano-Setup.exe) · [Site e instruções](https://novaisdsgn.github.io/upscale/) · [Código editável](https://github.com/novaisdsgn/upscale/releases/latest/download/Tucano-Fontes.zip) · [Versões e verificações](https://github.com/novaisdsgn/upscale/releases)
 
 Amplie uma ou várias imagens em 2× ou 3× no Windows 10 ou 11 x64. Após a instalação, as imagens são processadas no seu computador, mesmo sem internet. O uso da fila de prompts é opcional.
@@ -9,6 +11,12 @@ A ilustração que deu nome ao Tucano aparece no [site](https://novaisdsgn.githu
 Concepção e integração do aplicativo por [Léo Novais](https://www.instagram.com/euleonovais/).
 
 ![Ilustração do Tucano](docs/tucano.svg)
+
+## Novidades da versão 1.0.6
+
+Com o menu opcional instalado, clique com o botão direito em uma pasta local e escolha **Tucano - Ampliar imagens da pasta**. Confira a fila antes de ampliar. As subpastas ficam de fora. Para usar apenas parte das imagens quando o Windows ocultar o comando, arraste a seleção para a janela.
+
+Use **Trocar** ou **Limpar** para organizar a fila. Se o processamento parar, retome os itens pendentes. O modo leve pode ajudar em falhas de memória. O histórico local usa identificadores calculados a partir dos arquivos para evitar repetições acidentais. Você pode ampliar de novo de propósito. O botão ao lado do alfinete alterna entre claro e escuro.
 
 ## Formatos, falhas e atualizações
 

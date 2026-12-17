@@ -57,3 +57,26 @@ Tucano 1.0.1 para Windows x64. O ambiente de referência usou Python 3.11.16, py
 A interface foi inspecionada no Edge e o conteúdo carregado no WebView2 com perfil temporário. O balão e o alfinete mantiveram 8 px de separação em nove larguras, de 320 a 520 px. Com escala fracionária, o WebView2 indicou 8 px de margem e cerca de 7,995 px de distância. O diálogo de créditos abriu e fechou e a função de licenças apontou para a pasta correta sob teste com a abertura do Explorer simulada.
 
 A prova do instalador conferiu 97 arquivos e os sete componentes baixados do Real-ESRGAN. A instalação em pasta ocupada foi recusada. A desinstalação em ambiente isolado preservou um arquivo alheio e removeu os modelos. O instalador final não possui assinatura digital. A prova não registra atalhos nem o menu no perfil real. Não houve geração no Flow nem ensaio físico em máquinas AMD ou Intel. Os testes não garantem compatibilidade universal ou ausência de falhas.
+
+## 17/12/2026 · Fila da versão aberta
+
+Menu clássico consultado com 1, 10, 100, 101 e 183 itens. A invocação pelo Windows com receptor ativo abriu 183 JPGs na mesma janela. RustyFiles mostrou Tucano na primeira camada com 183 selecionados, sem comprovação do clique final por ele. 61 testes passaram, incluindo interrupção simulada no item 7 e preservação dos seis prontos. Edge em 320, 410 e 480 px confirmou os três comandos com ponte simulada. GPU real ampliou uma amostra de 96 × 96 para 288 × 288 no modo econômico. Não processado o lote inteiro com a GPU.
+
+## 17/12/2026 · Repetição intencional
+
+68 testes passaram em perfil isolado. GPU real com 96 × 96 → 192 × 192. Nova fila pulou cópia intacta. Após renomear o resultado, houve proteção por conteúdo e repetição explícita até 384 × 384, preservando as duas entradas. Edge em 320, 410 e 480 px com ponte simulada conferiu cancelamento e autorização individual e coletiva. Leitura da pasta do lote identificou seis possíveis cópias de 3×. Limiares de 25 e 50 MP testados com recursos simulados. Sem build ou publicação.
+
+17/12/2026 — Conferidos o link local do README para CHANGELOG.md, as seções da versão aberta e da 1.0.5 e a correspondência com as evidências de testes acima. Alteração apenas documental.
+
+## 17/12/2026 · Limpeza da fila e modo leve
+
+69 testes passaram em perfil isolado. No Edge, com ponte simulada e 183 itens, foram verificados Limpar, cancelamento, descarte do relatório e a visibilidade das ações em 320, 410 e 480 px. Conferidos os textos e a disposição do modo leve. Sem novo executável.
+
+## 17/12/2026 · Temas e seleção
+
+70 testes passaram. Alternância e persistência conferidas em chave isolada de teste do Windows. Edge em 11 larguras de 320 a 640 px com dados de demonstração e ponte simulada. Após ajuste dos contadores, o cabeçalho, a seleção e os controles não transbordaram. PDF de três páginas renderizado e inspecionado.
+
+
+## 1.0.6 · 17/12/2026
+
+71 testes passaram. Conferida a janela compilada via --pasta com 183 JPGs de teste. A CLI empacotada ampliou 96 × 96 para 192 × 192 em modo rápido com o motor local. A prova isolada do instalador conferiu 97 arquivos, proteção do destino e preservação de arquivo extra. Menu instalado não exercitado. Site local conferido em Edge a 390 e 1280 px, sem estouro horizontal ou erro de página ao trocar as duas prévias.

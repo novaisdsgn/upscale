@@ -59,6 +59,14 @@ def validar_nome(nome):
             and item.suffix.lower() in EXTENSOES)
 
 
+def imagens_da_pasta(pasta):
+    if (not pasta.is_absolute() or len(pasta.drive) != 2 or '..' in pasta.parts
+            or kernel.GetDriveTypeW(pasta.anchor) == 4 or pasta.resolve(strict=True) != pasta):
+        raise ValueError
+    return sorted(p for p in pasta.iterdir() if validar_nome(p.name)
+                  and not p.is_symlink() and p.is_file())
+
+
 def agrupar(nome, chave):
     # Local restringe a sessão. O último fechamento descarta o mapeamento,
     # inclusive se o Windows tiver encerrado os processos abruptamente.

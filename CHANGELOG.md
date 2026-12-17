@@ -1,0 +1,48 @@
+# Tucano — Histórico de alterações
+
+## 1.0.6 · 17/12/2026
+
+[Baixar a versão para Windows](https://github.com/novaisdsgn/upscale/releases/tag/v1.0.6)
+
+### Interface
+
+- **Modo claro** ao lado de Fixar. O sol ativa o tema claro e a lua volta ao escuro. O Tucano lembra a escolha neste computador.
+- **Trocar** substitui a seleção atual. O botão mantém o ícone de imagem mesmo em janelas estreitas.
+- **Limpar** esvazia a fila sem apagar imagens ou o histórico de ampliações. Se houver pendências ou um relatório, o Tucano pede confirmação.
+
+### Fila e retomada
+
+- No instalador, o comando **Tucano - Ampliar imagens da pasta** carrega todos os JPG, PNG e WebP da pasta local, sem incluir subpastas. Se o menu de arquivos sumir em seleções grandes, arraste a seleção para o Tucano. O Tucano continua ampliando uma imagem por vez.
+- **Retomar fila** tenta novamente os arquivos com erro e continua os pendentes, sem repetir os concluídos. A retomada vale para a fila na janela atual.
+- A seta **↻** na linha de erro tenta novamente aquele arquivo e continua os pendentes. Os demais erros ficam disponíveis para revisão.
+- Imagens que ainda não começaram aparecem como **Pendente** após uma interrupção. Se houver um próximo lote, ele aguarda a conclusão do atual.
+
+### Proteção contra repetições
+
+- O Tucano reconhece uma imagem que ele já ampliou, mesmo depois de renomeada, se o conteúdo do arquivo continuar idêntico. O histórico fica no computador e é separado dos prompts.
+- Ao selecionar o original com a mesma escala e o mesmo modelo, o Tucano verifica se a cópia registrada continua intacta na pasta de saída. Se estiver, mostra **Cópia pronta** e pula o arquivo.
+- Para arquivos anteriores ao histórico, o nome e as dimensões podem indicar uma **Possível cópia** ou **Possível ampliação**. A identificação é aproximada.
+- O botão **+** permite repetir um item protegido. **Ampliar protegidas** permite repetir o grupo. Após a confirmação, o Tucano salva novas cópias e preserva os arquivos anteriores.
+
+**Para aumentar ainda mais uma imagem**, selecione o resultado anterior e confirme **Ampliar mesmo assim**. Uma imagem de 1.000 px de largura ampliada em 2× passa para 2.000 px. Aplicar 2× sobre essa cópia produz 4.000 px. Selecionar o original novamente parte dos 1.000 px.
+
+### Recuperação de falhas e uso de memória
+
+- Se faltar memória RAM ou de vídeo, ou a placa estiver quente, o Tucano aguarda dois segundos e verifica os recursos mais uma vez antes de iniciar a ampliação.
+- O relatório oferece **Tentar em modo leve** para falhas que admitem uma nova tentativa segura. O Tucano pode reduzir os blocos de processamento ou aguardar até 30 segundos por imagem para que a memória, a placa, o arquivo ou o motor fiquem disponíveis. A fila pode pausar de novo se o problema persistir.
+- A partir de 25 megapixels na etapa intermediária, o Tucano usa blocos de até 64 px. A partir de 50 megapixels, usa blocos de 32 px. A escala e o modelo escolhidos são mantidos.
+- Se os recursos continuarem insuficientes, a fila pode pausar de novo. Arquivos corrompidos, falta de espaço em disco e problemas de instalação ainda podem exigir intervenção.
+
+### Testes e pendências antes da publicação
+
+- Passaram 71 testes automatizados. Na versão aberta, com o receptor ativo, o menu do Windows abriu uma fila com 183 JPGs. Em uma simulação de falha na sétima imagem, a retomada preservou as seis primeiras.
+- Na placa de vídeo real, uma imagem de 96 × 96 passou para 192 × 192. O Tucano reconheceu a cópia renomeada e, após confirmação, gerou outra de 384 × 384.
+- O RustyFiles mostrou o comando no primeiro menu com 183 itens selecionados. Ainda falta confirmar a abertura da fila pelo clique nesse programa e o funcionamento após reiniciar o Windows. A inicialização automática não foi ativada.
+- Falta testar a ampliação completa de um lote grande e os limites de memória com imagens grandes em diferentes placas de vídeo.
+
+## 1.0.5 · 16/12/2026
+
+- Reconhecimento de JPEG, PNG e WebP pelo conteúdo, mesmo quando a extensão está errada.
+- Mensagens de erro mais específicas e relatório que pode ser copiado para pedir suporte.
+- Aviso de novas versões no GitHub ao abrir o programa.
+- Correção do contraste do botão **Ampliar de novo**.

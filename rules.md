@@ -13,3 +13,24 @@ Preservar os originais por padrão e recusar substituição se o arquivo mudou. 
 A fila desativada bloqueia operações pessoais. Não ativar por CLI nem enviar o comando Enter ao Flow. Cada título de bloco começa com # e espaço. O padrão acrescenta à fila. Uma nova rodada arquiva a anterior. Uma entrada inválida cancela o lote. Limitar cada importação a 500 itens e 4 MiB.
 
 Nunca incluir bancos, conteúdo do usuário, configurações, modelos ou DLLs de depuração no ZIP de fontes ou no instalador. Preservar a licença MIT do código próprio e os avisos de terceiros. Conferir a origem e as licenças de cada nova versão de dependência antes de distribuir.
+
+## 17/12/2026 · Fila da versão aberta
+
+Retomar mantém as saídas prontas e exige o mesmo tipo de destino. Substituir originais continua exigindo confirmação. Não apagar dados, fechar outros aplicativos nem contornar travas, temperatura e limites de memória. A correção espera em intervalos de dois segundos, com janela de 30 s por imagem para falhas transitórias. Arquivos inválidos exigem intervenção.
+
+## 17/12/2026 · Repetição intencional
+
+Pular resultados conhecidos por conteúdo e cópias verificadas na pasta de saída com o mesmo modelo e escala. Coincidência antiga de nome e dimensões é só um indício. Nova ampliação exige confirmação e preserva a imagem anterior. Não marcar como falha de processamento uma gravação bem-sucedida se o índice falhar. Não substituir uma calibração normal pela configuração reduzida.
+
+## 17/12/2026 · Limpeza da fila e modo leve
+
+Bloquear a limpeza ao selecionar ou processar. Preservar originais, saídas, registro local de ampliações, preferências e prompts. Confirmar antes de descartar pendências ou relatório.
+
+## 17/12/2026 · Temas e seleção
+
+O tema independe da ativação dos prompts. Se a gravação falhar, manter a escolha na janela e avisar que ela não foi salva.
+
+
+## 1.0.6 · 17/12/2026
+
+O modo de pasta exclui subpastas e links simbólicos, aceita JPG, JPEG, PNG e WebP locais e aguarda a confirmação de ampliação. Nenhum receptor é configurado no login.

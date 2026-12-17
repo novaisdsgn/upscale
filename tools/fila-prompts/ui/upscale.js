@@ -24,7 +24,8 @@ function updateBatch(result) {
   if (result.report) {
     el('reportText').value=result.report;
     el('viewReport').hidden=false;
-  } else if (result.busy || result.rows?.length) {
+  } else if (result.busy || result.rows) {
+    el('reportText').value='';
     el('viewReport').hidden=true;
   }
   if (result.error) { notice(result.error,true); return; }
@@ -32,8 +33,12 @@ function updateBatch(result) {
   batch=result;
   const count=rows.length;
   const done=rows.filter(r=>r.status==='done').length;
+  const protectedCount=rows.filter(r=>r.status==='protected').length;
   const errors=rows.filter(r=>r.status==='error').length;
   const complete=!!folder&&!running&&!result.previous;
+  const resume=complete && rows.some(r=>r.status==='error'||r.status==='skipped');
+  el('repair').hidden=!(resume && rows.some(r=>r.repair));
+  if (resume && result.next_count) notice('Próximo lote aguardando a retomada.',false,3500);
   if (complete && errors && count===1) notice(rows[0].info,true);
   const active=rows.find(r=>r.status==='running');
   const index=active?rows.indexOf(active)+1:Math.min(count,done+errors+1);
@@ -41,32 +46,43 @@ function updateBatch(result) {
   const showProgress=count>0 && (running || complete);
   el('up').classList.toggle('has-files',count>0);
   el('choose').disabled=picking;
+  el('clearBatch').hidden=!count||running;
+  el('clearBatch').disabled=picking;
   folderSwitch.disabled=running;
   for (const field of document.querySelectorAll('#up fieldset')) field.disabled=running;
   el('choose').querySelector('span').textContent=running
     ? (result.next_count?'Próximas ('+result.next_count+')':'Escolher próximas')
-    : count?'Trocar imagens':'Selecionar imagens';
-  el('choose').title=running?'Escolher imagens para o próximo lote sem interromper este':'';
+    : count?'Trocar':'Selecionar imagens';
+  const choose=el('choose');
+  if (count && !running) choose.setAttribute('aria-label','Trocar imagens');
+  else choose.removeAttribute('aria-label');
+  choose.title=running?'Escolher imagens para o próximo lote sem interromper este':count?'Trocar imagens':'';
   el('upCount').hidden=!showProgress||(running&&!percent);
   el('upCount').textContent=running?(percent?percent+'%':''):showProgress?done+'/'+count:'';
   el('upInfo').textContent=running ? 'Imagem '+index+' de '+count
-    : complete ? (done===1&&count===1?'Imagem ampliada':done+' de '+count+' ampliadas')+(errors?' · '+errors+(errors===1?' erro':' erros'):'')
+    : complete ? (done===1&&count===1?'Imagem ampliada':done+' de '+count+' ampliadas')+(errors?' · '+errors+(errors===1?'\u00a0erro':'\u00a0erros'):'')
     : count ? count+(count===1?' imagem':' imagens'):'';
+  if (complete && protectedCount===count) {
+    el('upInfo').textContent=count===1?rows[0].info:count+' imagens protegidas';
+    el('upCount').hidden=true;
+  } else if (complete && protectedCount) {
+    el('upInfo').append(node('span','totalTime',protectedCount+(protectedCount===1?' protegida':' protegidas')));
+  }
   if (result.previous) {
     const prev=result.previous;
     el('upInfo').append(node('span','totalTime','Lote anterior · '+prev.done+'/'+prev.count));
     if (prev.error) notice(prev.error,true);
   }
-  if (complete && Number.isFinite(result.elapsed) && count>1)
+  if (complete && Number.isFinite(result.elapsed) && count>1 && !protectedCount)
     el('upInfo').append(node('span','totalTime','Total '+duration(result.elapsed)));
   el('upProgress').hidden=!showProgress;
   el('upProgress').max=count||1;
-  el('upProgress').value=done+errors+(percent||0)/100;
+  el('upProgress').value=done+errors+protectedCount+(percent||0)/100;
   el('folder').hidden=!folder||running;
   el('folder').title=folder;
   el('folder').textContent=result.previous?'Pasta anterior':'Abrir pasta';
   el('run').disabled=!count||stopping;
-  el('run').textContent=stopping?'Parando…':running?'Parar após esta imagem':complete?'Ampliar de novo':'Ampliar';
+  el('run').textContent=stopping?'Parando…':running?'Parar após esta imagem':resume?'Retomar fila':protectedCount?(protectedCount===1?'Ampliar mesmo assim':'Ampliar protegidas'):complete?'Ampliar de novo':'Ampliar';
   el('run').className=running?'danger':'accent';
   const list=el('files');
   if (list.children.length!==count) {
@@ -74,6 +90,10 @@ function updateBatch(result) {
     for (let i=0;i<count;i++) {
       const row=node('div','file');
       row.append(node('span','name'),node('small','details'),node('small','elapsed'));
+      const retry=node('button','retry','↻');
+      retry.type='button';
+      retry.onclick=()=>batch.rows[i].status==='protected'?runBatch(-1,false,i):runBatch(i);
+      row.append(retry);
       list.append(row);
     }
   }
@@ -85,7 +105,13 @@ function updateBatch(result) {
     row.firstChild.title=r.output||r.name;
     row.children[1].textContent=r.info;
     row.children[1].title=r.info;
-    row.lastChild.textContent=Number.isFinite(r.elapsed)?duration(r.elapsed):'';
+    const retry=row.lastChild;
+    const protectedItem=r.status==='protected';
+    retry.hidden=running||(!protectedItem && r.status!=='error');
+    retry.textContent=protectedItem?'+':'↻';
+    retry.title=(protectedItem?'Ampliar mesmo assim · ':'Tentar de novo · ')+r.name;
+    retry.setAttribute('aria-label',retry.title);
+    row.children[2].textContent=Number.isFinite(r.elapsed)?duration(r.elapsed):'';
     if (changed && r.status==='running' && tab==='utab') row.scrollIntoView({block:'nearest'});
   });
   clearTimeout(progressTimer);
@@ -108,6 +134,7 @@ function selectImages(token) {
   const choose=el('choose');
   picking=true;
   choose.disabled=true;
+  el('clearBatch').disabled=true;
   try {
     const result=await (token ? api().accept_drop(token) : api().pick_images());
     if (!result.error) revision++;
@@ -115,9 +142,27 @@ function selectImages(token) {
     if (result.next_count) notice('Seleção pronta para depois deste lote.',false,3000);
   }
   catch { notice(token?'Não foi possível receber as imagens.':'Não foi possível abrir o seletor de imagens. Tente novamente.',true); }
-  finally { picking=false; choose.disabled=false; }
+  finally { picking=false; choose.disabled=false; el('clearBatch').disabled=false; }
  });
 }
+el('clearBatch').onclick=()=>action(async()=>{
+  if (batch.busy || picking || !batch.rows.length) return;
+  const pending=batch.rows.some(r=>r.status==='error'||r.status==='skipped') || batch.next_count;
+  const report=!el('viewReport').hidden;
+  if (pending || report) {
+    const warning=pending?'A retomada desta fila ficará indisponível. ':'';
+    const extra=batch.next_count?'O próximo lote também sairá da fila. ':'';
+    if (!await confirmAction('Limpar fila?',warning+extra+
+        (report?'O relatório será descartado. ':'')+'Seus arquivos serão mantidos.', 'Limpar fila')) return;
+  }
+  const result=await api().clear_batch();
+  if (!result.error) revision++;
+  updateBatch(result);
+  if (!result.error) {
+    el('files').scrollTop=0;
+    el('choose').focus();
+  }
+});
 el('choose').onclick=()=>selectImages();
 const dropHint=el('dropHint');
 const host=window.chrome?.webview;
@@ -165,7 +210,17 @@ el('folder').onclick=()=>action(async()=>{
   const result=await api().open_output();
   if (result.error) notice(result.error,true);
 });
-el('run').onclick=()=>action(async()=>{
+el('run').onclick=()=>{
+  const onlyProtected=!batch.busy && batch.rows.some(r=>r.status==='protected') &&
+    !batch.rows.some(r=>r.status==='error'||r.status==='skipped');
+  runBatch(-1,false,onlyProtected?-1:null);
+};
+el('repair').onclick=()=>{
+  el('diagnosis').close();
+  runBatch(-1,true);
+};
+function runBatch(retry=-1,repair=false,repeat=null) {
+ return action(async()=>{
   if (batch.busy) {
     const result=await api().stop_batch();
     if (!result.error) revision++;
@@ -174,14 +229,27 @@ el('run').onclick=()=>action(async()=>{
   }
   const scale=Number(document.querySelector('[name=scale]:checked').value);
   const fast=modelButton.value==='fast';
+  if (repeat!==null) {
+    const items=batch.rows.filter((r,i)=>r.status==='protected' && (repeat===-1||i===repeat));
+    const uncertain=items.some(r=>r.info.startsWith('Possível'));
+    const text=uncertain?'O nome e as dimensões sugerem uma ampliação anterior.':
+      'O Tucano encontrou uma ampliação anterior.';
+    const effect=' O Tucano vai ampliar '+scale+'× a partir da seleção e salvar '+(items.length===1?'uma nova cópia.':'novas cópias.');
+    if (!await confirmAction(items.length===1?'Ampliar de novo?':'Ampliar '+items.length+' protegidas?',
+        text+effect, 'Ampliar mesmo assim',true)) return;
+    if (folderSwitch.getAttribute('aria-checked')==='false') folderSwitch.click();
+  }
   const replace=folderSwitch.getAttribute('aria-checked')==='false';
+  const resume=batch.rows.some(r=>r.status==='error'||r.status==='skipped');
   if (replace && !await confirmAction('Substituir os originais?',
-      'Os arquivos selecionados serão substituídos pelas versões ampliadas em '+scale+'×. Não é possível desfazer.',
+      (resume?'Os arquivos pendentes':'Os arquivos selecionados')+' serão substituídos pelas versões ampliadas em '+scale+'×. Não é possível desfazer.',
       'Substituir')) return;
-  const result=await api().start_batch(scale,fast,replace);
+  const result=repeat===null ? await api().start_batch(scale,fast,replace,resume?retry:null,repair)
+    : await api().start_batch(scale,fast,false,null,false,repeat);
   if (!result.error) revision++;
   updateBatch(result);
-});
+ });
+}
 // The Python batch lives for the entire window session, even across a WebView reload.
 async function restoreBatch() {
   const initial=batch;
@@ -194,6 +262,7 @@ async function restoreBatch() {
 }
 el('viewReport').onclick=()=>{
   el('copyNote').textContent='Revise e cole no Codex ou no Antigravity.';
+  el('repair').hidden=!batch.rows.some(r=>r.repair)||batch.busy||!batch.folder||!!batch.previous;
   el('diagnosis').showModal();
 };
 el('closeReport').onclick=()=>el('diagnosis').close();

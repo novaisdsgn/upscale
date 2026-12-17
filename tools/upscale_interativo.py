@@ -97,7 +97,7 @@ def pasta_copias(pasta):
     return saida
 
 
-def upscale_one(src: Path, dest: Path, scale: float, *, fast: bool = False, informar=print) -> tuple[bool, str]:
+def upscale_one(src: Path, dest: Path, scale: float, *, fast: bool = False, informar=print, economico=False) -> tuple[bool, str]:
     if scale not in (2,3) or type(fast) is not bool:
         raise ValueError('Opções inválidas.')
     validar_local(src, entrada=True)
@@ -121,7 +121,7 @@ def upscale_one(src: Path, dest: Path, scale: float, *, fast: bool = False, info
         tmp_png = Path(td) / "previsao.png"
         if ow*oh*config.escala**2 > 2*Image.MAX_IMAGE_PIXELS:
             raise ValueError("Imagem grande demais")
-        gpu.processar(config, src, tmp_png, (ow, oh), informar)
+        gpu.processar(config, src, tmp_png, (ow, oh), informar, **({'economico': True} if economico else {}))
         informar('Salvando…')
         gpu.recursos((ow, oh), config.escala, dest.parent)
         with Image.open(tmp_png, formats=('PNG',)) as up:

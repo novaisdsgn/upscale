@@ -12,6 +12,16 @@ for (const button of sizes) {
   });
 }
 document.querySelector('figcaption').hidden = false;
+const themes = document.querySelectorAll('[data-theme]');
+for (const option of themes) {
+  option.addEventListener('click', () => {
+    const theme = option.dataset.theme;
+    const preview = document.querySelector('#preview');
+    preview.src = 'tema-'+theme+'.png';
+    preview.alt = 'Fila de imagens do Tucano no modo '+theme;
+    for (const item of themes) item.setAttribute('aria-pressed', String(item===option));
+  });
+}
 const requirements = document.querySelector('#requisitos');
 document.querySelector('a[href="#requisitos"]').addEventListener('click', () => { requirements.open = true; });
 if (location.hash === '#requisitos' || location.hash === '#flow') document.querySelector(location.hash).open = true;
@@ -20,7 +30,7 @@ if (location.hostname.endsWith('.github.io')) {
   const repo = location.pathname.split('/')[1];
   if (/^[a-z0-9-]+$/i.test(owner) && /^[a-z0-9_.-]+$/i.test(repo)) {
     for (const a of document.querySelectorAll('[data-file]')) {
-      a.href = 'https://github.com/'+owner+'/'+repo+'/releases/download/v1.0.5/'+a.dataset.file;
+      a.href = 'https://github.com/'+owner+'/'+repo+'/releases/download/v1.0.6/'+a.dataset.file;
     }
   }
 }

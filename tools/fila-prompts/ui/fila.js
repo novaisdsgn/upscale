@@ -48,7 +48,8 @@ async function action(fn) {
   catch { notice('Não foi possível concluir. Tente novamente.',true); }
   finally { busy = false; }
 }
-function confirmAction(question, explanation, label) {
+function confirmAction(question, explanation, label, safe=false) {
+  el('accept').classList.toggle('safe',safe);
   el('question').textContent = question;
   el('explain').textContent = explanation;
   el('accept').textContent = label;
@@ -317,6 +318,25 @@ document.addEventListener('keydown',e=>{
     if (e.ctrlKey && e.key==='Enter' && tab==='qtab') el('save').click();
   }
 });
+function applyTheme(light) {
+  document.documentElement.dataset.theme=light?'light':'dark';
+  const label=light?'Ativar modo escuro':'Ativar modo claro';
+  el('theme').title=label;
+  el('theme').setAttribute('aria-label',label);
+}
+applyTheme(document.documentElement.dataset.theme==='light');
+el('theme').onclick=async()=>{
+  const light=document.documentElement.dataset.theme!=='light';
+  applyTheme(light);
+  el('theme').disabled=true;
+  try {
+    if (!await api().definir_tema(light)) throw new Error();
+  } catch {
+    notice('O tema mudou só nesta janela. Não foi possível salvar a preferência.',true,3500);
+  } finally {
+    el('theme').disabled=false;
+  }
+};
 el('pin').onclick = ()=>action(async()=>{
   const value=el('pin').getAttribute('aria-pressed')!=='true';
   await api().pin(value);

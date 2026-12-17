@@ -103,3 +103,39 @@ class Protecao(unittest.TestCase):
             self.assertEqual([r['status'] for r in b.rows],['error','skipped','skipped'])
             self.assertEqual(b.rows[0]['info'],'Pouca memória RAM')
             self.assertFalse(list((Path(td)/'upscaled').iterdir()))
+
+    def test_reparo_bloco_minimo_sem_alterar_perfil(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            src = base/'arte.png'
+            Image.new('RGB',(13,12),'purple').save(src)
+            def run(config, origem, destino, bloco, limite, informar=None):
+                self.assertEqual(bloco,32)
+                with Image.open(origem) as img:
+                    img.resize((img.width*3,img.height*3)).save(destino)
+                return True
+            with patch.object(gpu,'pasta',return_value=base), patch.object(gpu,'hardware',return_value=('placa',4096)), patch.object(gpu,'executar',side_effect=run) as motor:
+                ampliar.upscale_one(src,base/'saida.png',3,fast=True,economico=True)
+                self.assertEqual(motor.call_count,2)
+                self.assertFalse(list(base.glob('*.json')))
+                with patch.object(gpu,'hardware',return_value=('placa',50)):
+                    with self.assertRaisesRegex(gpu.Pausa,'Pouca memória de vídeo'):
+                        ampliar.upscale_one(src,base/'sem.png',3,fast=True,economico=True)
+                self.assertEqual(motor.call_count,2)
+
+    def test_carga_adaptativa_e_pico_de_memoria(self):
+        motor = gpu.Motor(None,None,True,3)
+        def plano(tamanho):
+            return gpu.preparar_recursos(motor,tamanho,Path.cwd(),lambda _:None,False)[1]
+        with patch.object(gpu,'recursos'),patch.object(gpu.time,'sleep') as sleep:
+            with patch.object(gpu,'hardware',side_effect=[('gpu',90),('gpu',2048)]):
+                self.assertEqual(plano((832,1248)),[32])
+                sleep.assert_called_once_with(2)
+            with patch.object(gpu,'hardware',return_value=('gpu',87)) as ler:
+                with self.assertRaises(gpu.Pausa):
+                    plano((832,1248))
+                self.assertEqual(ler.call_count,2)
+            with patch.object(gpu,'hardware',return_value=('gpu',2048)):
+                self.assertEqual(plano((832,1248)),[0,128,64,32])
+                self.assertEqual(plano((2000,2000)),[64,32])
+                self.assertEqual(plano((3000,3000)),[32])

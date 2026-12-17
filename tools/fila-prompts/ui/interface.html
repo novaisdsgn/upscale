@@ -43,6 +43,12 @@
     </nav>
     <button id="prompts" type="button" role="switch" aria-checked="false" aria-label="Fila e histórico de prompts" title="Ativar fila e histórico de prompts" disabled><svg aria-hidden="true"><use href="#prompts-icon"/></svg></button>
     <button id="pin" aria-pressed="true" aria-label="Fixar janela" title="Desafixar janela"><svg><use href="#pin-icon"/></svg></button>
+    <button type="button" id="theme" aria-label="Ativar modo claro" title="Ativar modo claro">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+      </svg>
+    </button>
   </header>
   <main id="panel" role="tabpanel" aria-labelledby="qtab" hidden>
     <div id="tools">
@@ -73,6 +79,7 @@
         <small id="formats">PNG, JPG ou WebP</small>
       </button>
       <div id="upInfo" role="status"></div>
+      <button type="button" id="clearBatch" aria-label="Limpar fila de imagens" title="Limpar fila sem apagar arquivos" hidden>Limpar</button>
     </div>
     <progress id="upProgress" value="0" max="1" aria-label="Progresso da ampliação" hidden></progress>
     <div id="files"></div>
@@ -131,12 +138,14 @@
   <dialog id="diagnosis" aria-labelledby="reportTitle">
     <h2 id="reportTitle">Relatório de erros</h2>
     <textarea readonly id="reportText" aria-label="Relatório para suporte"></textarea>
+    <button id="repair" type="button" class="surface" aria-describedby="lightNote" hidden>Tentar em modo leve</button>
+    <small id="lightNote">Usa blocos menores. Se faltarem recursos, a fila pode pausar de novo.</small>
     <small id="copyNote" role="status">Revise e cole no Codex ou no Antigravity.</small>
     <div class="actions"><button type="button" id="closeReport">Fechar</button><button type="button" class="accent" id="copyReport">Copiar relatório</button></div>
   </dialog>
   <dialog id="credits" aria-labelledby="aboutTitle">
     <div class="signature"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tucano"/></svg>
-      <div><h2 id="aboutTitle">Tucano</h2><span>Ampliador de imagens · 1.0.5</span></div>
+      <div><h2 id="aboutTitle">Tucano</h2><span>Ampliador de imagens · 1.0.6</span></div>
     </div>
     <div class="notes" tabindex="0" aria-label="Avisos legais">
       <p><strong>Concepção e integração do aplicativo</strong><br>Léo Novais</p>

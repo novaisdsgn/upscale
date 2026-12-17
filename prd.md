@@ -13,3 +13,24 @@ O editor de prompts e o histórico são opcionais por perfil. O botão de balão
 A entrega é dupla. Um instalador por usuário atende a quem só quer usar o programa. O ZIP editável inclui os fontes e os testes. Ambos obtêm o motor oficial na preparação e conferem sua integridade. A página em docs reúne instruções e uma comparação real. O uso sem GPU Vulkan está fora do escopo.
 
 O site deve apresentar a ampliação local no uso diário. Exibir a arte original e as versões 2× e 3× em tamanho proporcional. Explicar o uso básico em três passos, deixando os requisitos e a fila opcional nas dúvidas. Creditar Léo Novais uma vez no rodapé, com link para o perfil @euleonovais.
+
+## 17/12/2026 · Fila da versão aberta
+
+A versão aberta recebe uma seleção de mais de 100 imagens locais da mesma pasta. O usuário retoma uma fila interrompida ou repete um erro sem reprocessar os itens concluídos. A correção assistida mantém escala e modelo e respeita os limites de hardware.
+
+## 17/12/2026 · Repetição intencional
+
+Prevenir repetições acidentais na janela de ampliação sem impedir ampliar novamente. A confirmação de repetição sempre grava cópias. Usar a resolução intermediária no ajuste da carga, sem limite fixo de 3K na entrada.
+
+## 17/12/2026 · Limpeza da fila e modo leve
+
+Esvaziar a fila de imagens quando o processamento estiver parado. Apresentar a recuperação como tentativa, sem prometer sucesso.
+
+## 17/12/2026 · Temas e seleção
+
+Oferecer escolha persistente entre tema claro e escuro na versão aberta. O padrão inicial continua escuro.
+
+
+## 1.0.6 · 17/12/2026
+
+O menu opcional deve permitir carregar uma pasta local inteira mesmo quando o Windows oculta o comando de seleção múltipla.

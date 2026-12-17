@@ -2,6 +2,7 @@
 import os
 import sys
 import threading
+import sqlite3
 from pathlib import Path
 from time import perf_counter, monotonic
 
@@ -11,6 +12,28 @@ import diagnostico as diag
 if not getattr(sys, 'frozen', False):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from upscale_interativo import IMAGE_EXTS, MODELS_DIR, REALESRGAN_EXE, upscale_one, gpu, validar_local, pasta_copias
+
+
+import historico_ampliacao as historico
+
+
+REPAROS = {
+    'Pouca memória de vídeo': 'Aguardar memória de vídeo e usar blocos menores.',
+    'Pouca memória RAM': 'Aguardar memória livre e usar blocos menores.',
+    'Aguarde a GPU esfriar': 'Aguardar o resfriamento da placa e reduzir a carga.',
+    'Falha no teste Vulkan': 'Repetir o teste da placa com blocos menores.',
+    'Tempo limite da GPU': 'Repetir a ampliação com blocos menores.',
+    'Falha na ampliação': 'Repetir a ampliação com blocos menores.',
+    'Upscale já em uso': 'Esperar o outro processo liberar o motor.',
+    'Arquivo bloqueado. Feche o programa que o está usando.': 'Esperar o arquivo ser liberado.',
+}
+ORIENTACAO = {
+    'Pouco espaço em disco': 'Libere espaço na unidade de destino e retome a fila.',
+    'Motor ou modelo ausente': 'Prepare o motor novamente antes de retomar.',
+    'Confira a instalação do motor': 'Verifique os arquivos do motor antes de retomar.',
+    'Proteção do motor indisponível': 'Reabra o Tucano. A proteção do Windows precisa estar disponível.',
+    'Trava redirecionada': 'Confira a pasta de dados local. Não use um link para o arquivo de controle.',
+}
 
 
 class Batch:
@@ -24,7 +47,9 @@ class Batch:
         self.pending = None
         self.previous = None
         self.report = ''
-        self._errors = []
+        self._errors = {}
+        self._protected = {}
+        self._last = None
         self._options = ''
 
     def failure(self, message, exc=None):
@@ -69,9 +94,22 @@ class Batch:
         return paths
 
     def _ready(self, paths):
+        self._last = None
+        self._errors = {}
+        self.report = ''
+        self._protected.clear()
         self.files = paths
         self.rows = [dict(name=p.name, status='ready', info='') for p in paths]
         self.folder = self.elapsed = self.pending = self.previous = None
+
+    def clear(self):
+        with self.lock:
+            if self.busy or self.selecting:
+                return {'error':'Aguarde o fim da operação para limpar a fila.'}
+            self._ready([])
+            self._options = ''
+            self.stopping = False
+            return self.status()
 
     def load(self, selected):
         paths = self._validate(selected)
@@ -96,7 +134,7 @@ class Batch:
                 state['report'] = self.report
             return state
 
-    def start(self, scale, fast, overwrite):
+    def start(self, scale, fast, overwrite, retry=None, repair=False, repeat=None):
         with self.lock:
             if self.busy or self.selecting:
                 return {'error': 'Já há uma operação em andamento.'}
@@ -104,6 +142,25 @@ class Batch:
                 return {'error': 'Selecione as imagens.'}
             if type(scale) is not int or scale not in (2, 3) or type(fast) is not bool or type(overwrite) is not bool:
                 return {'error': 'Opções de ampliação inválidas.'}
+            if type(repair) is not bool:
+                return {'error': 'Opção inválida.'}
+            if repeat is not None:
+                if (type(repeat) is not int or repeat < -1 or retry is not None or repair
+                        or not self._protected or (repeat != -1 and repeat not in self._protected)):
+                    return {'error':'Confira a seleção antes de repetir.'}
+                if overwrite:
+                    return {'error':'Ative as cópias para ampliar de novo e preservar a imagem anterior.'}
+            if retry is not None:
+                if (self._last is None or type(retry) is not int or retry < -1
+                        or retry >= len(self.rows)
+                        or (retry >= 0 and self.rows[retry]['status'] != 'error')):
+                    return {'error':'A fila mudou. Confira a seleção.'}
+                if overwrite != self._last[2]:
+                    return {'error':'Para retomar, mantenha o destino do lote anterior.'}
+                if repair and not any(r.get('repair') for r in self.rows):
+                    return {'error':'O modo leve não se aplica a esta falha.'}
+            elif repair:
+                return {'error':'Selecione uma falha para tentar de novo.'}
             model = f'realesr-animevideov3-x{scale}' if fast else 'realesrgan-x4plus'
             if not REALESRGAN_EXE.is_file() or not all((MODELS_DIR / (model+ext)).is_file()
                                                        for ext in ('.bin','.param')):
@@ -117,16 +174,32 @@ class Batch:
             self.folder = folder
             self.previous = None
             self.report = ''
-            self._errors = []
+            self._last = (scale,fast,overwrite)
+            if retry is None and repeat is None:
+                self._errors = {}
             self._options = f"{scale}× | {'Rápido' if fast else 'Normal'} | {'Substituir' if overwrite else 'Cópias'} | {len(self.files)} arquivo(s)"
+            if repair:
+                self._options += ' | Nova tentativa em modo leve (blocos de 32 px)'
             self.busy, self.stopping = True, False
-            self.elapsed = None
-            for row in self.rows:
+            self.elapsed = (self.elapsed or 0) if retry is not None else 0
+            allowed = {}
+            for i,row in enumerate(self.rows):
+                if repeat is not None:
+                    if i not in self._protected or repeat not in (-1,i):
+                        continue
+                    allowed[i] = self._protected[i]
+                if retry is not None:
+                    if row['status'] in ('done','protected') or (row['status']=='error' and
+                            (retry not in (-1,i) or (repair and not row.get('repair')))):
+                        continue
+                self._protected.pop(i,None)
+                self._errors.pop(i+1,None)
+                row.pop('repair',None)
                 row.pop('elapsed',None)
                 row.pop('output',None)
                 row.pop('progress',None)
                 row.update(status='waiting',info='')
-            threading.Thread(target=self._run, args=(scale,fast,overwrite),daemon=False).start()
+            threading.Thread(target=self._run, args=(scale,fast,overwrite,repair,allowed),daemon=False).start()
             return self.status()
 
     def stop(self):
@@ -142,13 +215,15 @@ class Batch:
                 return {'ok': True}
             return {'error': 'Pasta indisponível.'}
 
-    def _run(self, scale, fast, overwrite):
+    def _run(self, scale, fast, overwrite, repair=False, allowed=None):
         batch_start = perf_counter()
         try:
             for num,(src,row) in enumerate(zip(self.files,self.rows),1):
                 with self.lock:
+                    if row['status'] != 'waiting':
+                        continue
                     if self.stopping:
-                        row.update(status='skipped',info='Ignorada')
+                        row.update(status='skipped',info='Pendente')
                         continue
                     row.update(status='running',info='Preparando…',_started=monotonic())
                 started = perf_counter()
@@ -170,6 +245,19 @@ class Batch:
                     corrected=suffix!=src.suffix
                     if corrected:
                         dest=dest.with_suffix(suffix)
+                    etapa='Verificação de cópias'
+                    try:
+                        digest, reason = historico.conferir(src,dest,scale,fast,width,height)
+                    except (OSError,sqlite3.Error) as exc:
+                        raise diag.Problema('Não foi possível conferir o histórico local. Confira o arquivo e a pasta de dados.') from exc
+                    if allowed and num-1 in allowed and allowed[num-1] != digest:
+                        raise diag.Problema('A imagem mudou. Selecione o arquivo novamente.')
+                    if reason and (allowed or {}).get(num-1) != digest:
+                        with self.lock:
+                            self._protected[num-1] = digest
+                            row.pop('_started',None)
+                            row.update(status='protected',info=reason)
+                        continue
                     if dest!=src:
                         index = 1
                         while os.path.lexists(dest):
@@ -187,10 +275,29 @@ class Batch:
                                     row['progress'] = 99
                                 else:
                                     row.pop('progress',None)
-                    ok,detalhe = upscale_one(src,dest,scale,fast=fast,informar=informar)
+                    options = {'economico':True} if repair else {}
+                    deadline = monotonic()+30
+                    while True:
+                        try:
+                            ok,detalhe = upscale_one(src,dest,scale,fast=fast,informar=informar,**options)
+                            break
+                        except (gpu.Pausa,OSError) as exc:
+                            transient = str(exc) in ('Pouca memória RAM','Pouca memória de vídeo',
+                                'Aguarde a GPU esfriar','Upscale já em uso') or getattr(exc,'winerror',0) in (32,33)
+                            if not repair or not transient or monotonic() >= deadline or self.stopping:
+                                raise
+                            informar('Aguardando recursos…')
+                            threading.Event().wait(2)
+                            if self.stopping:
+                                raise
                     result = f'{width*scale} × {height*scale}' if ok else detalhe
                     if ok and corrected:
                         result=f'{fmt} · {result}'
+                    if ok:
+                        try:
+                            historico.registrar(digest, dest, scale, fast, width*scale, height*scale)
+                        except (OSError,sqlite3.Error):
+                            result += ' · Histórico não salvo'
                 except gpu.Pausa as erro:
                     result = str(erro)
                     technical=diag.detalhe(erro)
@@ -208,14 +315,17 @@ class Batch:
                         row['output'] = dest.name
                     else:
                         ext=src.suffix.lower() if src.suffix.lower() in IMAGE_EXTS else 'outra/ausente'
-                        self._errors.append(f"Item {num} | {ext} → {fmt} | {dim} | {etapa} | {row['elapsed']:.2f}s | {result} | {technical or 'Validação'}")
+                        if result in REPAROS:
+                            row['repair']=REPAROS[result]
+                        tip=REPAROS.get(result) or ORIENTACAO.get(result)
+                        self._errors[num]=f"Item {num} | {ext} → {fmt} | {dim} | {etapa} | {row['elapsed']:.2f}s | {result} | {technical or 'Validação'}" + (f"\n{tip}" if tip else '')
         finally:
             with self.lock:
-                self.elapsed = perf_counter()-batch_start
+                self.elapsed += perf_counter()-batch_start
                 self.busy = self.stopping = False
                 if self._errors:
-                    self.report=diag.relatorio(self._options,self._errors)
-                if self.pending:
+                    self.report=diag.relatorio(self._options,[self._errors[k] for k in sorted(self._errors)])
+                if self.pending and all(r['status'] in ('done','protected') for r in self.rows):
                     previous = dict(done=sum(r['status']=='done' for r in self.rows),
                                     count=len(self.rows),
                                     error=next((r['info'] for r in self.rows if r['status']=='error'), ''))

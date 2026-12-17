@@ -261,12 +261,33 @@ def salvar(arquivo, perfil):
         tmp.unlink(missing_ok=True)
 
 
-def processar(config, origem, destino, tamanho, informar):
+def preparar_recursos(config, tamanho, pasta_saida, informar, economico):
+    # Um pico passageiro não deve interromper todo o lote. A correção manual
+    # já tem sua própria espera e nunca ignora os limites abaixo.
+    for tentativa in range(2):
+        try:
+            placa, livre = hardware()
+            opcoes = plano(livre, config.rapido)
+            recursos(tamanho, config.escala, pasta_saida)
+        except Pausa as exc:
+            if economico or tentativa or str(exc) not in (
+                    'Pouca memória de vídeo', 'Pouca memória RAM', 'Aguarde a GPU esfriar'):
+                raise
+            informar('Aguardando recursos…')
+            time.sleep(2)
+            continue
+        pixels = tamanho[0]*tamanho[1]*config.escala**2
+        if economico or tentativa or pixels >= 50_000_000:
+            opcoes = [32]
+        elif pixels >= 25_000_000:
+            opcoes = [b for b in opcoes if 0 < b <= 64]
+        return placa, opcoes, bool(tentativa or economico or pixels >= 25_000_000)
+
+
+def processar(config, origem, destino, tamanho, informar, *, economico=False):
     base = pasta()
     informar("Verificando a GPU…")
-    placa, livre = hardware()
-    opcoes = plano(livre, config.rapido)
-    recursos(tamanho, config.escala, destino.parent)
+    placa, opcoes, limitado = preparar_recursos(config, tamanho, destino.parent, informar, economico)
     arquivo = base / (config.assinatura(placa) + '.json')
     try:
         if arquivo.is_symlink() or arquivo.stat().st_size > 2048:
@@ -296,7 +317,8 @@ def processar(config, origem, destino, tamanho, informar):
             anterior = bloco
             # Memorizar falhas reais, sem fixar um limite causado pela carga transitória.
             perfil = dict(bloco=bloco, segundos=tempo, reduzido=bloco != opcoes[0])
-            salvar(arquivo, perfil)
+            if not limitado:
+                salvar(arquivo, perfil)
             break
         else:
             raise Pausa('Falha no teste Vulkan')
@@ -319,7 +341,7 @@ def processar(config, origem, destino, tamanho, informar):
     for i, bloco in enumerate(opcoes):
         informar('Ampliando…' if not i else 'Reduzindo a carga…')
         if executar(config, entrada, destino, bloco, limite, None if informar is print else informar):
-            if i:
+            if i and not limitado:
                 salvar(arquivo, dict(bloco=bloco, segundos=tempo, reduzido=True))
             return
     raise Pausa('Falha na ampliação')

@@ -1,4 +1,4 @@
-# Tucano 1.0.5 para Windows x64
+# Tucano 1.0.6 para Windows x64
 
 Abra o Tucano pelo menu Iniciar. Clique no tucano para consultar os avisos e as licenças. Selecione PNG, JPG ou WebP da mesma pasta. A primeira imagem de cada modelo pode demorar um pouco mais enquanto a placa de vídeo é testada. As cópias ficam em `upscaled`. O programa precisa de um driver com Vulkan, WebView2 e Visual C++ v14 x64. Se faltar um componente Microsoft, o instalador indica a página oficial. Confira os avisos em licenses.
 

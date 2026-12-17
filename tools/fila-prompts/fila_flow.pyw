@@ -6,11 +6,22 @@ import os
 import secrets
 import atualizacao
 import inspect
+import winreg
 import win32process,psutil
 from pathlib import Path
 
-# O menu empacotado recebe um processo por arquivo. Apenas o líder carrega a interface.
-if __name__ == '__main__' and sys.argv[1:2] == ['--menu']:
+if __name__ == '__main__' and sys.argv[1:2] == ['--pasta']:
+    from menu_upscale import imagens_da_pasta
+    try:
+        selecao = imagens_da_pasta(Path(sys.argv[2])) if len(sys.argv)==3 else []
+    except (ValueError, OSError):
+        selecao = None
+    if not selecao:
+        msg = 'Não foi possível acessar a pasta local.' if selecao is None else 'Nenhum JPG, PNG ou WebP nesta pasta.'
+        ctypes.windll.user32.MessageBoxW(None, msg, 'Tucano', 48)
+        sys.exit(1)
+    sys.argv[1:] = ['--menu']
+elif __name__ == '__main__' and sys.argv[1:2] == ['--menu']:
     from menu_upscale import receber
     selecao = []
     try:
@@ -31,10 +42,24 @@ from envio_windows import paste,browser,win
 
 BASE=Path(__file__).resolve().parent
 
-def _pagina():
+TEMA_CHAVE = r"Software\DesignBRUpscale\Interface"
+
+
+def _tema_claro():
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, TEMA_CHAVE) as key:
+            value, tipo = winreg.QueryValueEx(key, "Claro")
+            return tipo == winreg.REG_DWORD and value == 1
+    except OSError:
+        return False
+
+
+def _pagina(claro=False):
     # NavigateToString dispensa servidor HTTP e a exposição da pasta ui.
     pasta = BASE / 'ui'
     html = (pasta/'interface.html').read_text(encoding='utf8')
+    if claro:
+        html = html.replace('<html lang="pt-BR">', '<html lang="pt-BR" data-theme="light">', 1)
     nonce = secrets.token_urlsafe(20)
     # A ponte do pywebview instalado usa new Function e evaluate_js.
     politica = (f"default-src 'none'; script-src 'nonce-{nonce}' 'unsafe-eval'; "
@@ -52,7 +77,7 @@ def _pagina():
 def _funcoes(api):
     # Expor só o conjunto usado pela página, sem dar a ponte acesso ao objeto Api.
     for nome in ('prompts_ativos','definir_prompts','data','details','delete_history','save','remove','reuse','pick_images',
-                 'accept_drop','nova_versao','abrir_versao','start_batch','batch_status','stop_batch','open_output','pin','connect','send',
+                 'accept_drop','nova_versao','abrir_versao','start_batch','batch_status','clear_batch','stop_batch','open_output','pin','definir_tema','connect','send',
                  'queue_revision','preview_prompts','import_prompts','open_licenses'):
         funcao = partial(getattr(type(api), nome), api)
         funcao.__name__ = nome
@@ -341,11 +366,11 @@ class Api:
             webview.OPEN_DIALOG, allow_multiple=True,
             file_types=('Imagens (*.png;*.jpg;*.jpeg;*.webp)','Todos os arquivos (*.*)'))))
 
-    def start_batch(self, scale, fast, overwrite):
+    def start_batch(self, scale, fast, overwrite, retry=None, repair=False, repeat=None):
         with self.lock:
             if self._fechando.is_set():
                 return {'error':'A janela está fechando.'}
-            return self._batch.start(scale, fast, overwrite)
+            return self._batch.start(scale, fast, overwrite, retry, repair, repeat)
 
     def _fechar(self):
         self._fechando.set()
@@ -354,6 +379,13 @@ class Api:
 
     def batch_status(self):
         return self._batch.status()
+
+    def clear_batch(self):
+        with self.lock:
+            state = self._batch.clear()
+            if 'error' not in state:
+                self._drop = None
+            return state
 
     def stop_batch(self):
         return self._batch.stop()
@@ -371,6 +403,16 @@ class Api:
         except OSError:
             pass
         return {'error':'Confira a pasta licenses ao lado do aplicativo.'}
+
+    def definir_tema(self, claro):
+        if type(claro) is not bool:
+            return False
+        try:
+            with winreg.CreateKey(winreg.HKEY_CURRENT_USER, TEMA_CHAVE) as key:
+                winreg.SetValueEx(key, "Claro", 0, winreg.REG_DWORD, int(claro))
+            return True
+        except OSError:
+            return False
 
     def pin(self,value):
         window = self._window
@@ -417,7 +459,8 @@ if __name__=='__main__':
             ctypes.windll.user32.MessageBoxW(None, 'Selecione imagens disponíveis na mesma pasta.', 'Upscale', 48)
             sys.exit(1)
     titulo = 'Tucano · Ampliador de imagens'
-    api._window=webview.create_window(titulo,html=_pagina(),width=480,height=632,min_size=(360,410),on_top=True,background_color='#101c1c',text_select=True)
+    claro = _tema_claro()
+    api._window=webview.create_window(titulo,html=_pagina(claro),width=480,height=632,min_size=(360,410),on_top=True,background_color='#f6faf8' if claro else '#101c1c',text_select=True)
     api._window.expose(*_funcoes(api))
     api._window.events.closing += api._fechar
     # NavigateToString usa uma navegação interna inicial. Proteger após a carga local.

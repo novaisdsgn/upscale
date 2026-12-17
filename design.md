@@ -15,3 +15,24 @@ Tucano é o nome. Ampliador de imagens é a descrição. Os atalhos e o nome exi
 Na janela, o fundo é verde-petróleo escuro. Seleções, foco e botões ativos usam verde-menta. O laranja fica no símbolo. Ações de risco continuam em coral. A barra reúne o tucano, a aba Ampliar, as abas opcionais, o balão e o alfinete. Manter 8 px livres entre os dois últimos botões, inclusive na largura mínima.
 
 O botão do tucano abre Sobre e licenças. O texto pode rolar sem esconder as ações de fechar e abrir a pasta. A fila oferece um editor para texto avulso ou vários blocos com prévia e contagem de repetições. A atualização por outros processos não deve apagar o rascunho.
+
+## 17/12/2026 · Fila da versão aberta
+
+Após uma interrupção, linhas não iniciadas mostram Pendente. A seta circular na linha de erro tenta aquele arquivo e continua os pendentes. Retomar fila inclui todas as falhas. Ver relatório de erros apresenta Tentar em modo leve apenas para erros com tratamento seguro. O contador inclui itens fora da área visível.
+
+## 17/12/2026 · Repetição intencional
+
+Linhas protegidas mostram o motivo e um botão +. Ampliar protegidas inclui apenas essas linhas. A confirmação verde Ampliar mesmo assim explica que se parte da seleção atual e se grava outra cópia. Cancelar mantém a proteção.
+
+## 17/12/2026 · Limpeza da fila e modo leve
+
+Limpar fica entre a contagem e Trocar. O ícone de imagem permanece nas janelas estreitas. A dica e o nome acessível são Trocar imagens. O relatório explica a tentativa em modo leve e a possibilidade de nova pausa.
+
+## 17/12/2026 · Temas e seleção
+
+Sol ou lua logo após Fixar. A dica e o nome acessível indicam o tema de destino. O ícone de foto ao lado de Trocar permanece também a 320 px.
+
+
+## 1.0.6 · 17/12/2026
+
+No menu opcional de pasta, “Tucano - Ampliar imagens da pasta” abre a fila para conferência. No site, Claro e Escuro alternam a prévia da fila.

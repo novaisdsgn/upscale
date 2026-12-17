@@ -35,6 +35,14 @@ figcaption div{display:flex;gap:2px;padding:3px;background:#e4ede5;border-radius
 button{font:600 15px/1.3 "Segoe UI",system-ui,sans-serif;min-height:42px;cursor:pointer;border:0;border-radius:6px;background:transparent;color:var(--ink);padding:6px 15px}
 button:hover{background:#cfdfd5}
 button[aria-pressed=true]{background:var(--green);color:white}
+.news{background:#e7f2eb;border-top:1px solid var(--line)}
+.news .columns{align-items:center}
+.news h2{margin:14px 0 20px}
+.news p{color:var(--muted);margin-bottom:16px;max-width:51ch}
+.news strong{color:var(--ink)}
+.news a{font-weight:650}
+.news figure{width:min(100%,440px);margin:auto}
+.news img{display:block;width:100%;height:auto;border:1px solid #b9d1c5;border-radius:12px}
 .guide{background:white;border-block:1px solid var(--line)}
 .columns{align-items:start}
 h2{font-size:clamp(30px,3vw,39px);line-height:1.15;letter-spacing:-.045em;margin-bottom:28px}

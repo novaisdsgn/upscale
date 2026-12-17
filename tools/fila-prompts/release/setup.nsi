@@ -10,18 +10,20 @@ SetCompressor zlib
 
 Name "Tucano"
 OutFile "${DESTINO}"
-VIProductVersion "1.0.5.0"
+VIProductVersion "1.0.6.0"
 VIAddVersionKey "ProductName" "Tucano"
-VIAddVersionKey "ProductVersion" "1.0.5"
+VIAddVersionKey "ProductVersion" "1.0.6"
 VIAddVersionKey "FileDescription" "Instalador do Tucano para Windows x64"
-VIAddVersionKey "FileVersion" "1.0.5"
+VIAddVersionKey "FileVersion" "1.0.6"
 VIAddVersionKey "LegalCopyright" "Léo Novais"
-BrandingText "Tucano 1.0.5"
+BrandingText "Tucano 1.0.6"
 Var Instalando
 !define REGISTRO "Software\Microsoft\Windows\CurrentVersion\Uninstall\DesignBRUpscale"
 !define RUNTIME "Software\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 !define MENU "Software\Classes\SystemFileAssociations"
 !define VERBO "shell\DesignBRUpscale"
+!define PASTAKEY "Software\Classes\Directory\shell\TucanoPasta"
+!define CMDPASTA '"$INSTDIR\Upscale.exe" --pasta "%1"'
 !define COMANDO '"$INSTDIR\Upscale.exe" --menu "%1"'
 
 ; Em prova o destino é fixado na compilação. /D não muda nenhum dos destinos.
@@ -207,7 +209,7 @@ Section "Tucano" APP
     WriteUninstaller "$INSTDIR\Desinstalar.exe"
     !ifndef PROVA
         WriteRegStr HKCU "${REGISTRO}" "DisplayName" "Tucano"
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.5"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "1.0.6"
         WriteRegStr HKCU "${REGISTRO}" "InstallLocation" "$INSTDIR"
         WriteRegStr HKCU "${REGISTRO}" "DisplayIcon" "$INSTDIR\Upscale.exe"
         WriteRegStr HKCU "${REGISTRO}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'
@@ -228,6 +230,16 @@ Section "Menu de imagens do Windows" MENUIMG
         !insertmacro MenuAdicionar jpeg
         !insertmacro MenuAdicionar png
         !insertmacro MenuAdicionar webp
+        !insertmacro ExisteChave "${PASTAKEY}"
+        ${If} $9 = 2
+            WriteRegStr HKCU "${PASTAKEY}" "" "Tucano - Ampliar imagens da pasta"
+            WriteRegStr HKCU "${PASTAKEY}" "NeverDefault" ""
+            WriteRegStr HKCU "${PASTAKEY}" "MultiSelectModel" "Single"
+            WriteRegStr HKCU "${PASTAKEY}\command" "" '${CMDPASTA}'
+            WriteRegDWORD HKCU "${REGISTRO}" "Menu.Pasta" 1
+        ${Else}
+            StrCpy $7 1
+        ${EndIf}
         System::Call 'shell32::SHChangeNotify(i 0x08000000,i 0,p 0,p 0)'
         ${If} $7 = 1
         ${OrIf} ${Errors}
@@ -312,6 +324,17 @@ Section "Uninstall"
         !insertmacro MenuRemover jpeg
         !insertmacro MenuRemover png
         !insertmacro MenuRemover webp
+        ReadRegDWORD $1 HKCU "${REGISTRO}" "Menu.Pasta"
+        ReadRegStr $2 HKCU "${PASTAKEY}\command" ""
+        ${If} $1 = 1
+        ${AndIf} $2 == '${CMDPASTA}'
+            DeleteRegValue HKCU "${PASTAKEY}\command" ""
+            DeleteRegKey /ifempty HKCU "${PASTAKEY}\command"
+            DeleteRegValue HKCU "${PASTAKEY}" ""
+            DeleteRegValue HKCU "${PASTAKEY}" "NeverDefault"
+            DeleteRegValue HKCU "${PASTAKEY}" "MultiSelectModel"
+            DeleteRegKey /ifempty HKCU "${PASTAKEY}"
+        ${EndIf}
         ClearErrors
         !insertmacro RetirarAtalho "$SMPROGRAMS" "Inicio"
         !insertmacro RetirarAtalho "$DESKTOP" "Desktop"

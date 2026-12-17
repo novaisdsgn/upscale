@@ -15,3 +15,24 @@
 - tools/preparar_motor.py baixa o ZIP oficial e extrai apenas o executável e seis arquivos de modelos verificados. O aplicativo compilado e a edição em código leem o mesmo formato de manifesto. O Windows fornece os componentes de execução da Microsoft.
 - prompts_io.py e storage.py validam os textos e aplicam importações em SQLite. Uma chave de pedido evita repetição enquanto existir a rodada associada. automacao.py atende a CLI. envio_windows.py cuida da área de transferência e da janela do navegador.
 - A fila usa %LOCALAPPDATA%/DesignBRUpscale/prompts/app na instalação e prompts/source no desenvolvimento. A calibração fica em DesignBRUpscale/gpu. A janela não precisa de um servidor HTTP.
+
+## 17/12/2026 · Fila da versão aberta
+
+Menu-Tucano.cmd ativa menu_selecao.py na sessão. O IDropTarget recebe a seleção em uma chamada e menu_upscale.abrir envia JSON por stdin. O registro por usuário oculta o verbo antigo durante o teste. Batch.start usa retry=-1 para pendências ou um índice para uma falha específica e itens pulados. O relatório guarda erros por índice. A opção economico limita processar a blocos de 32 sem regravar a calibração.
+
+## 17/12/2026 · Repetição intencional
+
+historico_ampliacao.py usa SQLite no perfil local DesignBRUpscale/ampliacao, separado dos prompts. Armazena SHA-256 da entrada, saída e caminho de destino, dimensões, escala e modelo. Batch verifica o conteúdo no início de cada item, guarda a assinatura dos protegidos e só libera o índice ou grupo confirmado. preparar_recursos reavalia uma falha transitória após 2 s e limita os blocos para imagens grandes.
+
+## 17/12/2026 · Limpeza da fila e modo leve
+
+clear_batch chama Batch.clear sob bloqueio e descarta o token de arraste ao concluir. A interface atualiza a revisão e volta à seleção vazia.
+
+## 17/12/2026 · Temas e seleção
+
+fila_flow.pyw lê Claro no registro do usuário em Software\DesignBRUpscale\Interface e inicia a página no tema salvo. definir_tema aceita apenas booleanos. As duas paletas usam variáveis de fila.css.
+
+
+## 1.0.6 · 17/12/2026
+
+O instalador registra o verbo TucanoPasta por usuário, se livre. Upscale.exe --pasta usa menu_upscale.imagens_da_pasta e entrega a lista diretamente à fila. O receptor de menu_selecao.py fica restrito à versão aberta.

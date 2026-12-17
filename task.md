@@ -1,5 +1,7 @@
 # Operação do projeto
 
+17/12/2026 — Manter as novidades da versão aberta em CHANGELOG.md. Ao publicar, substituir “Em desenvolvimento” pelo número e pela data confirmados da versão.
+
 Publicação 1.0.5 concluída em 16/12/2026. Para falhas na leitura, solicitar o relatório gerado na nova versão antes de fechar a janela ou iniciar outro lote.
 
 Na regressão do botão principal, simule falha com e sem indicador de processamento e confira a transição entre parar e ampliar de novo.
@@ -15,3 +17,24 @@ Para conferir a demonstração, amplie docs/original.png em Rápido 2× e 3×. V
 Para usar ou alterar o Tucano, siga README.md. A preparação cria o ambiente isolado, instala as dependências e valida o motor. BUILD.md cobre a compilação, o instalador e a configuração do site. Para automação local, use o contrato retornado por schema e o guia em tools/fila-prompts/release/Automacao.md.
 
 A versão 1.0.5 usa o nome Tucano, o símbolo da ave e a paleta verde. Verificações registradas em VALIDACAO.md. Em cada nova versão, conferir se os botões do topo ficam separados na largura mínima, abrir os avisos de licença, executar os testes de regressão e testar a preparação em uma pasta nova. Conferir ainda se o instalador continua sem os modelos embutidos e se a origem oficial mantém os hashes esperados. Não distribuir arquivos pessoais.
+
+## 17/12/2026 · Fila da versão aberta
+
+Para testar a versão aberta com o ambiente preparado, execute Menu-Tucano.cmd na sessão. Para restaurar o registro anterior, execute .venv\Scripts\python.exe -B tools\fila-prompts\menu_selecao.py --remover. Testar o clique após novo login antes de distribuir. Sem inicialização automática, build ou publicação nesta etapa.
+
+## 17/12/2026 · Repetição intencional
+
+Reabrir a versão aberta após alterações. Executar unittest discover no diretório da fila com perfil de teste. Conferir repetição em arquivo renomeado, edição, troca de escala, falha de memória e lote misto. Manter a distribuição anterior até nova autorização.
+
+## 17/12/2026 · Limpeza da fila e modo leve
+
+Ao testar Limpar, conferir cancelamento e confirmação com pendências, relatório e próximo lote. Reabrir a versão aberta para carregar a nova interface.
+
+## 17/12/2026 · Temas e seleção
+
+Atualizados o changelog e o comunicado da versão em teste. Conferir tema, abas opcionais e seleção ao alterar a barra superior.
+
+
+## 1.0.6 · 17/12/2026
+
+Compilados e testados o executável e o instalador em ambiente isolado. Ao publicar, conferir a versão estável, o site, os quatro arquivos e seus hashes. A prova isolada não grava o menu real.
