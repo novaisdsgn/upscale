@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tucano</title>
+  <link rel="stylesheet" href="fila.css">
+  <script defer src="fila.js"></script>
+  <script defer src="upscale.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="tucano" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#0b3035"/>
+<path fill="#73dfc3" d="M5 54C13 44 4 21 20 15C31 9 42 20 35 36L29 55Z"/>
+<path fill="#0b1923" d="M10 54C18 41 7 22 24 15L34 18L32 55Z"/>
+<path fill="#fff3cb" d="M22 23Q31 14 35 24L35 33Q29 39 39 51C26 46 16 31 22 23Z"/>
+<path fill="#ffba36" d="M32 16Q54 9 58 22L57 32Q46 29 33 30Z"/>
+<path fill="#ff692d" d="M33 27L54 27L50 31L33 32Z"/>
+<path fill="#ec5024" d="M52 15Q63 20 57 36Q53 30 49 29Q55 24 52 15Z"/>
+<circle cx="25" cy="25" r="5.8" fill="#1dbbaa"/><circle cx="25" cy="25" r="3.7" fill="#08212b"/><circle cx="24" cy="24" r="1.3" fill="white"/>
+</symbol>
+    <symbol id="prompts-icon" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z M8 9h8 M8 13h5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .3l3-3a5 5 0 0 0-7-7L11 5M14 11a5 5 0 0 0-7-.3l-3 3a5 5 0 0 0 7 7l2-2"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="pin-icon" viewBox="0 0 24 24"><path d="M8 3h8m-7 0v6l-4 5v1h14v-1l-4-5V3m-3 12v6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="back-icon" viewBox="0 0 24 24"><path d="M20 12H5m6-6-6 6 6 6"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 5v5h5M3.5 10a9 9 0 1 1 1 7M12 7v5l3 2"/></symbol>
+    <symbol id="lines" viewBox="0 0 24 24"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h9"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M4 14v6h6M4 20l7-7"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m3 18 5-4 3 2 5-5 5 5"/></symbol>
+  </svg>
+  <div class="window-bar">
+    <button type="button" id="about" aria-haspopup="dialog" aria-label="Sobre o Tucano e licenças" title="Sobre e licenças"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tucano"/></svg></button>
+    <div id="handle"><strong>Tucano</strong><span>v2.0.0 β2</span></div>
+    <div class="window-actions">
+      <button type="button" id="minimize" title="Minimizar" aria-label="Minimizar"><svg viewBox="0 0 16 16"><path d="M2.5 8.5h11"/></svg></button>
+      <button type="button" id="maximize" title="Maximizar" aria-label="Maximizar"><svg viewBox="0 0 16 16"><rect class="enlarge" x="3" y="3" width="10" height="10" rx="1.5"/><path class="restore" d="M5.5 5V3a1 1 0 0 1 1-1H13a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-2M3 5.5h6.5a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1Z"/></svg></button>
+      <button type="button" id="closeWindow" title="Fechar" aria-label="Fechar"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+    </div>
+  </div>
+  <header>
+    <nav role="tablist" aria-label="Ferramentas">
+      <button role="tab" aria-selected="true" aria-controls="up" id="utab"><svg><use href="#expand"/></svg>Ampliar<span id="upCount" hidden></span></button>
+      <button role="tab" aria-selected="false" aria-controls="panel" tabindex="-1" id="qtab" hidden><svg><use href="#lines"/></svg>Fila <span id="qc"></span></button>
+      <button role="tab" aria-selected="false" aria-controls="panel" tabindex="-1" id="htab" hidden><svg><use href="#history"/></svg>Histórico <span id="hc"></span></button>
+    </nav>
+    <button id="prompts" type="button" role="switch" aria-checked="false" aria-label="Fila e histórico de prompts" title="Ativar fila e histórico de prompts" disabled><svg aria-hidden="true"><use href="#prompts-icon"/></svg></button>
+    <button id="pin" aria-pressed="false" aria-label="Fixar janela" title="Fixar sobre outras janelas"><svg><use href="#pin-icon"/></svg></button>
+    <button type="button" id="theme" aria-label="Ativar modo claro" title="Ativar modo claro">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        <path class="moon" d="M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z"/>
+      </svg>
+    </button>
+  </header>
+  <main id="panel" role="tabpanel" aria-labelledby="qtab" hidden>
+    <div id="tools">
+      <button id="connect" class="accent"><svg><use href="#link"/></svg><span>Conectar ao Flow</span></button>
+      <button id="new" class="surface"><svg aria-hidden="true"><use href="#plus"/></svg>Adicionar prompts</button>
+    </div>
+    <div class="caption">
+      <h1 id="round">Carregando…</h1>
+      <span id="stats"></span>
+      <button class="danger" id="clear" hidden><svg><use href="#trash"/></svg>Limpar tudo</button>
+    </div>
+    <progress id="progress" max="1" value="0" aria-label="Prompts colados"></progress>
+    <div id="list"></div>
+  </main>
+  <section id="up" role="tabpanel" aria-labelledby="utab">
+    <div id="selection">
+      <button id="choose" class="surface" aria-describedby="formats">
+        <svg class="photos" viewBox="0 0 64 56" aria-hidden="true">
+          <rect x="8" y="9" width="42" height="33" rx="5" transform="rotate(-12 29 25)" fill="#24584b" stroke="#62a68f"/>
+          <rect x="14" y="14" width="42" height="33" rx="5" fill="#163f36"/>
+          <circle cx="25" cy="24" r="3" fill="currentColor" stroke="none"/>
+          <path d="m15 40 10-9 7 6 11-12 12 13"/>
+          <circle cx="53" cy="43" r="10" stroke="var(--base)" fill="currentColor"/>
+          <path d="M49 43h8m-4-4v8" stroke="var(--on-accent)"/>
+        </svg>
+        <svg class="swap" aria-hidden="true"><use href="#photo"/></svg>
+        <span>Selecionar imagens</span>
+        <small id="formats">PNG, JPG ou WebP</small>
+      </button>
+      <div id="upInfo" role="status"></div>
+      <button type="button" id="clearBatch" aria-label="Limpar fila de imagens" title="Limpar fila sem apagar arquivos" hidden>Limpar</button>
+    </div>
+    <progress id="upProgress" value="0" max="1" aria-label="Progresso da ampliação" hidden></progress>
+    <div id="files"></div>
+    <div id="settings">
+      <fieldset aria-label="Ampliação">
+        <label><input type="radio" name="scale" value="2">2×</label>
+        <label><input type="radio" name="scale" value="3" checked>3×</label>
+      </fieldset>
+      <fieldset aria-label="Modelo">
+        <button type="button" id="model" value="fast" title="Mudar para Normal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="bolt" d="M13.8 2 4 13h7.2l-1 9L20 10.8h-7.1z"/>
+            <path class="layers" d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>
+          </svg>
+          <span aria-live="polite">Rápido</span>
+        </button>
+      </fieldset>
+      <button type="button" id="output" role="switch" aria-checked="true"
+              aria-label="Salvar cópias na subpasta upscaled" title="Criar cópias na subpasta upscaled">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 8V6a2 2 0 0 1 2-2h5l2.5 3H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8Z"/>
+        </svg>
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="actions">
+      <button id="folder" class="surface" hidden>Abrir pasta</button>
+      <button id="run" class="accent" disabled>Ampliar</button>
+    </div>
+  </section>
+  <section id="editor" aria-labelledby="heading" hidden>
+    <div class="heading">
+      <button id="back" aria-label="Voltar" title="Voltar"><svg><use href="#back-icon"/></svg></button>
+      <h2 id="heading"></h2>
+    </div>
+    <fieldset id="destination" aria-label="Destino dos prompts" hidden>
+      <label><input type="radio" name="destination" id="append" checked>Fila atual</label>
+      <label><input type="radio" name="destination" id="nova">Nova rodada</label>
+    </fieldset>
+    <label for="title" id="titleLabel">Título</label>
+    <input id="title" maxlength="500" placeholder="Opcional" autocomplete="off">
+    <div id="roundHint" hidden>A fila atual ficará no histórico.</div>
+    <label for="body" id="bodyLabel">Prompt</label>
+    <textarea id="body" spellcheck="false" autocomplete="off"></textarea>
+    <div id="preview" role="status" aria-live="polite" hidden></div>
+    <div class="actions">
+      <button class="danger" id="remove">Tirar da fila</button>
+      <button id="cancel">Cancelar</button>
+      <button id="save" class="accent">Salvar</button>
+    </div>
+  </section>
+  <div id="dropHint" hidden aria-hidden="true">Solte as imagens aqui</div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="reportActions">
+    <button type="button" class="surface" id="viewReport" hidden>Ver relatório de erros</button>
+    <button type="button" class="surface" id="viewMemory" hidden aria-haspopup="dialog" title="Consultar os aplicativos que mais usam memória neste computador">Ver consumo</button>
+  </div>
+  <dialog id="memory" aria-labelledby="memTitle">
+    <h2 id="memTitle">Uso de memória</h2>
+    <p id="memNote" role="status">Consultando o Windows…</p>
+    <ul id="memApps"></ul>
+    <p id="memHelp">Se puder, salve seu trabalho e feche o que não estiver usando. Depois, retome a fila.</p>
+    <small>Consulta local. Os nomes não são salvos nem incluídos no relatório.</small>
+    <div class="actions"><button type="button" id="memRefresh" class="surface">Atualizar</button><button type="button" id="memClose" class="accent" autofocus>Fechar</button></div>
+  </dialog>
+  <div id="newVersion" hidden><button type="button" id="showVersion"></button><button type="button" id="later" aria-label="Dispensar aviso">×</button></div>
+  <dialog id="diagnosis" aria-labelledby="reportTitle">
+    <h2 id="reportTitle">Relatório de erros</h2>
+    <textarea readonly id="reportText" aria-label="Relatório para suporte"></textarea>
+    <button id="repair" type="button" class="surface" aria-describedby="lightNote" hidden>Tentar em modo leve</button>
+    <small id="lightNote">Usa blocos menores. Se faltarem recursos, a fila pode pausar de novo.</small>
+    <small id="copyNote" role="status">Revise e cole no Codex ou no Antigravity.</small>
+    <div class="actions"><button type="button" id="closeReport">Fechar</button><button type="button" class="accent" id="copyReport">Copiar relatório</button></div>
+  </dialog>
+  <dialog id="credits" aria-labelledby="aboutTitle">
+    <div class="signature"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#tucano"/></svg>
+      <div><h2 id="aboutTitle">Tucano</h2><span>Ampliador de imagens · 1.0.9</span></div>
+    </div>
+    <div class="notes" tabindex="0" aria-label="Avisos legais">
+      <p><strong>Concepção e integração do aplicativo</strong><br>Léo Novais</p>
+      <p>O Real-ESRGAN é um projeto de Xintao Wang e colaboradores. A implementação ncnn Vulkan utiliza trabalho de Xintao Wang e nihui. Os componentes de terceiros mantêm suas respectivas licenças.</p>
+      <p>O motor e os modelos vêm do projeto oficial. A ampliação é local e pode alterar detalhes. Mantenha uma cópia das imagens originais e use arquivos que tenha permissão para processar.</p>
+      <p>A fila opcional guarda textos e histórico neste perfil do Windows. Ao clicar em um prompt, ele substitui o conteúdo da área de transferência e do campo em foco. Confira o destino antes de colar.</p>
+      <p>Projeto independente, sem vínculo ou endosso do Google. O uso do Flow está sujeito aos termos do serviço. Estes avisos não limitam direitos garantidos por lei.</p>
+    </div>
+    <div class="actions"><button type="button" class="surface" id="licenses">Abrir licenças</button>
+      <button type="button" id="closeCredits" autofocus class="accent">Fechar</button></div>
+    <span role="status" id="licenseStatus"></span>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="question" aria-describedby="explain">
+    <h2 id="question"></h2><p id="explain"></p>
+    <form method="dialog" class="actions">
+      <button autofocus value="cancel" class="surface">Cancelar</button>
+      <button value="accept" id="accept"></button>
+    </form>
+  </dialog>
+</body>
+</html>
