@@ -75,7 +75,7 @@ fn latest(v: &Value) -> Option<String> {
         .map(str::parse)
         .collect::<Result<_, _>>()
         .ok()?;
-    (parts.len() == 3 && parts.as_slice() >= [2, 0, 0].as_slice()).then(|| tag.to_string())
+    (parts.len() == 3 && parts.as_slice() > [2, 0, 0].as_slice()).then(|| tag.to_string())
 }
 struct Internet(*mut std::ffi::c_void);
 impl Drop for Internet {
@@ -156,7 +156,13 @@ pub fn update() -> Option<String> {
 #[test]
 fn versions() {
     use serde_json::json;
-    for (tag, ok) in [("v1.0.9", false), ("v2.0.1", true), ("v9.1.1x", false)] {
+    for (tag, ok) in [
+        ("v1.0.9", false),
+        ("v2.0.0", false),
+        ("v2.0.1-beta.1", false),
+        ("v2.0.1", true),
+        ("v9.1.1x", false),
+    ] {
         assert_eq!(
             latest(&json!({"draft":false,"prerelease":false,"tag_name":tag})).is_some(),
             ok

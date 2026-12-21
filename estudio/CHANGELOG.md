@@ -1,19 +1,17 @@
-# Tucano 2.0.0 beta 4 · Windows x64
+# Tucano 2.0.0 para Windows
 
-## Uma só instalação
+[Baixe o instalador](https://github.com/novaisdsgn/upscale/releases/download/v2.0.0/Tucano-Setup.exe) e feche o Tucano antes de atualizar. A instalação principal é substituída no mesmo lugar. Quem usa a versão 1.0.5 ou posterior pode receber o aviso dentro do aplicativo. Na 1.0.4 ou anterior, use o link acima.
 
-O instalador atualiza o Tucano 1.0.8 ou 1.0.9 no mesmo lugar. O atalho que você já usa, o menu de imagens e o Tucano Flash passam a abrir a versão nova. Feche o Tucano e aguarde o fim das ampliações antes de atualizar.
+## O que mudou
 
-## O que muda
-
-- A janela abre sem ficar por cima de outros aplicativos. Use o alfinete para fixá-la.
-- A fila, os históricos de prompts e de ampliações e o tema são importados na primeira migração da versão 1. O perfil original fica preservado.
-- Por segurança, selecione novamente a janela do Flow antes de enviar prompts.
-- Se faltar memória, **Ver consumo** permite consultar localmente até três aplicativos. O Tucano não fecha programas.
-- No botão direito, use **Tucano** para abrir a fila ou **Tucano Flash** para salvar uma cópia em 3× ao lado da imagem. No Explorer do Windows 11, procure também em **Mostrar mais opções**.
+- A nova janela abre sem cobrir os demais programas. Use o alfinete para fixá-la e o botão ao lado para alternar entre claro e escuro.
+- Se faltar RAM ou memória de vídeo, clique em **Ver consumo** para consultar até três aplicativos. A consulta é local. Você decide o que fechar.
+- A atualização da versão 1 importa a fila de prompts, o histórico de envios, o índice de ampliações e o tema. Os dados de origem ficam preservados. Se usa o Flow, selecione novamente a janela do navegador.
+- Os atalhos do Tucano e do Tucano Flash continuam no mesmo caminho. Para ampliar uma imagem em 3×, clique com o botão direito e escolha **Tucano Flash**. No Explorer do Windows 11, procure também em **Mostrar mais opções**.
+- O aplicativo agora usa Rust e dispensa Python para funcionar. A ampliação continua local com Real-ESRGAN e Vulkan.
 
 ## Antes de instalar
 
-Esta é uma versão de teste. Requer Windows 10 ou 11 x64, WebView2 e placa compatível com Vulkan. A preparação baixa e verifica o motor oficial Real-ESRGAN. A ampliação funciona localmente. O programa usa Rust e dispensa Python para funcionar.
+Use Windows 10 ou 11 x64 com WebView2 e placa de vídeo compatível com Vulkan. A instalação baixa o motor e os modelos oficiais e verifica os arquivos. O instalador não tem assinatura digital. Os códigos de verificação estão em SHA256SUMS.txt.
 
-Esta edição atualiza a instalação principal. Se encontrar a antiga Beta 2 instalada separadamente, interrompe a operação para proteger os dois perfis. Não une históricos de edições diferentes. Uma cópia da pasta anterior fica reservada para recuperação, sem atalhos ou outra entrada em Aplicativos instalados.
+A edição experimental Estúdio Beta 2 tinha instalação separada. Se ela estiver registrada, o instalador interrompe a atualização para preservar os perfis. Os históricos de duas instalações distintas não são mesclados.

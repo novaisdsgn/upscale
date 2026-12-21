@@ -88,7 +88,7 @@ time 0.3.55  MIT OR Apache-2.0  https://github.com/time-rs/time
 time-core 0.1.9  MIT OR Apache-2.0  https://github.com/time-rs/time
 time-macros 0.2.32  MIT OR Apache-2.0  https://github.com/time-rs/time
 tinystr 0.8.5  Unicode-3.0  https://github.com/unicode-org/icu4x
-tucano 2.0.0-beta.4
+tucano 2.0.0
 typenum 1.20.1  MIT OR Apache-2.0  https://github.com/paholg/typenum
 unicode-ident 1.0.27  (MIT OR Apache-2.0) AND Unicode-3.0  https://github.com/dtolnay/unicode-ident
 unicode-segmentation 1.14.0  MIT OR Apache-2.0  https://github.com/unicode-rs/unicode-segmentation

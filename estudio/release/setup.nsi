@@ -10,13 +10,13 @@ SetCompressor zlib
 
 Name "Tucano"
 OutFile "${DESTINO}"
-VIProductVersion "2.0.0.4"
+VIProductVersion "2.0.0.0"
 VIAddVersionKey "ProductName" "Tucano"
-VIAddVersionKey "ProductVersion" "2.0.0-beta.4"
+VIAddVersionKey "ProductVersion" "2.0.0"
 VIAddVersionKey "FileDescription" "Instalador do Tucano para Windows x64"
-VIAddVersionKey "FileVersion" "2.0.0-beta.4"
+VIAddVersionKey "FileVersion" "2.0.0"
 VIAddVersionKey "LegalCopyright" "Léo Novais"
-BrandingText "Tucano 2.0.0-beta.4"
+BrandingText "Tucano 2.0.0"
 Var Instalando
 
 Var Reserva
@@ -346,7 +346,7 @@ Section "Tucano" APP
             !insertmacro RetirarAtalho "$DESKTOP" "Desktop"
             !insertmacro Atalho "$DESKTOP" "Desktop"
         ${EndIf}
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.0-beta.4"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.0"
         System::Call 'shell32::SHChangeNotify(i 0x08000000,i 0,p 0,p 0)'
         !endif
         Goto pronto
@@ -354,7 +354,7 @@ Section "Tucano" APP
     ClearErrors
     !ifndef PROVA
         WriteRegStr HKCU "${REGISTRO}" "DisplayName" "Tucano"
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.0-beta.4"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.0"
         WriteRegStr HKCU "${REGISTRO}" "InstallLocation" "$INSTDIR"
         WriteRegStr HKCU "${REGISTRO}" "DisplayIcon" "$INSTDIR\Upscale.exe"
         WriteRegStr HKCU "${REGISTRO}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'

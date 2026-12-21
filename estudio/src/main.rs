@@ -24,7 +24,7 @@ fn html(light: bool) -> String {
     getrandom::fill(&mut bytes).unwrap();
     let n = format!("{:032x}", u128::from_ne_bytes(bytes));
     let css = include_str!("../ui/fila.css");
-    let mut h=include_str!("../ui/interface.html").replace("1.0.9","2.0.0 beta 4 · Estúdio")
+    let mut h=include_str!("../ui/interface.html").replace("{{VERSION}}",env!("CARGO_PKG_VERSION"))
  .replace("<link rel=\"stylesheet\" href=\"fila.css\">",&format!(r#"<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-{n}'; style-src 'nonce-{n}'; base-uri 'none'; form-action 'none'"><style nonce="{n}">{css}</style>"#));
     if light {
         h = h.replace(
@@ -144,7 +144,7 @@ fn start() -> Result<(), String> {
     use tao::platform::windows::{IconExtWindows, WindowBuilderExtWindows};
     let window = WindowBuilder::new()
         .with_window_icon(tao::window::Icon::from_resource(1, None).ok())
-        .with_title("Tucano · Ampliador de imagens v2.0.0 beta 4 (Estúdio)")
+        .with_title("Tucano · Ampliador de imagens v2.0.0")
         .with_inner_size(LogicalSize::new(480, 672))
         .with_min_inner_size(LogicalSize::new(360, 450))
         .with_decorations(false)

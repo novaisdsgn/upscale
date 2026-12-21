@@ -1,4 +1,4 @@
-Tucano Estúdio 2.0.0 beta 4 · Rust
+Tucano 2.0.0 · Rust
 Concepção e integração do aplicativo por Léo Novais.
 Código próprio sob licença MIT. Veja Tucano-MIT.txt.
 Motor Real-ESRGAN ncnn Vulkan. Interface WebView2 via Wry e Tao.

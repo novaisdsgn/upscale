@@ -1,8 +1,8 @@
-# Tucano para Windows · 2.0.0 beta 4
+# Tucano para Windows · 2.0.0
 
-[Novidades](CHANGELOG.md) · [Automação](Automacao.md) · [Download](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.0-beta.4)
+[Novidades](CHANGELOG.md) · [Automação](Automacao.md) · [Download](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.0)
 
-A versão Rust está na pasta estudio da ramificação tucano-beta-4. O ZIP de fontes da publicação traz apenas esta pasta. Os arquivos da raiz do repositório descrevem a versão estável.
+A versão Rust está na pasta estudio da ramificação main. O ZIP de fontes da publicação traz apenas esta pasta. A edição anterior está arquivada em legado-1.x.
 
 ## Compilação
 
