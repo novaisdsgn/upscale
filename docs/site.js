@@ -17,7 +17,7 @@ for (const option of themes) {
   option.addEventListener('click', () => {
     const theme = option.dataset.theme;
     const preview = document.querySelector('#preview');
-    preview.src = 'tema-'+theme+'.png?v=200a';
+    preview.src = 'tema-'+theme+'.png?v=201a';
     preview.alt = 'Fila de imagens do Tucano no modo '+theme;
     for (const item of themes) item.setAttribute('aria-pressed', String(item===option));
   });
@@ -65,7 +65,7 @@ if (location.hostname.endsWith('.github.io')) {
   const repo = location.pathname.split('/')[1];
   if (/^[a-z0-9-]+$/i.test(owner) && /^[a-z0-9_.-]+$/i.test(repo)) {
     for (const a of document.querySelectorAll('[data-file]')) {
-      a.href = 'https://github.com/'+owner+'/'+repo+'/releases/download/v2.0.0/'+a.dataset.file;
+      a.href = 'https://github.com/'+owner+'/'+repo+'/releases/download/v2.0.1/'+a.dataset.file;
     }
   }
 }

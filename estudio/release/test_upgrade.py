@@ -5,7 +5,11 @@ assert d.name.startswith('migracao4') and not d.is_symlink() and not (d/'perfil'
 os.chdir(d)
 env=dict(os.environ,LOCALAPPDATA=str(d/'perfil'),TEMP=str(d),TMP=str(d))
 def run(exe,ok=True,*args):
- r=subprocess.run([str(exe),'/S',*args],env=env,timeout=200)
+ if '--normal' in sys.argv and exe.name=='testTrue.exe':
+  cmd=[sys.executable, str(Path(__file__).resolve().with_name('test_wizard.py')),str(exe)]
+ else:
+  cmd=[str(exe),'/S',*args]
+ r=subprocess.run(cmd,env=env,timeout=200)
  print(exe.name,r.returncode,flush=True)
  assert (r.returncode==0)==ok
 old=d/'programa'
@@ -68,3 +72,11 @@ run(setup)
 assert (old/'principal.flag').exists()
 assert p.read_bytes()==original
 print('REINSTALL OK')
+# Confirm a second upgrade on an already migrated profile, like 2.0 beta 4.
+profile=target/'prompts/fila.sqlite3'
+before=profile.read_bytes()
+run(setup)
+assert profile.read_bytes()==before
+assert (old/'Upscale.exe').read_bytes()==(d/'pkg/Upscale.exe').read_bytes()
+assert not (d/'programa.novo').exists()
+print('UPGRADE 2.x OK')

@@ -107,6 +107,20 @@ fn window_control(window: &tao::window::Window, cmd: &str) -> V {
     V::Null
 }
 fn main() {
+    // The installer waits for an exit code without redirecting console output.
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--prepare-profile")) {
+        if !home().join("principal.flag").is_file() {
+            std::process::exit(20)
+        }
+        let light = std::env::args_os().nth(2).as_deref() == Some(std::ffi::OsStr::new("1"));
+        let code = match tucano::migration::run(light) {
+            Ok(()) => 0,
+            Err(e) if e.downcast_ref::<std::io::Error>().is_some() => 21,
+            Err(e) if e.downcast_ref::<rusqlite::Error>().is_some() => 22,
+            Err(_) => 23,
+        };
+        std::process::exit(code)
+    }
     if let Err(e) = start() {
         alert(&e);
         std::process::exit(1)
@@ -144,7 +158,10 @@ fn start() -> Result<(), String> {
     use tao::platform::windows::{IconExtWindows, WindowBuilderExtWindows};
     let window = WindowBuilder::new()
         .with_window_icon(tao::window::Icon::from_resource(1, None).ok())
-        .with_title("Tucano · Ampliador de imagens v2.0.0")
+        .with_title(concat!(
+            "Tucano · Ampliador de imagens v",
+            env!("CARGO_PKG_VERSION")
+        ))
         .with_inner_size(LogicalSize::new(480, 672))
         .with_min_inner_size(LogicalSize::new(360, 450))
         .with_decorations(false)

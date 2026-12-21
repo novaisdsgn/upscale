@@ -75,7 +75,15 @@ fn latest(v: &Value) -> Option<String> {
         .map(str::parse)
         .collect::<Result<_, _>>()
         .ok()?;
-    (parts.len() == 3 && parts.as_slice() > [2, 0, 0].as_slice()).then(|| tag.to_string())
+    (parts.len() == 3
+        && parts.as_slice()
+            > [
+                env!("CARGO_PKG_VERSION_MAJOR").parse().ok()?,
+                env!("CARGO_PKG_VERSION_MINOR").parse().ok()?,
+                env!("CARGO_PKG_VERSION_PATCH").parse().ok()?,
+            ]
+            .as_slice())
+    .then(|| tag.to_string())
 }
 struct Internet(*mut std::ffi::c_void);
 impl Drop for Internet {
@@ -160,7 +168,8 @@ fn versions() {
         ("v1.0.9", false),
         ("v2.0.0", false),
         ("v2.0.1-beta.1", false),
-        ("v2.0.1", true),
+        ("v2.0.1", false),
+        ("v2.0.2", true),
         ("v9.1.1x", false),
     ] {
         assert_eq!(

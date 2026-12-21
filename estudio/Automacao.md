@@ -1,4 +1,4 @@
-# Tucano 2.0.0 para Windows x64
+# Tucano 2.0.1 para Windows x64
 
 Abra o terminal nesta pasta. Execute .\UpscaleCLI.exe schema ou .\UpscaleCLI.exe status. A fila e o histórico são exclusivos desta versão.
 

@@ -10,13 +10,13 @@ SetCompressor zlib
 
 Name "Tucano"
 OutFile "${DESTINO}"
-VIProductVersion "2.0.0.0"
+VIProductVersion "2.0.1.0"
 VIAddVersionKey "ProductName" "Tucano"
-VIAddVersionKey "ProductVersion" "2.0.0"
+VIAddVersionKey "ProductVersion" "2.0.1"
 VIAddVersionKey "FileDescription" "Instalador do Tucano para Windows x64"
-VIAddVersionKey "FileVersion" "2.0.0"
+VIAddVersionKey "FileVersion" "2.0.1"
 VIAddVersionKey "LegalCopyright" "Léo Novais"
-BrandingText "Tucano 2.0.0"
+BrandingText "Tucano 2.0.1"
 Var Instalando
 
 Var Reserva
@@ -302,6 +302,50 @@ Section "Tucano" APP
     !ifndef PROVA
         ReadRegDWORD $2 HKCU "Software\TucanoUpscale\Interface" "Claro"
     !endif
+    ; Validar antes da troca. Versões 2.x já migradas não precisam do importador.
+    !ifdef PROVA
+        StrCpy $4 "${PROVA}\perfil\TucanoPrincipal"
+    !else
+        StrCpy $4 "$LOCALAPPDATA\TucanoPrincipal"
+    !endif
+    !insertmacro ConferirPasta "$4"
+    !insertmacro ConferirPasta "$4\migrado"
+    ${If} $Anterior != ""
+    ${AndIf} ${FileExists} "$Anterior\principal.flag"
+    ${AndIf} ${FileExists} "$4\migrado"
+        ClearErrors
+        FileOpen $5 "$4\migrado" r
+        ${IfNot} ${Errors}
+            FileSeek $5 0 END $6
+            FileSeek $5 0 SET
+            FileReadByte $5 $7
+            FileClose $5
+            ${IfNot} ${Errors}
+            ${AndIf} $6 = 1
+            ${AndIf} $7 = 49
+                DetailPrint "Perfil já migrado. Mantendo os dados atuais."
+                Goto perfilPronto
+            ${EndIf}
+        ${EndIf}
+    ${EndIf}
+    DetailPrint "Preparando a fila e o histórico antes de atualizar..."
+    ClearErrors
+    ExecWait '"$INSTDIR\Upscale.exe" --prepare-profile $2' $0
+    ${If} ${Errors}
+        !insertmacro Recusar "O Windows não iniciou a preparação do perfil. Confira as permissões e tente novamente. A instalação anterior não foi alterada."
+    ${ElseIf} $0 = 20
+        !insertmacro Recusar "O pacote está incompleto. Baixe novamente o instalador oficial."
+    ${ElseIf} $0 = 21
+        !insertmacro Recusar "Não foi possível acessar a pasta de dados. Confira espaço e permissões. A instalação anterior não foi alterada."
+    ${ElseIf} $0 = 22
+        !insertmacro Recusar "Não foi possível ler ou converter o banco local. Feche o Tucano e as automações. Se persistir, preserve os dados e solicite suporte. Código 22."
+    ${ElseIf} $0 = 23
+        !insertmacro Recusar "O perfil encontrado não pôde ser validado. Para proteger a fila e o histórico, a atualização foi interrompida. Código 23."
+    ${ElseIf} $0 != 0
+        !insertmacro Recusar "A preparação do perfil terminou com o código $0. A instalação anterior não foi alterada."
+    ${EndIf}
+    perfilPronto:
+    ClearErrors
     ${If} $Anterior != ""
         !insertmacro ExigirFechado "$Anterior" "Upscale.exe"
         !insertmacro ExigirFechado "$Anterior" "UpscaleCLI.exe"
@@ -319,19 +363,22 @@ Section "Tucano" APP
             !insertmacro Recusar "Feche o Tucano e tente de novo. A versão anterior continua no lugar."
         ${EndIf}
     ${EndIf}
-    nsExec::ExecToLog /TIMEOUT=90000 '"$INSTDIR\UpscaleCLI.exe" migrate-install $2'
-    Pop $0
-    ${If} $0 != "0"
-        ${If} $Anterior != ""
-            Rename "$Reserva" "$Anterior"
-        ${EndIf}
-        !insertmacro Recusar "Não foi possível importar os dados. A cópia anterior foi preservada."
-    ${EndIf}
     ${If} $Anterior != ""
+        StrCpy $6 0
+        tentarTroca:
         ClearErrors
         Rename "$INSTDIR" "$Anterior"
         ${If} ${Errors}
+            IntOp $6 $6 + 1
+            ${If} $6 < 10
+                Sleep 300
+                Goto tentarTroca
+            ${EndIf}
+            ClearErrors
             Rename "$Reserva" "$Anterior"
+            ${If} ${Errors}
+                !insertmacro Recusar "O Windows bloqueou a restauração. Sua instalação anterior está em $Reserva. Não exclua essa pasta."
+            ${EndIf}
             !insertmacro Recusar "O Windows bloqueou a troca. A cópia anterior foi preservada."
         ${EndIf}
         StrCpy $INSTDIR "$Anterior"
@@ -346,7 +393,7 @@ Section "Tucano" APP
             !insertmacro RetirarAtalho "$DESKTOP" "Desktop"
             !insertmacro Atalho "$DESKTOP" "Desktop"
         ${EndIf}
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.0"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.1"
         System::Call 'shell32::SHChangeNotify(i 0x08000000,i 0,p 0,p 0)'
         !endif
         Goto pronto
@@ -354,7 +401,7 @@ Section "Tucano" APP
     ClearErrors
     !ifndef PROVA
         WriteRegStr HKCU "${REGISTRO}" "DisplayName" "Tucano"
-        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.0"
+        WriteRegStr HKCU "${REGISTRO}" "DisplayVersion" "2.0.1"
         WriteRegStr HKCU "${REGISTRO}" "InstallLocation" "$INSTDIR"
         WriteRegStr HKCU "${REGISTRO}" "DisplayIcon" "$INSTDIR\Upscale.exe"
         WriteRegStr HKCU "${REGISTRO}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'

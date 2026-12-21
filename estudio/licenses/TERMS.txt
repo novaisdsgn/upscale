@@ -1,4 +1,4 @@
-﻿Tucano 2.0.0 (Rust)
+﻿Tucano 2.0.1 (Rust)
 Concepção e integração do aplicativo por Léo Novais.
 
 Ao abrir, o Tucano consulta a versão pública no GitHub. A conexão informa ao GitHub o endereço IP, como em um acesso comum à internet. A consulta não envia imagens, nomes de arquivos, prompts ou relatórios. A ampliação pode funcionar offline. O relatório de falhas fica na memória da janela e só é copiado quando você solicitar.

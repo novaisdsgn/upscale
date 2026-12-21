@@ -8,7 +8,7 @@ Amplie imagens em 2× ou 3× no próprio computador. Selecione uma ou várias im
 
 Windows 10 ou 11 x64, WebView2 e placa de vídeo compatível com Vulkan. Feche o Tucano e abra o instalador com acesso à internet para preparar o motor. Depois, a ampliação funciona offline.
 
-A atualização da versão 1 mantém o caminho do programa e importa os dados da instalação principal. A Beta 2 separada impede a atualização automática dessa instalação. Consulte as [notas da versão](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.0).
+A atualização da versão 1 mantém o caminho do programa e importa os dados da instalação principal. A Beta 2 separada impede a atualização automática dessa instalação. Consulte as [notas da versão](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.1).
 
 ## Desenvolvimento
 

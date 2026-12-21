@@ -1,6 +1,6 @@
-# Tucano para Windows · 2.0.0
+# Tucano para Windows · 2.0.1
 
-[Novidades](CHANGELOG.md) · [Automação](Automacao.md) · [Download](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.0)
+[Novidades](CHANGELOG.md) · [Automação](Automacao.md) · [Download](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.1)
 
 A versão Rust está na pasta estudio da ramificação main. O ZIP de fontes da publicação traz apenas esta pasta. A edição anterior está arquivada em legado-1.x.
 
@@ -18,3 +18,5 @@ A compilação do instalador usa Python 3.11+ e o pacote oficial nsis-3.13.zip. 
 4. Execute python release/test_upgrade.py com o mesmo caminho. Essa rotina usa somente o instalador isolado. A conexão é necessária para baixar o motor do projeto oficial.
 
 Concepção e integração do aplicativo por Léo Novais. Código próprio sob licença MIT. Consulte licenses para os termos dos outros componentes.
+
+Para testar o assistente com os botões reais, instale pywin32 no ambiente de testes e acrescente --normal ao comando de release/test_upgrade.py. Use um diretório novo em cada execução. O teste de remoção continua em modo silencioso.
