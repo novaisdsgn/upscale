@@ -2,6 +2,7 @@ $ErrorActionPreference='Stop'
 Push-Location $PSScriptRoot
 try {
  $env:CARGO_TARGET_DIR=Join-Path $PSScriptRoot 'target'
+ $env:RUSTFLAGS="--remap-path-prefix=$HOME=local"
  cargo build --locked --release --bins
  if($LASTEXITCODE){throw 'Falha ao compilar'}
  $meta=cargo metadata --locked --format-version 1 --filter-platform x86_64-pc-windows-gnu | ConvertFrom-Json

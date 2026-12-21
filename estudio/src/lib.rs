@@ -1,5 +1,6 @@
 pub mod batch;
 pub mod engine;
+pub mod migration;
 pub mod prompts;
 pub mod system;
 use std::{env, path::PathBuf};
@@ -7,7 +8,13 @@ pub fn home() -> PathBuf {
     env::current_exe().unwrap().parent().unwrap().to_owned()
 }
 pub fn profile() -> PathBuf {
-    let p = PathBuf::from(env::var_os("LOCALAPPDATA").expect("LOCALAPPDATA")).join("TucanoStudio");
+    let p = PathBuf::from(env::var_os("LOCALAPPDATA").expect("LOCALAPPDATA")).join(
+        if home().join("principal.flag").is_file() {
+            "TucanoPrincipal"
+        } else {
+            "TucanoStudio"
+        },
+    );
     let _ = std::fs::create_dir_all(&p);
     p
 }

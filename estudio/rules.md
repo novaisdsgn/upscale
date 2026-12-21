@@ -1,0 +1,1 @@
+Nunca substituir o banco de origem. Preservar entradas de terceiros. Evitar reimportação por meio do marcador migrado. Suspender se a Beta 2 estiver registrada separadamente. Não reconectar uma janela do Flow sem confirmação.

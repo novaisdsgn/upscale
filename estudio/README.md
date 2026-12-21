@@ -1,13 +1,20 @@
-# Tucano Estúdio para Windows x64
+# Tucano para Windows · 2.0.0 beta 4
 
-[Instalador, fontes e guia de automação](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.0-beta.2) · [Novidades e requisitos](CHANGELOG.md)
+[Novidades](CHANGELOG.md) · [Automação](Automacao.md) · [Download](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.0-beta.4)
 
-O aplicativo fica na pasta estudio desta ramificação. Os arquivos da raiz do repositório continuam descrevendo a versão estável. Este pacote de fontes da beta contém somente a pasta estudio.
+A versão Rust está na pasta estudio da ramificação tucano-beta-4. O ZIP de fontes da publicação traz apenas esta pasta. Os arquivos da raiz do repositório descrevem a versão estável.
 
-## Compilar
+## Compilação
 
-Use Rust estável para x86_64-pc-windows-gnu, MinGW com windres e PowerShell 7. Na pasta com Cargo.toml, execute ./Compilar.ps1. Abra ./UpscaleCLI.exe prepare-engine para baixar e verificar o motor. Depois abra ./tucano.exe. Para montar o instalador use o Inno Setup 6 com o idioma Português do Brasil e compile setup.iss.
+Use Rust estável x86_64-pc-windows-gnu, MinGW com windres e PowerShell 7. Execute ./Compilar.ps1. Para testar fora da instalação, execute ./UpscaleCLI.exe prepare-engine e abra ./tucano.exe. Esse modo usa um perfil separado. O instalador usa o nome Upscale.exe para preservar os atalhos existentes.
 
-Consulte Automacao.md para uso via terminal. Para ativar as opções do menu clássico na pasta de instalação, execute ./Menu.ps1 ativar. Antes de remover uma instalação com menu ativado manualmente, execute ./Menu.ps1 remover na mesma pasta. O comparador experimental requer a beta Rust anterior em uma pasta irmã chamada Tucano-Rust e não faz parte do instalador.
+## Instalador e teste
 
-Concepção e integração do aplicativo por Léo Novais. Código próprio sob licença MIT. Componentes externos mantêm suas licenças em licenses.
+A compilação do instalador usa Python 3.11+ e o pacote oficial nsis-3.13.zip. O aplicativo instalado não depende de Python.
+
+1. Crie uma pasta de trabalho vazia com nome iniciado por migracao4. Coloque nela o ZIP do NSIS renomeado para nsis-official.zip. O script verifica seu SHA-256.
+2. Na subpasta pkg coloque somente tucano.exe renomeado para Upscale.exe, UpscaleCLI.exe, WebView2Loader.dll, hashes.json, Automacao.md e licenses.
+3. Execute python release/proof.py com o caminho absoluto da pasta de trabalho. O arquivo testTrue.exe usa o destino isolado. testFalse.exe é o instalador real.
+4. Execute python release/test_upgrade.py com o mesmo caminho. Essa rotina usa somente o instalador isolado. A conexão é necessária para baixar o motor do projeto oficial.
+
+Concepção e integração do aplicativo por Léo Novais. Código próprio sob licença MIT. Consulte licenses para os termos dos outros componentes.

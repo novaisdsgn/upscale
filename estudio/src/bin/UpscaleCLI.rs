@@ -75,6 +75,12 @@ fn command(a: &[String]) -> Result<V, String> {
     match a.first().map(String::as_str) {
         Some("prompts") => Ok(prompts::cli(&a[1..])),
         Some("upscale") => upscale(&a[1..]),
+        Some("migrate-install") if home().join("principal.flag").is_file() => {
+            tucano::migration::run(a.get(1).map(String::as_str) == Some("1")).map_err(|_| {
+                "Falha na conversão. Os dados antigos foram preservados.".to_owned()
+            })?;
+            Ok(json!({"ok":true}))
+        }
         Some("prepare-engine") => {
             engine::prepare()?;
             Ok(json!({"ok":true,"engine_present":true}))

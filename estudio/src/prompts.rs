@@ -11,7 +11,9 @@ pub fn enabled() -> bool {
     dir().join("ativo").is_file()
 }
 fn db() -> R<Connection> {
-    let d = dir();
+    open_in(&dir())
+}
+pub(crate) fn open_in(d: &std::path::Path) -> R<Connection> {
     fs::create_dir_all(&d)?;
     let p = d.join("fila.sqlite3");
     if p.is_symlink() || d.is_symlink() {
@@ -25,6 +27,7 @@ fn db() -> R<Connection> {
  CREATE TABLE IF NOT EXISTS history(id INTEGER PRIMARY KEY,pid INTEGER,body TEXT,sent_at TEXT DEFAULT CURRENT_TIMESTAMP);
  CREATE TABLE IF NOT EXISTS imports(key TEXT PRIMARY KEY,digest TEXT,rid INTEGER);
  CREATE TABLE IF NOT EXISTS state(id INTEGER PRIMARY KEY,revision INTEGER DEFAULT 0,target TEXT);
+ CREATE TABLE IF NOT EXISTS active_import(id INTEGER PRIMARY KEY);
  INSERT OR IGNORE INTO state(id) VALUES(1);
  INSERT INTO rounds(title) SELECT 'Minha fila' WHERE NOT EXISTS(SELECT 1 FROM rounds);
  COMMIT;")?;
@@ -125,6 +128,7 @@ fn parse(s: &str, js: bool) -> R<Vec<(String, String)>> {
     Ok(out)
 }
 fn start(c: &Connection, title: &str) -> R<i64> {
+    c.execute("DELETE FROM active_import", [])?;
     c.execute("UPDATE prompts SET queued=0 WHERE queued=1", [])?;
     c.execute("INSERT INTO rounds(title) VALUES(?)", [title])?;
     Ok(c.last_insert_rowid())
@@ -171,7 +175,11 @@ fn dispatch(m: &str, args: &[V], cli: bool) -> R<V> {
     if !enabled() {
         return Err("Fila desativada.".into());
     }
-    let mut rid: i64 = c.query_row("SELECT max(id) FROM rounds", [], |r| r.get(0))?;
+    let mut rid: i64 = c.query_row(
+        "SELECT coalesce((SELECT id FROM active_import),max(id)) FROM rounds",
+        [],
+        |r| r.get(0),
+    )?;
     let (rev, target): (i64, Option<String>) =
         c.query_row("SELECT revision,target FROM state WHERE id=1", [], |r| {
             Ok((r.get(0)?, r.get(1)?))

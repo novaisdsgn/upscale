@@ -1,0 +1,1 @@
+release/setup.nsi usa NSIS por usuário, verifica o motor e bloqueios, reserva a pasta anterior e mantém o caminho de Upscale.exe e UpscaleCLI.exe. src/migration.rs usa SQLite em leitura e transações para construir o perfil TucanoPrincipal. A presença de principal.flag identifica o pacote instalado.
