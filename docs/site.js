@@ -1,4 +1,5 @@
 'use strict';
+const english = document.documentElement.lang === 'en';
 const demo = document.querySelector('.demo');
 const picture = demo.querySelector('img');
 const sizes = document.querySelectorAll('[data-size]');
@@ -7,7 +8,7 @@ for (const button of sizes) {
     const scale = button.dataset.size;
     demo.dataset.scale = scale;
     picture.src = button.dataset.src;
-    picture.alt = scale === '1' ? 'Ilustração original do tucano.' : 'Ilustração do tucano ampliada em ' + scale + '×.';
+    picture.alt = english ? (scale === '1' ? 'Original toucan illustration.' : 'Toucan illustration enlarged ' + scale + '×.') : scale === '1' ? 'Ilustração original do tucano.' : 'Ilustração do tucano ampliada em ' + scale + '×.';
     for (const choice of sizes) choice.setAttribute('aria-pressed', String(choice === button));
   });
 }
@@ -18,7 +19,7 @@ for (const option of themes) {
     const theme = option.dataset.theme;
     const preview = document.querySelector('#preview');
     preview.src = 'tema-'+theme+'.png?v=201a';
-    preview.alt = 'Fila de imagens do Tucano no modo '+theme;
+    preview.alt = english ? 'Image queue in the ' + (theme === 'claro' ? 'light' : 'dark') + ' theme' : 'Fila de imagens do Tucano no modo '+theme;
     for (const item of themes) item.setAttribute('aria-pressed', String(item===option));
   });
 }
@@ -69,3 +70,66 @@ if (location.hostname.endsWith('.github.io')) {
     }
   }
 }
+
+const split = document.querySelector('.split');
+const slider = split.querySelector('input');
+const controls = document.querySelector('.controls');
+const metric = document.querySelector('.metric');
+slider.hidden = controls.hidden = false;
+slider.addEventListener('input', () => split.style.setProperty('--cut', slider.value + '%'));
+
+function selectOption(button) {
+  for (const option of button.parentElement.children) {
+    option.setAttribute('aria-pressed', String(option === button));
+  }
+}
+
+function describeSample(key) {
+  const row = document.querySelector('[data-result="' + key + '"]');
+  const size = key.endsWith('2') ? '540 × 480' : '360 × 320';
+  metric.textContent = size + ' → 1080 × 960 px · ' + row.cells[1].textContent +
+    ' · ' + row.cells[2].textContent.replace(' ', '\u00a0');
+}
+
+let latestRequest = 0;
+async function changeSample(button) {
+  const request = ++latestRequest;
+  const key = button.dataset.sample;
+  const input = 'samples/input-' + key.slice(-1) + '.png';
+  const output = 'samples/' + key + '.png';
+  metric.textContent = english ? 'Loading sample…' : 'Carregando amostra…';
+  try {
+    await Promise.all([input, output].map(src => {
+      const img = new Image();
+      img.src = src;
+      return img.decode();
+    }));
+    if (request !== latestRequest) return;
+    document.querySelector('#before').src = document.querySelector('#input-link').href = input;
+    document.querySelector('#after').src = document.querySelector('#output-link').href = output;
+    selectOption(button);
+    describeSample(key);
+  } catch {
+    if (request === latestRequest) metric.textContent = english ?
+      'Could not load the sample. Try again.' : 'A amostra não carregou. Tente de novo.';
+  }
+}
+
+controls.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.dataset.detail) {
+    selectOption(button);
+    split.dataset.detail = button.dataset.detail;
+  } else {
+    changeSample(button);
+  }
+});
+describeSample('fast-3');
+
+const languageLink = document.querySelector('.language');
+function syncSection() {
+  languageLink.hash = location.hash;
+}
+window.addEventListener('hashchange', syncSection);
+syncSection();

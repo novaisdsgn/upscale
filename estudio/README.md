@@ -1,5 +1,7 @@
 # Tucano para Windows · 2.0.1
 
+[English](README.en.md)
+
 [Novidades](CHANGELOG.md) · [Automação](Automacao.md) · [Download](https://github.com/novaisdsgn/upscale/releases/tag/v2.0.1)
 
 A versão Rust está na pasta estudio da ramificação main. O ZIP de fontes da publicação traz apenas esta pasta. A edição anterior está arquivada em legado-1.x.

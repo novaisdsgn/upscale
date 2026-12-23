@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Upscale JPG, PNG and WebP images 2× or 3× on your PC. Compare real results and download Tucano, a free open-source Windows app." name="description"/>
+<meta content="#faf9f1" name="theme-color"/>
+<title>Tucano · Local image upscaling for Windows</title>
+<link href="marca.svg" rel="icon" type="image/svg+xml"/>
+<link href="site.css?v=201b" rel="stylesheet"/>
+<script defer="" src="site.js?v=201b"></script>
+
+<link href="https://novaisdsgn.github.io/upscale/en.html" rel="canonical"/>
+<link href="https://novaisdsgn.github.io/upscale/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://novaisdsgn.github.io/upscale/en.html" hreflang="en" rel="alternate"/>
+<link href="https://novaisdsgn.github.io/upscale/" hreflang="x-default" rel="alternate"/>
+<meta content="Tucano · Local image upscaling for Windows" property="og:title"/>
+<meta content="Upscale JPG, PNG and WebP images 2× or 3× on your PC. Compare real results and download Tucano, a free open-source Windows app." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://novaisdsgn.github.io/upscale/en.html" property="og:url"/>
+<meta content="https://novaisdsgn.github.io/upscale/original.png" property="og:image"/>
+<meta content="en_US" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
+</head>
+<body>
+<a class="skip" href="#inicio">Skip to content</a>
+<header><div class="wrap top">
+<a class="logo" href="#inicio"><img alt="" height="42" src="marca.svg" width="42"/>Tucano</a>
+<nav aria-label="Navigation">
+<a href="#comparar">Compare</a>
+<a href="#usar">How to use</a>
+<a href="#duvidas">FAQ</a>
+<a href="https://github.com/novaisdsgn/upscale">GitHub ↗</a>
+<a class="language" href="./" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+</div></header>
+<main id="inicio">
+<div class="wrap hero">
+<div class="intro">
+<div class="kicker">WINDOWS 10 &amp; 11 · 64-BIT</div>
+<h1>Upscale images<br/><em>2× or 3×.</em></h1>
+<p>Upscale a single image or a whole folder on your PC. Tucano keeps your originals intact and processes copies locally, even offline after setup.</p>
+<div class="downloads">
+<a class="primary" data-file="Tucano-Setup.exe" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/Tucano-Setup.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Download for Windows</a>
+<a class="source" data-file="Tucano-Fontes.zip" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/Tucano-Fontes.zip">Source code <span>ZIP ↓</span></a>
+</div>
+<p class="tiny">Free and open source · <a href="#novidades">What’s new in 2.0.1</a><br/>Requires a <a href="#requisitos">Vulkan GPU</a> · App interface in Portuguese · <button aria-controls="aviso" aria-haspopup="dialog" class="legal" type="button">Legal notice</button></p>
+</div>
+<figure aria-label="Image size example">
+<div class="demo" data-scale="preview" id="arte">
+<img alt="A toucan with an orange beak among green leaves." height="960" src="original.png" width="1080"/>
+</div>
+<figcaption hidden="">
+<span>Compare sizes</span>
+<div aria-label="Image size" role="group">
+<button aria-controls="arte" aria-pressed="false" data-size="1" data-src="original.png" type="button">Original</button>
+<button aria-controls="arte" aria-pressed="false" data-size="2" data-src="dupla.png" type="button">2×</button>
+<button aria-controls="arte" aria-pressed="false" data-size="3" data-src="ampliada.png" type="button">3×</button>
+</div>
+</figcaption>
+</figure>
+</div>
+
+<section class="lab" id="comparar">
+<div class="wrap columns">
+<div>
+<div class="kicker">INTERACTIVE GALLERY</div>
+<h2>Look closer at the edges.</h2>
+<p>Drag the divider across the illustration. The left shows the input at output size. The right shows the result from Tucano.</p>
+<div class="controls" hidden="">
+<div aria-label="Detail" role="group">
+<button aria-pressed="true" data-detail="all">Full</button>
+<button aria-pressed="false" data-detail="eye">Eye</button>
+<button aria-pressed="false" data-detail="bill">Beak</button>
+<button aria-pressed="false" data-detail="leaf">Leaf</button>
+</div>
+<div aria-label="Mode and scale" role="group">
+<button aria-pressed="false" data-sample="fast-2">Fast 2×</button><button aria-pressed="false" data-sample="normal-2">Normal 2×</button><button aria-pressed="true" data-sample="fast-3">Fast 3×</button><button aria-pressed="false" data-sample="normal-3">Normal 3×</button>
+</div>
+</div>
+<p aria-live="polite" class="metric"></p>
+<a class="method" href="#medidas">See timings and quality ↓</a>
+</div>
+<figure>
+<div class="split" data-detail="all">
+<img alt="Tucano output" height="960" id="after" loading="lazy" src="samples/fast-3.png" width="1080"/>
+<div class="mask"><img alt="Downsampled input" height="320" id="before" loading="lazy" src="samples/input-3.png" width="360"/></div>
+<span>Before</span><span>After</span>
+<input aria-label="Percentage of input visible" hidden="" max="100" min="0" type="range" value="50"/>
+</div>
+<figcaption><a href="samples/input-3.png" id="input-link">Open input</a><a href="samples/fast-3.png" id="output-link">Open result</a><a href="original.png">Reference</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="wrap columns" id="medidas">
+<div>
+<div class="kicker">LOCAL BENCHMARK · 2.0.1</div>
+<h2>Speed and fidelity</h2>
+<p>We downsampled the 1,080 × 960 px illustration and used Tucano to return it to its original size. The median of three runs includes CLI startup and PNG export after one warm-up.</p>
+<p>PSNR measures how closely pixels match the reference. Higher values mean less error. Visual preference can differ. This test covers one illustration and one GPU.</p>
+<a href="https://github.com/novaisdsgn/upscale/blob/main/benchmarks/README.md">Method, data and reproduction ↗</a>
+</div>
+<div>
+<table>
+<caption>NVIDIA GeForce GT 1030 · Windows 11 Pro</caption>
+<thead><tr><th>Mode</th><th>Time</th><th>PSNR</th><th>Bicubic</th></tr></thead>
+<tbody id="rows"><tr data-result="fast-2"><th scope="row">Fast 2×</th><td>3.051 s</td><td>38.77 dB</td><td>35.38 dB</td></tr>
+<tr data-result="normal-2"><th scope="row">Normal 2×</th><td>28.016 s</td><td>38.55 dB</td><td>35.38 dB</td></tr>
+<tr data-result="fast-3"><th scope="row">Fast 3×</th><td>2.329 s</td><td>34.73 dB</td><td>32.44 dB</td></tr>
+<tr data-result="normal-3"><th scope="row">Normal 3×</th><td>15.168 s</td><td>33.66 dB</td><td>32.44 dB</td></tr>
+</tbody>
+</table>
+<p class="note">The last column shows PSNR for bicubic interpolation on the same input.</p>
+</div>
+</section><section aria-labelledby="novidades-title" class="news" id="novidades">
+<div class="wrap columns">
+<div>
+<div class="kicker">TUCANO 2.0.1</div>
+<h2 id="novidades-title">A new window. The shortcuts you know.</h2>
+<p>The window stays out of the way while you work. Click the pin to keep it on top. Switch between light and dark themes next to the pin.</p>
+<h3>Just one image? Try the shortcut.</h3>
+<p>Right-click an image and select <strong>Tucano Flash</strong> for a <strong>fast 3×</strong> enlargement without opening the window. Look for a copy such as <code>photo_3x.jpg</code> next to your original.</p>
+<p>On Windows 11, select <strong>Show more options</strong> in File Explorer.</p>
+<h3>Running low on memory?</h3>
+<p>Click <strong>Ver consumo</strong> to see which apps are using the most memory. Choose what to close, then click <strong>Retomar fila</strong> to retry pending items.</p>
+<a href="https://github.com/novaisdsgn/upscale/releases/tag/v2.0.1">Read the release notes</a>
+</div>
+<figure>
+<img alt="Image queue in the light theme" height="880" id="preview" loading="lazy" src="tema-claro.png?v=201b" width="900"/>
+<figcaption><span>App preview</span><div aria-label="Preview theme" role="group">
+<button aria-pressed="true" data-theme="claro" type="button">Light</button>
+<button aria-pressed="false" data-theme="escuro" type="button">Dark</button>
+</div></figcaption>
+</figure>
+</div>
+</section>
+<div class="guide">
+<div class="wrap columns">
+<section id="usar">
+<h2>How to use Tucano</h2>
+<ol>
+<li><strong>Select images.</strong><p>Drop JPG, PNG or WebP files from one folder onto the window or click <strong>Selecionar imagens</strong>. The Windows app is in Portuguese.</p></li>
+<li><strong>Choose 2× or 3×.</strong><p>A 1,000-pixel wide image becomes 2,000 or 3,000 pixels wide.</p></li>
+<li><strong>Click Ampliar.</strong><p>By default, look for the enlarged copies in the <code>upscaled</code> folder next to your originals.</p></li>
+</ol>
+</section>
+<section id="duvidas">
+<h2>Frequently asked questions</h2>
+<details id="requisitos"><summary>What do I need to install Tucano?</summary><p>Windows 10 or 11 x64, WebView2 and a Vulkan-capable graphics card. Run <strong>Tucano-Setup.exe</strong> online to download the engine. You can upscale offline afterwards.</p>
+<p>If the 2.0.0 installer stopped during import, close it and run 2.0.1 normally.</p>
+<p>Upgrading from version 1? Let the queue finish and close the app before installing. Version 2 replaces the main installation and imports your theme, prompt queue and history. Reconnect the Flow window manually.</p>
+<p>If Tucano Estúdio Beta 2 is installed separately, setup stops to protect both profiles.</p>
+<p>The installer is unsigned. <a data-file="SHA256SUMS.txt" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/SHA256SUMS.txt">Check the SHA-256 digest</a>.</p></details>
+<details><summary>Do I need to configure my GPU?</summary><p>Tucano tests your GPU the first time you use each mode. Speed depends on the card and the size of your image.</p></details>
+<details><summary>Can I right-click to upscale?</summary><p>Enable “Menu de imagens do Windows” during setup. Right-click selected images and choose <strong>Tucano</strong>. For a single file, choose <strong>Tucano Flash</strong> for fast 3× processing beside the original, such as <code>photo_3x.jpg</code>. On Windows 11 select <strong>Show more options</strong>. To load a folder, right-click it and select <strong>Tucano - Ampliar imagens da pasta</strong>. Subfolders are excluded. Drag large selections into the app if Windows hides the menu item.</p></details>
+<details><summary>What if an image fails?</summary><p>Click the arrow beside the file to retry. Some errors under <strong>Ver relatório de erros</strong> let you try a lighter mode with <strong>Tentar em modo leve</strong>. If the problem persists, review the error report before sharing it. Tucano recognizes JPEG, PNG and WebP by content even with a mismatched extension.</p></details>
+<details><summary>How do I get updates?</summary><p>Since 1.0.5, opening Tucano online checks for stable releases. Since 1.0.7, it also checks every 30 minutes while open. Click the notification to download the installer. For 1.0.4 and earlier, use <a href="#inicio">Download for Windows</a>.</p></details>
+<details><summary>Can Tucano recover missing detail?</summary><p>Upscaling can change fine details. Inspect text, logos and faces before using the result.</p></details>
+<details id="flow"><summary>How do I use the optional Flow queue?</summary><p>The queue starts disabled. Click the speech bubble beside the pin and choose <strong>Adicionar prompts</strong>. Start each title with <code># </code> and put its prompt on the next line.</p><p>Open a Flow project. Click <strong>Conectar ao Flow</strong> in Tucano and click the prompt field during the countdown. Leave the pointer there.</p><p>Selecting a title replaces the field and clipboard contents. Check the text and start generation manually in Flow. This service uses the internet.</p></details>
+</section>
+</div>
+</div>
+<section class="wrap participate">
+<div><div class="kicker">OPEN SOURCE · MIT</div>
+<h2>How did your image turn out?</h2>
+<p>Share your GPU model, mode and processing time. Use public samples and remove personal information from reports.</p></div>
+<div><a class="primary" href="https://github.com/novaisdsgn/upscale/issues/new/choose">Share feedback ↗</a>
+<a href="https://github.com/novaisdsgn/upscale/blob/main/CONTRIBUTING.en.md">Contributor guide ↗</a></div>
+</section>
+</main>
+<footer class="wrap">
+<p class="credit"><strong>Tucano</strong> <span>Application design and integration by <a href="https://www.instagram.com/euleonovais/" rel="noopener noreferrer" target="_blank">Léo Novais</a>.</span></p>
+<div class="links"><button aria-controls="aviso" aria-haspopup="dialog" class="legal" type="button">Legal notice</button><a href="https://github.com/novaisdsgn/upscale/blob/main/estudio/Automation.md" id="abrir-guia">Automation guide</a><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a></div>
+</footer>
+<dialog aria-labelledby="titulo-aviso" id="aviso">
+<header><h2 id="titulo-aviso">Legal notice and licenses</h2>
+<form method="dialog"><button aria-label="Close legal notice" autofocus="">×</button></form></header>
+<p><strong>Compatibility and performance</strong> Upscaling requires a Vulkan-compatible GPU and driver. Processing time and maximum image size depend on the card, available memory and other workloads. Jobs can fail even after calibration.</p>
+<p><strong>Your files</strong> Only process images you have permission to use. Keep your originals and inspect results before delivery or printing. Upscaling can change text, faces and fine details.</p>
+<p><strong>Warranty and liability</strong> Tucano is provided as is, without a guarantee of specific results or error-free operation. To the extent permitted by law, authors accept no liability for losses or damage arising from use. Mandatory rights and obligations remain in effect.</p>
+<p><strong>Open source</strong> The <a href="https://github.com/novaisdsgn/upscale/blob/v2.0.1/LICENSE">MIT license</a> permits use, modification and redistribution of Tucano’s own code, including commercial use, with the copyright and license notices intact. Third-party models, libraries and the engine have <a href="https://github.com/novaisdsgn/upscale/tree/v2.0.1/estudio/licenses">separate terms</a>.</p>
+<p><strong>Data and connectivity</strong> Upscaling runs locally. Setup downloads components from GitHub. GitHub receives your IP address during update checks. Those checks do not send images, file paths, prompts or reports. Memory diagnostics run locally when you click Ver consumo. The optional queue stores prompts locally without encryption. Google’s terms also apply if you use Flow.</p>
+</dialog>
+<dialog aria-describedby="resumo-guia" aria-labelledby="titulo-guia" id="guia">
+<form method="dialog"><button aria-label="Close guide" autofocus="">×</button></form>
+<div class="kicker">TUCANO 2.0.1</div>
+<h2 id="titulo-guia">Automation guide</h2>
+<p id="resumo-guia">Use Codex or another local assistant with Tucano.</p>
+<ul>
+<li>Queue multiple prompts and identify duplicates.</li>
+<li>Upscale a folder of images by 2× or 3×.</li>
+<li>Preview a request before changing the queue or creating files.</li>
+</ul>
+<p class="exemplo"><strong>Try this request</strong><br/>“Check which images in this folder I can upscale by 3×. Run a dry run only.”</p>
+<p class="formato">Open this Markdown file in a text editor or attach it to your assistant conversation.</p>
+<a class="primary" href="https://raw.githubusercontent.com/novaisdsgn/upscale/main/estudio/Automation.md">Open English guide (.md)</a>
+</dialog>
+</body>
+</html>

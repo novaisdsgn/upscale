@@ -1,0 +1,88 @@
+{
+  "cli_sha256": "5079dc2ab9e7feb2c4b2ecab6d1eb387e5563ca6aa171262818c90854ae7fe6d",
+  "reference_sha256": "f3bb0fe39c4d9b4e9460433399fba080c5678111228b4572efe95c53084f27d7",
+  "pillow": "13.0.0",
+  "numpy": "2.3.5",
+  "results": [
+    {
+      "scale": 2,
+      "mode": "fast",
+      "input_px": [
+        540,
+        480
+      ],
+      "seconds": [
+        2.933,
+        3.051,
+        3.437
+      ],
+      "median_s": 3.051,
+      "psnr_db": [
+        38.77,
+        38.77,
+        38.77
+      ],
+      "bicubic_db": 35.38
+    },
+    {
+      "scale": 2,
+      "mode": "normal",
+      "input_px": [
+        540,
+        480
+      ],
+      "seconds": [
+        27.841,
+        28.016,
+        28.31
+      ],
+      "median_s": 28.016,
+      "psnr_db": [
+        38.55,
+        38.55,
+        38.55
+      ],
+      "bicubic_db": 35.38
+    },
+    {
+      "scale": 3,
+      "mode": "fast",
+      "input_px": [
+        360,
+        320
+      ],
+      "seconds": [
+        2.329,
+        2.429,
+        2.227
+      ],
+      "median_s": 2.329,
+      "psnr_db": [
+        34.73,
+        34.73,
+        34.73
+      ],
+      "bicubic_db": 32.44
+    },
+    {
+      "scale": 3,
+      "mode": "normal",
+      "input_px": [
+        360,
+        320
+      ],
+      "seconds": [
+        15.571,
+        15.072,
+        15.168
+      ],
+      "median_s": 15.168,
+      "psnr_db": [
+        33.66,
+        33.66,
+        33.66
+      ],
+      "bicubic_db": 32.44
+    }
+  ]
+}

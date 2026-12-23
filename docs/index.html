@@ -1,48 +1,118 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Amplie imagens em 2× ou 3× com o Tucano para Windows. Selecione uma ou várias fotos e ilustrações e salve as cópias no seu computador.">
-<meta name="theme-color" content="#faf9f1">
-<title>Tucano · Ampliador de imagens para Windows</title>
-<link rel="icon" href="marca.svg" type="image/svg+xml">
-<link rel="stylesheet" href="site.css?v=201a">
-<script defer src="site.js?v=201a"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Amplie imagens JPG, PNG e WebP em 2× ou 3× no seu PC. Compare os resultados e baixe o Tucano, gratuito e de código aberto para Windows." name="description"/>
+<meta content="#faf9f1" name="theme-color"/>
+<title>Tucano · Amplie imagens no Windows</title>
+<link href="marca.svg" rel="icon" type="image/svg+xml"/>
+<link href="site.css?v=201b" rel="stylesheet"/>
+<script defer="" src="site.js?v=201b"></script>
+
+<link href="https://novaisdsgn.github.io/upscale/" rel="canonical"/>
+<link href="https://novaisdsgn.github.io/upscale/" hreflang="pt-BR" rel="alternate"/>
+<link href="https://novaisdsgn.github.io/upscale/en.html" hreflang="en" rel="alternate"/>
+<link href="https://novaisdsgn.github.io/upscale/" hreflang="x-default" rel="alternate"/>
+<meta content="Tucano · Amplie imagens no Windows" property="og:title"/>
+<meta content="Amplie imagens JPG, PNG e WebP em 2× ou 3× no seu PC. Compare os resultados e baixe o Tucano, gratuito e de código aberto para Windows." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://novaisdsgn.github.io/upscale/" property="og:url"/>
+<meta content="https://novaisdsgn.github.io/upscale/original.png" property="og:image"/>
+<meta content="pt_BR" property="og:locale"/>
+<meta content="summary_large_image" name="twitter:card"/>
 </head>
 <body>
-<a href="#inicio" class="skip">Ir ao conteúdo</a>
+<a class="skip" href="#inicio">Ir ao conteúdo</a>
 <header><div class="wrap top">
-<a class="logo" href="#inicio"><img src="marca.svg" width="42" height="42" alt="">Tucano</a>
-<nav aria-label="Navegação"><a href="#usar">Como usar</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="logo" href="#inicio"><img alt="" height="42" src="marca.svg" width="42"/>Tucano</a>
+<nav aria-label="Navegação">
+<a href="#comparar">Comparar</a>
+<a href="#usar">Como usar</a>
+<a href="#duvidas">Dúvidas</a>
+<a href="https://github.com/novaisdsgn/upscale">GitHub ↗</a>
+<a class="language" href="en.html" hreflang="en" lang="en">English</a></nav>
 </div></header>
 <main id="inicio">
 <div class="wrap hero">
 <div class="intro">
 <div class="kicker">WINDOWS 10 E 11 · 64 BITS</div>
-<h1>Amplie imagens<br><em>em 2× ou 3×.</em></h1>
-<p>Escolha uma imagem ou várias de uma vez. O Tucano salva as cópias maiores no seu computador, sem enviar seus arquivos para a internet.</p>
+<h1>Amplie imagens<br/><em>em 2× ou 3×.</em></h1>
+<p>Amplie uma imagem ou uma pasta inteira no seu PC. O Tucano mantém os originais e processa as cópias localmente, mesmo sem internet após a instalação.</p>
 <div class="downloads">
-<a class="primary" data-file="Tucano-Setup.exe" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/Tucano-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Baixar para Windows</a>
-<a class="source" data-file="Tucano-Fontes.zip" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/Tucano-Fontes.zip">Código editável <span>ZIP ↓</span></a>
+<a class="primary" data-file="Tucano-Setup.exe" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/Tucano-Setup.exe"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"></path></svg>Baixar para Windows</a>
+<a class="source" data-file="Tucano-Fontes.zip" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/Tucano-Fontes.zip">Código-fonte <span>ZIP ↓</span></a>
 </div>
-<p class="tiny">Gratuito e de código aberto · <a href="#novidades">Novidades da versão 2.0.1</a><br>Requer placa de vídeo com <a href="#requisitos">suporte a Vulkan</a> · <button type="button" class="legal" aria-haspopup="dialog" aria-controls="aviso">Aviso legal</button></p>
+<p class="tiny">Gratuito e de código aberto · <a href="#novidades">Novidades da versão 2.0.1</a><br/>Requer placa de vídeo com <a href="#requisitos">suporte a Vulkan</a> · <button aria-controls="aviso" aria-haspopup="dialog" class="legal" type="button">Aviso legal</button></p>
 </div>
-<figure aria-label="Exemplo de ampliação no Tucano">
-<div class="demo" id="arte" data-scale="3">
-<img src="ampliada.png" alt="Ilustração de um tucano de bico laranja entre folhas verdes, ampliada em 3×." width="3240" height="2880">
+<figure aria-label="Exemplo de ampliação">
+<div class="demo" data-scale="preview" id="arte">
+<img alt="Tucano de bico laranja entre folhas verdes." height="960" src="original.png" width="1080"/>
 </div>
-<figcaption hidden>
+<figcaption hidden="">
 <span>Compare os tamanhos</span>
-<div role="group" aria-label="Tamanho da imagem">
-<button type="button" data-size="1" data-src="original.png" aria-pressed="false" aria-controls="arte">Original</button>
-<button type="button" data-size="2" data-src="dupla.png" aria-pressed="false" aria-controls="arte">2×</button>
-<button type="button" data-size="3" data-src="ampliada.png" aria-pressed="true" aria-controls="arte">3×</button>
+<div aria-label="Tamanho da imagem" role="group">
+<button aria-controls="arte" aria-pressed="false" data-size="1" data-src="original.png" type="button">Original</button>
+<button aria-controls="arte" aria-pressed="false" data-size="2" data-src="dupla.png" type="button">2×</button>
+<button aria-controls="arte" aria-pressed="false" data-size="3" data-src="ampliada.png" type="button">3×</button>
 </div>
 </figcaption>
 </figure>
 </div>
-<section class="news" id="novidades" aria-labelledby="novidades-title">
+
+<section class="lab" id="comparar">
+<div class="wrap columns">
+<div>
+<div class="kicker">GALERIA INTERATIVA</div>
+<h2>Veja o que muda de perto.</h2>
+<p>Arraste a divisória sobre a ilustração. À esquerda, a entrada exibida no tamanho de saída. À direita, o resultado do Tucano.</p>
+<div class="controls" hidden="">
+<div aria-label="Recorte" role="group">
+<button aria-pressed="true" data-detail="all">Inteira</button>
+<button aria-pressed="false" data-detail="eye">Olho</button>
+<button aria-pressed="false" data-detail="bill">Bico</button>
+<button aria-pressed="false" data-detail="leaf">Folha</button>
+</div>
+<div aria-label="Modo e escala" role="group">
+<button aria-pressed="false" data-sample="fast-2">Rápido 2×</button><button aria-pressed="false" data-sample="normal-2">Normal 2×</button><button aria-pressed="true" data-sample="fast-3">Rápido 3×</button><button aria-pressed="false" data-sample="normal-3">Normal 3×</button>
+</div>
+</div>
+<p aria-live="polite" class="metric"></p>
+<a class="method" href="#medidas">Ver os tempos e a qualidade ↓</a>
+</div>
+<figure>
+<div class="split" data-detail="all">
+<img alt="Saída do Tucano" height="960" id="after" loading="lazy" src="samples/fast-3.png" width="1080"/>
+<div class="mask"><img alt="Entrada reduzida" height="320" id="before" loading="lazy" src="samples/input-3.png" width="360"/></div>
+<span>Antes</span><span>Depois</span>
+<input aria-label="Porcentagem da entrada visível" hidden="" max="100" min="0" type="range" value="50"/>
+</div>
+<figcaption><a href="samples/input-3.png" id="input-link">Abrir entrada</a><a href="samples/fast-3.png" id="output-link">Abrir resultado</a><a href="original.png">Referência</a></figcaption>
+</figure>
+</div>
+</section>
+<section class="wrap columns" id="medidas">
+<div>
+<div class="kicker">TESTE LOCAL · 2.0.1</div>
+<h2>Tempo e fidelidade</h2>
+<p>Reduzimos a arte de 1.080 × 960 px e usamos o Tucano para voltar ao tamanho inicial. A mediana de três execuções inclui a abertura da CLI e a gravação do PNG após um aquecimento.</p>
+<p>A PSNR mede a semelhança dos pixels com a referência. Um valor maior indica menor erro. A percepção visual pode ser diferente. Este teste usa uma ilustração e uma GPU.</p>
+<a href="https://github.com/novaisdsgn/upscale/blob/main/benchmarks/README.md">Método, dados e reprodução ↗</a>
+</div>
+<div>
+<table>
+<caption>NVIDIA GeForce GT 1030 · Windows 11 Pro</caption>
+<thead><tr><th>Modo</th><th>Tempo</th><th>PSNR</th><th>Bicúbica</th></tr></thead>
+<tbody id="rows"><tr data-result="fast-2"><th scope="row">Rápido 2×</th><td>3,051 s</td><td>38,77 dB</td><td>35,38 dB</td></tr>
+<tr data-result="normal-2"><th scope="row">Normal 2×</th><td>28,016 s</td><td>38,55 dB</td><td>35,38 dB</td></tr>
+<tr data-result="fast-3"><th scope="row">Rápido 3×</th><td>2,329 s</td><td>34,73 dB</td><td>32,44 dB</td></tr>
+<tr data-result="normal-3"><th scope="row">Normal 3×</th><td>15,168 s</td><td>33,66 dB</td><td>32,44 dB</td></tr>
+</tbody>
+</table>
+<p class="note">A última coluna mostra a PSNR da interpolação bicúbica com a mesma entrada.</p>
+</div>
+</section><section aria-labelledby="novidades-title" class="news" id="novidades">
 <div class="wrap columns">
 <div>
 <div class="kicker">TUCANO 2.0.1</div>
@@ -56,10 +126,10 @@
 <a href="https://github.com/novaisdsgn/upscale/releases/tag/v2.0.1">Ver todas as mudanças da versão</a>
 </div>
 <figure>
-<img id="preview" width="900" height="880" loading="lazy" src="tema-claro.png?v=201a" alt="Fila de imagens do Tucano no modo claro">
-<figcaption><span>Prévia do aplicativo</span><div role="group" aria-label="Tema da prévia">
-<button type="button" data-theme="claro" aria-pressed="true">Claro</button>
-<button type="button" data-theme="escuro" aria-pressed="false">Escuro</button>
+<img alt="Fila de imagens do Tucano no modo claro" height="880" id="preview" loading="lazy" src="tema-claro.png?v=201b" width="900"/>
+<figcaption><span>Prévia do aplicativo</span><div aria-label="Tema da prévia" role="group">
+<button aria-pressed="true" data-theme="claro" type="button">Claro</button>
+<button aria-pressed="false" data-theme="escuro" type="button">Escuro</button>
 </div></figcaption>
 </figure>
 </div>
@@ -96,26 +166,32 @@
 <p>A fila é opcional e começa desligada. Clique no balão ao lado do alfinete e escolha <strong>Adicionar prompts</strong>. Para incluir vários, comece cada título com <code># </code> e escreva o texto na linha seguinte.</p>
 <p>Abra seu projeto no Flow. Clique em <strong>Conectar ao Flow</strong> no Tucano e, durante a contagem, clique no campo do prompt no navegador. Deixe o ponteiro ali.</p>
 <p>Selecione um título na fila para substituir o texto do campo e da área de transferência. Confira o texto e confirme a geração no Flow. Esse serviço usa internet.</p></details>
-
 </section>
 </div>
 </div>
+<section class="wrap participate">
+<div><div class="kicker">OPEN SOURCE · MIT</div>
+<h2>Como ficou a sua imagem?</h2>
+<p>Compartilhe o modelo da sua placa, o modo e o tempo de ampliação. Use apenas exemplos públicos e retire dados pessoais dos relatórios.</p></div>
+<div><a class="primary" href="https://github.com/novaisdsgn/upscale/issues/new/choose">Enviar feedback ↗</a>
+<a href="https://github.com/novaisdsgn/upscale/blob/main/CONTRIBUTING.md">Guia de contribuição ↗</a></div>
+</section>
 </main>
 <footer class="wrap">
-<p class="credit"><strong>Tucano</strong> <span>Concepção e integração do aplicativo por <a href="https://www.instagram.com/euleonovais/" target="_blank" rel="noopener noreferrer">Léo Novais</a>.</span></p>
-<div class="links"><button type="button" class="legal" aria-haspopup="dialog" aria-controls="aviso">Aviso legal</button><a id="abrir-guia" href="https://github.com/novaisdsgn/upscale/blob/v2.0.1/estudio/Automacao.md">Guia de automação</a><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a></div>
+<p class="credit"><strong>Tucano</strong> <span>Concepção e integração do aplicativo por <a href="https://www.instagram.com/euleonovais/" rel="noopener noreferrer" target="_blank">Léo Novais</a>.</span></p>
+<div class="links"><button aria-controls="aviso" aria-haspopup="dialog" class="legal" type="button">Aviso legal</button><a href="https://github.com/novaisdsgn/upscale/blob/v2.0.1/estudio/Automacao.md" id="abrir-guia">Guia de automação</a><a href="https://github.com/xinntao/Real-ESRGAN">Real-ESRGAN</a></div>
 </footer>
-<dialog id="aviso" aria-labelledby="titulo-aviso">
+<dialog aria-labelledby="titulo-aviso" id="aviso">
 <header><h2 id="titulo-aviso">Aviso legal e licenças</h2>
-<form method="dialog"><button aria-label="Fechar aviso legal" autofocus>×</button></form></header>
+<form method="dialog"><button aria-label="Fechar aviso legal" autofocus="">×</button></form></header>
 <p><strong>Compatibilidade e desempenho.</strong> A ampliação exige uma placa de vídeo compatível com Vulkan e um driver adequado. O tempo de processamento e o tamanho de imagem que o computador consegue ampliar dependem da placa, da memória disponível e da carga de outros programas. Mesmo após a calibração, uma tarefa pode falhar.</p>
 <p><strong>Cuidados com seus arquivos.</strong> Use imagens que você tenha autorização para processar. Guarde os originais e confira o resultado antes de entregar ou imprimir. A ampliação pode alterar letras, rostos e detalhes finos.</p>
 <p><strong>Garantias e responsabilidade.</strong> O Tucano é fornecido no estado em que se encontra, sem garantia de resultado específico ou de funcionamento sem falhas. Na medida permitida pela lei aplicável, os autores não se responsabilizam por perdas ou danos decorrentes do uso do software. Permanecem válidos os direitos e as responsabilidades que a lei não permite excluir.</p>
-<p><strong>Código aberto.</strong> A <a href="https://github.com/novaisdsgn/upscale/blob/v2.0.1/LICENSE">licença MIT</a> permite usar, alterar e redistribuir o código próprio do Tucano, inclusive comercialmente, mantendo o aviso de direitos autorais e a licença. Bibliotecas, motor e modelos de terceiros seguem seus próprios termos. Consulte os <a href="https://github.com/novaisdsgn/upscale/tree/v2.0.1/tools/fila-prompts/release/licenses">avisos e licenças</a>.</p>
+<p><strong>Código aberto.</strong> A <a href="https://github.com/novaisdsgn/upscale/blob/v2.0.1/LICENSE">licença MIT</a> permite usar, alterar e redistribuir o código próprio do Tucano, inclusive comercialmente, mantendo o aviso de direitos autorais e a licença. Bibliotecas, motor e modelos de terceiros seguem seus próprios termos. Consulte os <a href="https://github.com/novaisdsgn/upscale/tree/v2.0.1/estudio/licenses">avisos e licenças</a>.</p>
 <p><strong>Dados e conexão.</strong> A ampliação é local. A instalação baixa componentes do GitHub. Ao consultar atualizações, o GitHub recebe o endereço IP da conexão. O Tucano não envia imagens, caminhos, prompts ou relatórios nessa consulta. A consulta de consumo de memória é local e só ocorre ao clicar em Ver consumo. A fila opcional guarda os textos no computador, sem criptografia. Se você usar o Flow, valem também os termos do Google.</p>
 </dialog>
-<dialog id="guia" aria-labelledby="titulo-guia" aria-describedby="resumo-guia">
-<form method="dialog"><button aria-label="Fechar guia" autofocus>×</button></form>
+<dialog aria-describedby="resumo-guia" aria-labelledby="titulo-guia" id="guia">
+<form method="dialog"><button aria-label="Fechar guia" autofocus="">×</button></form>
 <div class="kicker">TUCANO 2.0.1</div>
 <h2 id="titulo-guia">Guia de automação</h2>
 <p id="resumo-guia">Aprenda a pedir ao Codex ou a outro assistente que execute tarefas no Tucano.</p>
@@ -124,7 +200,7 @@
 <li>Ampliar várias imagens de uma pasta em 2× ou 3×.</li>
 <li>Simular um pedido antes de alterar a fila ou criar arquivos.</li>
 </ul>
-<p class="exemplo"><strong>Exemplo de pedido</strong><br>“Confira quais imagens desta pasta posso ampliar em 3×. Por enquanto, só faça a simulação.”</p>
+<p class="exemplo"><strong>Exemplo de pedido</strong><br/>“Confira quais imagens desta pasta posso ampliar em 3×. Por enquanto, só faça a simulação.”</p>
 <p class="formato">É um arquivo de texto em Markdown. Você pode abrir no Bloco de Notas ou anexar à conversa com seu assistente.</p>
 <a class="primary" data-file="Tucano-Automacao.md" href="https://github.com/novaisdsgn/upscale/releases/download/v2.0.1/Tucano-Automacao.md">Baixar guia (.md)</a>
 </dialog>
